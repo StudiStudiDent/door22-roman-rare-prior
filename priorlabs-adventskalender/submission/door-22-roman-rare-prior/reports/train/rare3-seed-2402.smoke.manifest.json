@@ -1,0 +1,53 @@
+{
+  "event": "summary",
+  "mode": "rare3",
+  "seed": 2402,
+  "device": "mps",
+  "completed_updates": 25,
+  "epochs": 1,
+  "steps_per_epoch": 25,
+  "total_wall_s": 5.184,
+  "finite_loss": true,
+  "labels_seen": [
+    0.0,
+    1.0,
+    2.0
+  ],
+  "config": {
+    "epochs": 1,
+    "steps_per_epoch": 25,
+    "batch_size": 50,
+    "num_rows": 50,
+    "num_features": 3,
+    "max_classes": 3,
+    "lr": 0.0001,
+    "weight_decay": 0.0,
+    "clip": 1.0,
+    "seeds": [
+      2402
+    ],
+    "prior_mode": "rare3",
+    "model": {
+      "embedding_size": 192,
+      "num_attention_heads": 6,
+      "mlp_hidden_size": 768,
+      "num_layers": 6,
+      "num_outputs": 3
+    }
+  },
+  "config_hash": "a823479b1974de25a8a4f367927f0f91f9e27cb8784ed4dd84918757075a33d7",
+  "hardware": {
+    "platform": "macOS-27.3.1-arm64-arm-64bit",
+    "python": "3.12.16",
+    "chip": "Apple M5 Pro",
+    "cpu_count": 18
+  },
+  "pins": {
+    "cookbook": "tabpfn-cookbook notebooks/pretrain_nanotabpfn.ipynb @ e1af3bef59872eaff2fe241538ab70dc49138c80",
+    "nanotabpfn": "automl/nanoTabPFN @ 6071eec58a1a3225854480125001d5a62e279f6d"
+  },
+  "num_parameters": 3712131,
+  "checkpoints": [
+    "/Users/julius/Documents/hobby/priorlabs-adventskalender/submission/door-22-roman-rare-prior/checkpoints/rare3/seed-2402/step-25.pt"
+  ]
+}

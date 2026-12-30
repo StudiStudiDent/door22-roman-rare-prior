@@ -1,0 +1,54 @@
+system,level,metric,value,ci_lo,ci_hi,support,note
+course,class,ap_class_0,0.905617,0.890049,0.920047,1656,1S1L
+course,class,f1_class_0,0.868938,0.856138,0.880464,1656,1S1L
+course,class,recall_class_0,0.908816,0.893809,0.921976,1656,1S1L
+course,class,prevalence_class_0,0.808594,,,1656,1S1L
+course,class,ap_class_1,0.082627,0.069281,0.097628,162,1S2L
+course,class,f1_class_1,0.0,0.0,0.0,162,1S2L
+course,class,recall_class_1,0.0,0.0,0.0,162,1S2L
+course,class,prevalence_class_1,0.079102,,,162,1S2L
+course,class,ap_class_2,0.29409,0.244874,0.350251,230,2S2L
+course,class,f1_class_2,0.309133,0.252572,0.366219,230,2S2L
+course,class,recall_class_2,0.286957,0.231743,0.350241,230,2S2L
+course,class,prevalence_class_2,0.112305,,,230,2S2L
+course,aggregate,macro_ap,0.427444,,,2048,mean OvR AP
+course,aggregate,ap_minor,0.188358,0.16405,0.218504,2048,"(AP_1S2L + AP_2S2L)/2, unweighted"
+course,aggregate,weighted_f1,0.737335,,,2048,support-weighted F1
+course,aggregate,balanced_accuracy,0.398591,,,2048,mean per-class recall
+course,aggregate,accuracy,0.76709,,,2048,argmax accuracy
+rare3,class,ap_class_0,0.898405,0.882003,0.914108,1656,1S1L
+rare3,class,f1_class_0,0.894168,0.883003,0.903648,1656,1S1L
+rare3,class,recall_class_0,1.0,1.0,1.0,1656,1S1L
+rare3,class,prevalence_class_0,0.808594,,,1656,1S1L
+rare3,class,ap_class_1,0.086644,0.072655,0.103123,162,1S2L
+rare3,class,f1_class_1,0.0,0.0,0.0,162,1S2L
+rare3,class,recall_class_1,0.0,0.0,0.0,162,1S2L
+rare3,class,prevalence_class_1,0.079102,,,162,1S2L
+rare3,class,ap_class_2,0.296166,0.240136,0.356076,230,2S2L
+rare3,class,f1_class_2,0.0,0.0,0.0,230,2S2L
+rare3,class,recall_class_2,0.0,0.0,0.0,230,2S2L
+rare3,class,prevalence_class_2,0.112305,,,230,2S2L
+rare3,aggregate,macro_ap,0.427072,,,2048,mean OvR AP
+rare3,aggregate,ap_minor,0.191405,0.164636,0.221509,2048,"(AP_1S2L + AP_2S2L)/2, unweighted"
+rare3,aggregate,weighted_f1,0.723019,,,2048,support-weighted F1
+rare3,aggregate,balanced_accuracy,0.333333,,,2048,mean per-class recall
+rare3,aggregate,accuracy,0.808594,,,2048,argmax accuracy
+tabpfn4,class,ap_class_0,0.964707,0.958622,0.969861,1656,1S1L
+tabpfn4,class,f1_class_0,0.895862,0.884825,0.905785,1656,1S1L
+tabpfn4,class,recall_class_0,1.0,1.0,1.0,1656,1S1L
+tabpfn4,class,prevalence_class_0,0.808594,,,1656,1S1L
+tabpfn4,class,ap_class_1,0.187261,0.147693,0.237209,162,1S2L
+tabpfn4,class,f1_class_1,0.0,0.0,0.0,162,1S2L
+tabpfn4,class,recall_class_1,0.0,0.0,0.0,162,1S2L
+tabpfn4,class,prevalence_class_1,0.079102,,,162,1S2L
+tabpfn4,class,ap_class_2,0.51655,0.457635,0.584192,230,2S2L
+tabpfn4,class,f1_class_2,0.059072,0.023525,0.101269,230,2S2L
+tabpfn4,class,recall_class_2,0.030435,0.011902,0.053335,230,2S2L
+tabpfn4,class,prevalence_class_2,0.112305,,,230,2S2L
+tabpfn4,aggregate,macro_ap,0.556173,,,2048,mean OvR AP
+tabpfn4,aggregate,ap_minor,0.351906,0.317655,0.390933,2048,"(AP_1S2L + AP_2S2L)/2, unweighted"
+tabpfn4,aggregate,weighted_f1,0.731022,,,2048,support-weighted F1
+tabpfn4,aggregate,balanced_accuracy,0.343478,,,2048,mean per-class recall
+tabpfn4,aggregate,accuracy,0.812012,,,2048,argmax accuracy
+rare3-course,paired,ap_minor_delta,0.002333,-0.016965,0.020326,2048,"paired bootstrap, P(delta>0)=0.590"
+rare3-course,paired,macro_ap_delta,-0.000872,-0.013915,0.011467,2048,"paired bootstrap, P(delta>0)=0.440"

@@ -1,0 +1,908 @@
+{
+  "package": "A",
+  "contract": "research/plan-d22-gpt-sol.md#2",
+  "source": {
+    "repo": "RGES-PIT/MachineLearning",
+    "revision": "a338d5bab441b5caf551d2fea9469aadfdc81ec1",
+    "file": "RMDC26_ML_Data_meta.parquet",
+    "verify": {
+      "path": "cache/hf/datasets--RGES-PIT--MachineLearning/snapshots/a338d5bab441b5caf551d2fea9469aadfdc81ec1/RMDC26_ML_Data_meta.parquet",
+      "size": 149194446,
+      "size_ok": true,
+      "sha256": "aab43c64891170465842e730d66b5c2bbf2f2cb83e2bf12fa4c329c71dbd78ba",
+      "sha256_ok": true
+    }
+  },
+  "ids": {
+    "rows": 377999,
+    "event_id_nulls": 0,
+    "event_id_duplicates": 0,
+    "group_key_nulls": 0,
+    "group_key_nonfinite": 0,
+    "group_keys_distinct": 1290
+  },
+  "feature_filter": {
+    "rows_before": 377999,
+    "rows_after": 377999,
+    "rows_excluded": 0,
+    "counts_before": {
+      "RMDC26_1S1L_ML": 299466,
+      "RMDC26_1S2L_ML": 35647,
+      "RMDC26_2S2L_ML": 42886
+    },
+    "counts_after": {
+      "RMDC26_1S1L_ML": 299466,
+      "RMDC26_1S2L_ML": 35647,
+      "RMDC26_2S2L_ML": 42886
+    },
+    "excluded_per_class": {
+      "RMDC26_1S1L_ML": 0,
+      "RMDC26_1S2L_ML": 0,
+      "RMDC26_2S2L_ML": 0
+    },
+    "excluded_share_pct": {
+      "RMDC26_1S1L_ML": 0.0,
+      "RMDC26_1S2L_ML": 0.0,
+      "RMDC26_2S2L_ML": 0.0
+    },
+    "max_excluded_share_pct": 0.0
+  },
+  "features_audit": {
+    "tE_helio": {
+      "nulls": 0,
+      "nonfinite": 0,
+      "min": 1.624869976822e-05,
+      "max": 21554.50135458,
+      "per_class": {
+        "RMDC26_1S1L_ML": {
+          "rows": 299466,
+          "quantiles": {
+            "p01": 0.0089944722993998,
+            "p25": 0.462620231658025,
+            "p50": 3.221870652611,
+            "p75": 12.7138992211325,
+            "p99": 139.77785097867397
+          }
+        },
+        "RMDC26_1S2L_ML": {
+          "rows": 35647,
+          "quantiles": {
+            "p01": 1.78279937600258,
+            "p25": 7.511605344624,
+            "p50": 12.46732492471,
+            "p75": 22.37968074912,
+            "p99": 140.70139407168418
+          }
+        },
+        "RMDC26_2S2L_ML": {
+          "rows": 42886,
+          "quantiles": {
+            "p01": 2.3932311299564,
+            "p25": 9.3087745849555,
+            "p50": 15.86345582628,
+            "p75": 30.012580257225,
+            "p99": 192.43923472624022
+          }
+        }
+      },
+      "top_values": [
+        {
+          "value": 3.553733227468,
+          "count": 1
+        },
+        {
+          "value": 0.2137468689928,
+          "count": 1
+        },
+        {
+          "value": 0.05151186854073,
+          "count": 1
+        },
+        {
+          "value": 12.96213949934,
+          "count": 1
+        },
+        {
+          "value": 35.40318804941,
+          "count": 1
+        }
+      ],
+      "sentinel_suspects": []
+    },
+    "piE": {
+      "nulls": 0,
+      "nonfinite": 0,
+      "min": 0.0001074551807411,
+      "max": 6602.745594753,
+      "per_class": {
+        "RMDC26_1S1L_ML": {
+          "rows": 299466,
+          "quantiles": {
+            "p01": 0.015913455492116,
+            "p25": 0.0963419684747775,
+            "p50": 0.29971916105990004,
+            "p75": 1.9236502699477498,
+            "p99": 172.38247547072987
+          }
+        },
+        "RMDC26_1S2L_ML": {
+          "rows": 35647,
+          "quantiles": {
+            "p01": 0.0107809971372962,
+            "p25": 0.044613188253535,
+            "p50": 0.07028103095072,
+            "p75": 0.1096947865898,
+            "p99": 0.29782062684278626
+          }
+        },
+        "RMDC26_2S2L_ML": {
+          "rows": 42886,
+          "quantiles": {
+            "p01": 0.00976622370488265,
+            "p25": 0.03544774739225,
+            "p50": 0.05553259609787,
+            "p75": 0.0865883639868125,
+            "p99": 0.3582282284275508
+          }
+        }
+      },
+      "top_values": [
+        {
+          "value": 0.5816385615125,
+          "count": 1
+        },
+        {
+          "value": 1.84427250382,
+          "count": 1
+        },
+        {
+          "value": 16.07485351928,
+          "count": 1
+        },
+        {
+          "value": 0.9896470865476,
+          "count": 1
+        },
+        {
+          "value": 0.1265604592872,
+          "count": 1
+        }
+      ],
+      "sentinel_suspects": []
+    },
+    "extinction_F146": {
+      "nulls": 0,
+      "nonfinite": 0,
+      "min": 0.2506978193999463,
+      "max": 6.774399084501987,
+      "per_class": {
+        "RMDC26_1S1L_ML": {
+          "rows": 299466,
+          "quantiles": {
+            "p01": 0.2758438075318355,
+            "p25": 0.4770116560219953,
+            "p50": 0.7719054465637535,
+            "p75": 2.213608395310704,
+            "p99": 3.6774094804684383
+          }
+        },
+        "RMDC26_1S2L_ML": {
+          "rows": 35647,
+          "quantiles": {
+            "p01": 0.2506978193999463,
+            "p25": 0.422909709553211,
+            "p50": 0.656843543150226,
+            "p75": 1.3327370504553897,
+            "p99": 3.6774094804684383
+          }
+        },
+        "RMDC26_2S2L_ML": {
+          "rows": 42886,
+          "quantiles": {
+            "p01": 0.4699156988894156,
+            "p25": 0.7993817031012912,
+            "p50": 1.2797983236220898,
+            "p75": 3.269720609755568,
+            "p99": 6.193097313008671
+          }
+        }
+      },
+      "top_values": [
+        {
+          "value": 0.3116577763446894,
+          "count": 5888
+        },
+        {
+          "value": 0.7421874828728663,
+          "count": 5398
+        },
+        {
+          "value": 0.4206237123462196,
+          "count": 4346
+        },
+        {
+          "value": 0.6438895464072854,
+          "count": 4180
+        },
+        {
+          "value": 0.5745475871335842,
+          "count": 4098
+        }
+      ],
+      "sentinel_suspects": [
+        {
+          "value": 0.3116577763446894,
+          "count": 5888
+        },
+        {
+          "value": 0.7421874828728663,
+          "count": 5398
+        },
+        {
+          "value": 0.4206237123462196,
+          "count": 4346
+        },
+        {
+          "value": 0.6438895464072854,
+          "count": 4180
+        },
+        {
+          "value": 0.5745475871335842,
+          "count": 4098
+        },
+        {
+          "value": 0.406145704895295,
+          "count": 4093
+        },
+        {
+          "value": 0.4732016669620047,
+          "count": 4063
+        },
+        {
+          "value": 0.6035035831804488,
+          "count": 4061
+        },
+        {
+          "value": 3.5874934520568917,
+          "count": 4009
+        },
+        {
+          "value": 0.7376154884588837,
+          "count": 3988
+        },
+        {
+          "value": 0.9052553653431811,
+          "count": 3961
+        },
+        {
+          "value": 1.139951204294188,
+          "count": 3884
+        },
+        {
+          "value": 1.2054831556529138,
+          "count": 3813
+        },
+        {
+          "value": 0.8945873658072315,
+          "count": 3797
+        },
+        {
+          "value": 1.1734791759000505,
+          "count": 3776
+        },
+        {
+          "value": 1.6786848226149185,
+          "count": 3605
+        },
+        {
+          "value": 1.6527768291290372,
+          "count": 3562
+        },
+        {
+          "value": 2.213608395310704,
+          "count": 3511
+        },
+        {
+          "value": 3.2636436277582996,
+          "count": 3465
+        },
+        {
+          "value": 2.604514087401082,
+          "count": 3391
+        },
+        {
+          "value": 3.183633819788527,
+          "count": 3374
+        },
+        {
+          "value": 3.18058572295262,
+          "count": 3367
+        },
+        {
+          "value": 2.4955483022394302,
+          "count": 3313
+        },
+        {
+          "value": 0.3558537474865012,
+          "count": 3132
+        },
+        {
+          "value": 2.581654115331169,
+          "count": 3113
+        },
+        {
+          "value": 2.855973968719975,
+          "count": 3075
+        },
+        {
+          "value": 0.3604257419004838,
+          "count": 3068
+        },
+        {
+          "value": 0.64922354617526,
+          "count": 3057
+        },
+        {
+          "value": 0.27965379659182615,
+          "count": 3052
+        },
+        {
+          "value": 0.2758438075318355,
+          "count": 3046
+        },
+        {
+          "value": 0.31546778425966476,
+          "count": 3038
+        },
+        {
+          "value": 0.34366175609755256,
+          "count": 3037
+        },
+        {
+          "value": 0.3901437244463557,
+          "count": 3016
+        },
+        {
+          "value": 0.41757570978523634,
+          "count": 3009
+        },
+        {
+          "value": 0.28041580194581817,
+          "count": 3007
+        },
+        {
+          "value": 0.38023773026439844,
+          "count": 2995
+        },
+        {
+          "value": 0.3497577612195193,
+          "count": 2992
+        },
+        {
+          "value": 0.35737773933950046,
+          "count": 2967
+        },
+        {
+          "value": 0.5303516348467572,
+          "count": 2939
+        },
+        {
+          "value": 0.29184578798077476,
+          "count": 2937
+        },
+        {
+          "value": 0.2506978193999463,
+          "count": 2924
+        },
+        {
+          "value": 1.3327370504553897,
+          "count": 2915
+        },
+        {
+          "value": 3.6774094804684383,
+          "count": 2903
+        },
+        {
+          "value": 0.5821675841085503,
+          "count": 2902
+        },
+        {
+          "value": 0.3512817530725185,
+          "count": 2887
+        },
+        {
+          "value": 0.4366256927951589,
+          "count": 2878
+        },
+        {
+          "value": 0.4244337014062103,
+          "count": 2876
+        },
+        {
+          "value": 0.39090572980034777,
+          "count": 2873
+        },
+        {
+          "value": 0.4770116560219953,
+          "count": 2873
+        },
+        {
+          "value": 0.37261773328943243,
+          "count": 2860
+        },
+        {
+          "value": 0.483869666497954,
+          "count": 2856
+        },
+        {
+          "value": 0.44957968953809946,
+          "count": 2851
+        },
+        {
+          "value": 0.7048495033520285,
+          "count": 2842
+        },
+        {
+          "value": 0.43205369838117624,
+          "count": 2838
+        },
+        {
+          "value": 0.422909709553211,
+          "count": 2836
+        },
+        {
+          "value": 3.7132233927163383,
+          "count": 2835
+        },
+        {
+          "value": 0.4922516499719273,
+          "count": 2833
+        },
+        {
+          "value": 0.5562596094776537,
+          "count": 2814
+        },
+        {
+          "value": 0.730757477982925,
+          "count": 2807
+        },
+        {
+          "value": 0.9905993050658213,
+          "count": 2803
+        },
+        {
+          "value": 0.5326376320537485,
+          "count": 2801
+        },
+        {
+          "value": 0.5273036322857738,
+          "count": 2786
+        },
+        {
+          "value": 0.5052056467148679,
+          "count": 2781
+        },
+        {
+          "value": 0.4884416609119367,
+          "count": 2781
+        },
+        {
+          "value": 0.4991096415929012,
+          "count": 2779
+        },
+        {
+          "value": 0.6126475720084141,
+          "count": 2775
+        },
+        {
+          "value": 0.716279489386985,
+          "count": 2768
+        },
+        {
+          "value": 0.6248395633973628,
+          "count": 2765
+        },
+        {
+          "value": 0.656843543150226,
+          "count": 2762
+        },
+        {
+          "value": 3.5554895665789523,
+          "count": 2757
+        },
+        {
+          "value": 0.724661491715943,
+          "count": 2745
+        },
+        {
+          "value": 1.1224252131372647,
+          "count": 2730
+        },
+        {
+          "value": 0.5974075780584822,
+          "count": 2728
+        },
+        {
+          "value": 0.7033255114990291,
+          "count": 2724
+        },
+        {
+          "value": 0.8481053974584285,
+          "count": 2718
+        },
+        {
+          "value": 0.7825734460997028,
+          "count": 2717
+        },
+        {
+          "value": 1.344167055345331,
+          "count": 2713
+        },
+        {
+          "value": 3.2026837650884805,
+          "count": 2693
+        },
+        {
+          "value": 0.8549633890794025,
+          "count": 2691
+        },
+        {
+          "value": 1.447798972723902,
+          "count": 2687
+        },
+        {
+          "value": 0.7719054465637535,
+          "count": 2687
+        },
+        {
+          "value": 0.7482834691398482,
+          "count": 2673
+        },
+        {
+          "value": 1.4150330064720316,
+          "count": 2658
+        },
+        {
+          "value": 0.9486893311310008,
+          "count": 2656
+        },
+        {
+          "value": 1.3754090297442023,
+          "count": 2648
+        },
+        {
+          "value": 1.328165056041407,
+          "count": 2648
+        },
+        {
+          "value": 3.509769433889278,
+          "count": 2644
+        },
+        {
+          "value": 0.9768833029688886,
+          "count": 2622
+        },
+        {
+          "value": 1.0507972566565724,
+          "count": 2573
+        },
+        {
+          "value": 2.5549841164912954,
+          "count": 2551
+        },
+        {
+          "value": 1.4119850039110482,
+          "count": 2528
+        },
+        {
+          "value": 1.4904709520127146,
+          "count": 2517
+        },
+        {
+          "value": 1.1681451761320758,
+          "count": 2506
+        },
+        {
+          "value": 1.7556467600086008,
+          "count": 2504
+        },
+        {
+          "value": 1.8326087162572677,
+          "count": 2489
+        },
+        {
+          "value": 2.0619705742952847,
+          "count": 2408
+        },
+        {
+          "value": 2.3233362989562565,
+          "count": 2390
+        },
+        {
+          "value": 2.5328862629052833,
+          "count": 2321
+        },
+        {
+          "value": 3.1356277087468465,
+          "count": 2319
+        },
+        {
+          "value": 2.5900360988051423,
+          "count": 2292
+        },
+        {
+          "value": 2.7515801402623357,
+          "count": 2292
+        },
+        {
+          "value": 2.3210503206042503,
+          "count": 2284
+        },
+        {
+          "value": 1.75183677094861,
+          "count": 2282
+        },
+        {
+          "value": 2.940555921943608,
+          "count": 2266
+        },
+        {
+          "value": 2.999991924745321,
+          "count": 2263
+        },
+        {
+          "value": 2.7241480229385617,
+          "count": 2232
+        },
+        {
+          "value": 2.326384395792164,
+          "count": 2197
+        },
+        {
+          "value": 2.4658302065636497,
+          "count": 2190
+        },
+        {
+          "value": 3.091431813024974,
+          "count": 2170
+        },
+        {
+          "value": 2.548888111369329,
+          "count": 2148
+        },
+        {
+          "value": 2.391916403715844,
+          "count": 2096
+        },
+        {
+          "value": 2.5046922156474563,
+          "count": 2080
+        }
+      ]
+    }
+  },
+  "duplicates": {
+    "feature_triples_distinct": 377999,
+    "feature_triple_duplicate_rows": 0,
+    "eventid_distinct": 10000,
+    "eventid_spanning_gt1_group": 10000,
+    "eventid_spanning_gt1_label": 1000,
+    "name_distinct": 377999
+  },
+  "cross_group_identity": {
+    "groups_total": 1290,
+    "eventid_spanning_gt1_group": 10000,
+    "note": "EventID spans multiple (Field, SubRun) groups but each EventID covers distinct (ra_deg, dec_deg) sky positions (probes: all 9000 EventIDs mix label 0 and 2, spanning ~67 groups); probes read it as a repeated index, not a shared simulation identity. name and event_id are unique per row. Grouping key (Field, SubRun) retained as contractual; no cross-group merge."
+  },
+  "groups": {
+    "groups_total": 1290,
+    "group_rows_min": 12,
+    "group_rows_max": 1932,
+    "groups_with_all_3_labels": 234,
+    "groups_with_class": {
+      "RMDC26_1S1L_ML": 252,
+      "RMDC26_1S2L_ML": 1189,
+      "RMDC26_2S2L_ML": 1153
+    }
+  },
+  "weighted_shares_total": {
+    "RMDC26_1S1L_ML": {
+      "rows": 299466,
+      "row_share_pct": 79.224,
+      "weight_sum": 60411.87432247595,
+      "weight_share_pct": 94.19,
+      "ess": 56034.63991809091
+    },
+    "RMDC26_1S2L_ML": {
+      "rows": 35647,
+      "row_share_pct": 9.4304,
+      "weight_sum": 1569.622664836104,
+      "weight_share_pct": 2.4472,
+      "ess": 5277.831807478608
+    },
+    "RMDC26_2S2L_ML": {
+      "rows": 42886,
+      "row_share_pct": 11.3455,
+      "weight_sum": 2156.799579902944,
+      "weight_share_pct": 3.3627,
+      "ess": 6365.777180189637
+    },
+    "_total": {
+      "rows": 377999,
+      "weight_sum": 64138.296567215
+    }
+  },
+  "sidecar": {
+    "final_weight": {
+      "nulls": 0,
+      "zeros": 0,
+      "negatives": 0,
+      "nonfinite": 0,
+      "min": 3.8654323574912266e-07,
+      "max": 25.041016600191902
+    },
+    "ObsGroup_0_chi2": {
+      "nulls": 0,
+      "nonfinite": 0
+    },
+    "is_out_of_season": {
+      "true": 120792,
+      "false": 257207,
+      "null": 0
+    },
+    "season_rows_per_class": {
+      "RMDC26_1S1L_ML": 94949,
+      "RMDC26_1S2L_ML": 10500,
+      "RMDC26_2S2L_ML": 15343
+    }
+  },
+  "seed_selection": {
+    "candidates": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "chosen": 22,
+    "gates": {
+      "22": {
+        "groups_total": 1290,
+        "groups_context": 967,
+        "groups_holdout": 323,
+        "min_groups_per_pool": true,
+        "context_rows": 270964,
+        "holdout_rows": 107035,
+        "context_counts": [
+          211751,
+          26973,
+          32240
+        ],
+        "holdout_counts": [
+          87715,
+          8674,
+          10646
+        ],
+        "context_ge_128_and_5_per_class": true,
+        "holdout_ge_2048_and_50_per_class": true,
+        "pass": true
+      }
+    },
+    "rule": "first seed passing data/support gates (no scores)"
+  },
+  "splits": {
+    "group_split": {
+      "test_size": 0.25,
+      "order": "sorted unique (Field, SubRun)"
+    },
+    "context": {
+      "pool_rows": 270964,
+      "rows": 128,
+      "per_class": {
+        "RMDC26_1S1L_ML": 100,
+        "RMDC26_1S2L_ML": 13,
+        "RMDC26_2S2L_ML": 15
+      },
+      "seed": 2201
+    },
+    "holdout": {
+      "pool_rows": 107035,
+      "rows": 2048,
+      "per_class": {
+        "RMDC26_1S1L_ML": 1656,
+        "RMDC26_1S2L_ML": 162,
+        "RMDC26_2S2L_ML": 230
+      },
+      "seed": 2202
+    },
+    "dedupe_feature_tuples": {
+      "holdout_rows_before": 2048,
+      "holdout_rows_after": 2048,
+      "duplicates_removed": 0,
+      "duplicates_lost_per_class": {
+        "RMDC26_1S1L_ML": 0,
+        "RMDC26_1S2L_ML": 0,
+        "RMDC26_2S2L_ML": 0
+      }
+    },
+    "split_counts": {
+      "context": {
+        "RMDC26_1S1L_ML": 100,
+        "RMDC26_1S2L_ML": 13,
+        "RMDC26_2S2L_ML": 15
+      },
+      "holdout": {
+        "RMDC26_1S1L_ML": 1656,
+        "RMDC26_1S2L_ML": 162,
+        "RMDC26_2S2L_ML": 230
+      }
+    },
+    "split_weighted": {
+      "context": {
+        "RMDC26_1S1L_ML": 20.482756884705783,
+        "RMDC26_1S2L_ML": 0.932398205011361,
+        "RMDC26_2S2L_ML": 0.594617335252888
+      },
+      "holdout": {
+        "RMDC26_1S1L_ML": 297.6126497425864,
+        "RMDC26_1S2L_ML": 6.818377734825191,
+        "RMDC26_2S2L_ML": 10.36891489689314
+      }
+    }
+  },
+  "manifest": {
+    "context": {
+      "rows": 128,
+      "ids_sha256": "f2d97570e38ff2765cc1de5870e21acf07ba81b1dc6971dc3810de55644de858",
+      "features_sha256": "a768dd93d6964bd14acc088c5dcb9f3fa4fc8b140894bec1caa2f13b83b70921",
+      "feature_order": [
+        "tE_helio",
+        "piE",
+        "extinction_F146"
+      ]
+    },
+    "holdout": {
+      "rows": 2048,
+      "ids_sha256": "7d86e5491b32248195fbf0eb58c434b566c9716d4e64ba27ff157168f7c58af3",
+      "features_sha256": "097bb65cad0a52732d31dc60962e98dbcac4cb94d4e8432db8375698339dd3b3",
+      "feature_order": [
+        "tE_helio",
+        "piE",
+        "extinction_F146"
+      ]
+    },
+    "splits": {
+      "rows": 2176,
+      "ids_sha256": "51e6875b4a327d86791a926272f8d09acae9a4e27afd9d57aca2906a9b16f319",
+      "per_split": {
+        "context": 128,
+        "holdout": 2048
+      }
+    }
+  },
+  "artifacts": {
+    "context": {
+      "path": "data/roman_context.parquet",
+      "bytes": 16602,
+      "sha256": "a76cea0596790ef8d6f2b750c077e9bf368d388da0ad45c9da4692b02b8e36d4",
+      "rows": 128
+    },
+    "holdout": {
+      "path": "data/roman_test.parquet",
+      "bytes": 133279,
+      "sha256": "c765423b83d8ab244fb6fb5efaffc2dcf38a22797bbe463e52948bb66adb6d04",
+      "rows": 2048
+    },
+    "splits": {
+      "path": "data/splits.parquet",
+      "bytes": 31719,
+      "sha256": "b65877bdc89c157f181af8086d4127868592a896c2dd5555206040446fda2631",
+      "rows": 2176
+    }
+  }
+}
