@@ -1,0 +1,9 @@
+.env
+**/.env
+.venv/
+__pycache__/
+*.pyc
+checkpoints/
+*.safetensors
+*.mp4
+*.gif

@@ -1,0 +1,429 @@
+===== DOOR 10 =====
+We value your privacy
+
+We use cookies to enhance your browsing experience, serve personalised ads or content, and analyse our traffic. By clicking "Accept All", you consent to our use of cookies.
+
+Customise
+Reject All
+Accept All
+Sign in
+Back to the calendar
+
+DOOR 10 · DECEMBER 10
+
+🤖
+Best Predictive Agent
+
+Open · entries close 31 Dec, 23:59 CET (1d 13h left)
+
+Teach an LLM agent to spot a prediction question and hand it to TabPFN.
+
+PRIZE FOR THE WINNER
+€500 gift card
+
+🧝 A message from the Prior elves
+
+The workshop is already a mess. The elves have a new helper this year: a chatty LLM assistant called Tinsel. Tinsel is brilliant at answering questions about the toy inventory, but every time someone asks “which toys will run out before the 24th?”, Tinsel just makes something up. The elves need Tinsel to know when a question is really a prediction, and hand it to TabPFN. Can you teach Tinsel the difference?
+
+The challenge
+
+Build a predictive agent: an LLM agent that takes a question plus a tabular dataset, works out whether the question is a prediction task, and if it is, hands the work to TabPFN and returns the answer.
+
+For example, given a CSV of workshop inventory and past demand:
+
+“Which toys will run out before the 24th?” → prediction, call TabPFN
+“How many wooden trains did we make in November?” → lookup, answer from the data
+
+Any framework, any LLM, any dataset. The agent only needs to handle one dataset at a time.
+
+Hints: decision models like Jev can help an agent classify a query as lookup vs. prediction. A coding agent can also make that decision. Lesson 5 of the DeepLearning.AI TabPFN course walks through an agent setup that is a good starting point.
+
+What to submit
+
+The simplest version that counts:
+
+An agent that accepts a question plus a tabular file
+A routing step that decides “prediction” or “not prediction” (an LLM prompt is fine)
+For prediction questions: pick the target column, run TabPFN, return the result
+A short video showing it answer one prediction question and one non-prediction question
+Standout submissions
+An agent that solves real-life use cases or integrates into a UX
+It handles ambiguous questions and explains its routing choice
+It checks the data fits TabPFN (row and column limits, classification vs. regression) before running
+It returns more than a number: uncertainty, which features mattered, a plain-language explanation
+Clean integration via the TabPFN MCP server, a tool call, or a skill rather than hand-rolled glue
+It runs end to end on a real dataset
+What the judges will look for
+Does the routing work, and does the TabPFN call do the right thing
+A creative use case that shows off what a predictive agent is for, not just the mechanics
+An explainer video (ideally): walk us through what you built and why, like you’re showing a friend
+Clarity and reproducibility: can another elf run it?
+How far past the minimum you went
+Helpful resources
+DeepLearning.AI course, Lesson 5 ↗
+TabPFN repo ↗
+TabPFN docs ↗
+TabPFN MCP server ↗
+Jev decision models ↗
+Ready to submit?
+Sign up or log in with a free Prior Labs account, then join Advent of TabPFN-4 to submit an entry for this door.
+
+PRIZE FOR THE WINNER
+€500 gift card
+
+Sign in to submit
+
+===== DOOR 15 =====
+We value your privacy
+
+We use cookies to enhance your browsing experience, serve personalised ads or content, and analyse our traffic. By clicking "Accept All", you consent to our use of cookies.
+
+Customise
+Reject All
+Accept All
+Sign in
+Back to the calendar
+
+DOOR 15 · DECEMBER 15
+
+🔗
+TabPFN-Rel Challenge
+
+Open · entries close 5 Jan, 23:59 CET (6d 13h left)
+
+Predict across linked tables without flattening them by hand.
+
+PRIZE FOR THE WINNER
+€500 gift card
+
+🧝 A message from the Prior elves
+
+The workshop’s records are a tangle: one table of children, one of wish lists, one of toys, one of deliveries, all linked by IDs. The elves have a lot of structured data, but it doesn’t live in a single table. For years, elf Bramble has spent every December manually joining them into one giant spreadsheet before anyone could predict anything. This year, someone handed him TabPFN-Rel, which works on all the tables at once. Bramble is cautiously excited and wants to see what it can really do.
+
+The challenge
+
+TabPFN-Rel is a harness for TabPFN that allows it to make predictions on relational databases. It avoids cumbersome, error-prone manual preprocessing while delivering SOTA performance in little time.
+
+Pick one of three tracks:
+
+Apply it: find a use case where relational prediction makes sense and show TabPFN-Rel solving it. Extra points for great baselines that it still beats, novel high-impact applications, and reporting when and why it did or did not work.
+Integrate it: plug TabPFN-Rel into something people already use: a data stack, a BI tool, an agent, a web app. Extra points for a fast, easy setup and for showing how the integration adds value or saves time.
+Improve it: find a weakness of TabPFN-Rel and do something about it. Are there relational prediction tasks it can’t cover yet? Can you teach TabPFN(-Rel) to handle data types like dicts, sequences and lists? Anything in the spirit of making structured data understandable to TabPFN goes.
+
+Novelty and creativity are what the judges care about most. A small idea done well beats a big idea half finished.
+
+What to submit
+
+The simplest version that counts:
+
+A dataset with at least two linked tables (RelBench and the CTU relational repository are a starting point; your own data is even better)
+One prediction task on it, for example “will this customer place another order in the next 30 days”
+Run TabPFN-Rel on it and report the result
+A README explaining the data, the task and what you found, plus a short video
+Standout submissions
+A real baseline: hand-engineered features plus a GBDT, or a graph neural net, so the gain is measurable
+A problem that would be painful to flatten by hand, where the relational approach clearly helps
+Clear reporting, including where TabPFN-Rel did not help
+What the judges will look for
+Novelty and creativity above all
+A creative use case that is genuinely relational, where Bramble would see why the old spreadsheet approach falls short
+An explainer video (ideally): show the tables, the task, and the result
+Quality of the comparison
+Clarity
+Helpful resources
+TabPFN-Rel repo ↗
+TabPFN-Rel docs ↗
+RelArena-α benchmark ↗
+Example notebook ↗
+Launch blog ↗
+RelArena-α / TabPFN-Rel paper ↗
+RelBench datasets ↗
+CTU relational repository ↗
+TabPFN repo ↗
+TabPFN docs ↗
+Ready to submit?
+Sign up or log in with a free Prior Labs account, then join Advent of TabPFN-4 to submit an entry for this door.
+
+PRIZE FOR THE WINNER
+€500 gift card
+
+Sign in to submit
+
+===== DOOR 17 =====
+We value your privacy
+
+We use cookies to enhance your browsing experience, serve personalised ads or content, and analyse our traffic. By clicking "Accept All", you consent to our use of cookies.
+
+Customise
+Reject All
+Accept All
+Sign in
+Back to the calendar
+
+DOOR 17 · DECEMBER 17
+
+🦾
+Give Tabby Limbs
+
+Open · entries close 7 Jan, 23:59 CET (8d 13h left)
+
+Put TabPFN inside a robot, drone or sensor loop.
+
+PRIZE FOR THE WINNER
+€500 gift card
+
+🧝 A message from the Prior elves
+
+Last winter, two visitors showed up at the workshop with something the elves had never seen. One had taught a small robot duck to walk using nothing but tables of sensor readings. The other had an armband that read the muscles in your forearm and knew which gesture you were making, even on arms it had never met. Both ran on TabPFN. Both won. Elf Pine, who looks after the workshop’s loading robots and scout drones, has been thinking about it ever since. The robots keep dropping parcels on icy floors, the drones can’t plan a route through a snowstorm, and Pine has a laptop full of sensor logs and no time to hand-tune a controller for every new surface. Tabby, the workshop’s tabular mascot, has offered to help, but Tabby has never had limbs. Pine’s request: “Those two did it. Give Tabby limbs.”
+
+The challenge
+
+Robots, drones, wearables and anything with motors or sensors generate tabular data all day: joint angles, muscle signals, battery levels, positions over time.
+
+Use TabPFN somewhere in a robotics, control or sensing pipeline. Some directions:
+
+Predict an actuator command or next state from sensor readings
+Path or trajectory prediction
+Sim-to-real: train on simulator data, test on real data (or vice versa)
+Error state detection on telemetry (is this motor about to fail? is this robot about to fall?)
+Fast adaptation: a robot that learns a new surface or load from a handful of examples
+Human-in-the-loop sensing: gestures, posture, intent from wearable sensors
+
+Hardware is welcome but not required. A simulator counts.
+
+What to submit
+
+The simplest version that counts:
+
+One prediction that drives a decision: a joint action, a gesture, a fall warning, a motor fault
+Running in a simulator or on a public sensor dataset (no hardware needed; neither of last year’s winners used any)
+A short video or GIF showing it in action
+A repo with a README so someone can rerun it
+Standout submissions
+More legs and joints: Ant or Humanoid instead of HalfCheetah
+Something that flies: one of the drone sims in the starter kits below
+A real robot model from MuJoCo Menagerie: arms, quadrupeds, humanoids
+Control from camera pixels instead of joint readings
+Take it into the real world: a physical robot, drone or toy car, ideally with TabPFN on an edge device such as a Jetson or Raspberry Pi
+What the judges will look for
+Does it work, and is TabPFN doing real work in the loop
+A creative use case: something Pine would actually want in the workshop, shown in action
+An explainer video (ideally): robots are made for video, show us the thing moving
+Sim-to-real and edge deployment are bonuses
+Clarity and reproducibility
+Inspiration
+You don’t need to match these. They show the shape of a good entry: a real control loop, TabPFN doing a job inside it, and a video that makes you want to try it.
+
+TABPFN-3.5 HACKATHON
+
+🥇sEMG gesture detection · Simon Bachhuber
+
+Recognises eight hand gestures from a 24-channel muscle-signal armband. Trained on 40 people, tested on four it had never seen, it beats the dataset authors’ SVM and LDA baselines with no per-user calibration.
+
+Repo ↗
+Video ↗
+
+🥈duckpfn · Niki Kilbertus
+
+Teaches a simulated Microduck to walk at 50 Hz from about 60k rows of sensor readings in context. It adapts to weaker motors, resists pushes, predicts a fall half a second ahead and walks from camera pixels, all with one model.
+
+Repo ↗
+Film ↗
+
+🎖️TabPFN plays Breakout · Mohamed Salem
+
+Honourable mention: predicts paddle moves frame by frame.
+
+Repo ↗
+
+HACKLAB 2026 ROBOTICS HACKATHON
+
+KNOCK · HackLab 2026
+
+Uses TabPFN in a household robot that helps with elderly care.
+
+Repo ↗
+Film ↗
+
+SeeCH4 · HackLab 2026
+
+A factory drone that predicts how a gas leak spreads, and where it started.
+
+Repo ↗
+Film ↗
+
+Starter kits
+Two short Python scripts. In each, TabPFN runs inside the control loop and the script writes a GIF. You need the gated TabPFN-3.5 weights: accept the terms on the model page, create a read token and set HF_TOKEN.
+Run both in Colab ↗
+Free T4 GPU, about 7 minutes end to end.
+
+Lunar lander · Gymnasium Box2D
+
+TabPFN copies the built-in expert’s engine commands from 10 expert episodes.
+
+Landed 9 of 10 times, about 10 ms per control step.
+
+HalfCheetah · Gymnasium MuJoCo
+
+TabPFN predicts 6 joint torques from 24k rows of context, cloning a pretrained TD3 policy.
+
+At least as good as the expert over 5 runs, about 8 ms per step (20 Hz control).
+
+The speed trick comes from duckpfn: put every output in one table, so each control step makes one predict call.
+
+Going further: things that fly
+(no starters yet, easy to heavy)
+Helpful resources
+TabPFN in the control loop (Colab) ↗
+TabPFN repo ↗
+TabPFN docs ↗
+TabPFN-3.5 hackathon winners ↗
+Ready to submit?
+Sign up or log in with a free Prior Labs account, then join Advent of TabPFN-4 to submit an entry for this door.
+
+PRIZE FOR THE WINNER
+€500 gift card
+
+Sign in to submit
+
+===== DOOR 22 =====
+We value your privacy
+
+We use cookies to enhance your browsing experience, serve personalised ads or content, and analyse our traffic. By clicking "Accept All", you consent to our use of cookies.
+
+Customise
+Reject All
+Accept All
+Sign in
+Back to the calendar
+
+DOOR 22 · DECEMBER 22
+
+🛠️
+Train Your Own nanoTabPFN
+
+Open · entries close 12 Jan, 23:59 CET (13d 13h left)
+
+Build a tiny TabPFN from scratch, then change one thing and see what happens.
+
+PRIZE FOR THE WINNER
+€500 gift card
+
+🧝 A message from the Prior elves
+
+The youngest elf, Sprout, has been staring at TabPFN all month and finally asked the question nobody else dared to: “But how does it work?” The senior elves exchanged looks. So the workshop has set up a tiny forge where anyone can build their own miniature TabPFN from scratch: nanoTabPFN. Sprout wants company. Build one alongside them, then change something and see what happens.
+
+The challenge
+
+nanoTabPFN is a tiny version of TabPFN you can train yourself on a laptop in a reasonable amount of time. The DeepLearning.AI course walks you through it step by step.
+
+Train your own nanoTabPFN, then change one thing and see what happens. That one thing could be:
+
+The prior (the synthetic data it’s trained on): add a new kind of relationship, more noise, different distributions
+The architecture: attention layers, size, context length
+The training setup: more steps, a different schedule
+The evaluation: test it on a kind of data the baseline struggles with
+
+You don’t need to beat the real TabPFN. The point is to learn how the pieces fit, and show something the baseline doesn’t do.
+
+What to submit
+
+The simplest version that counts:
+
+Train the baseline nanoTabPFN from the course
+Change one thing (prior, architecture or training) and train again
+Compare the two on a few small real datasets
+A README explaining what you changed and why, plus a short video
+Standout submissions
+A clear hypothesis (“a prior with X will help on data with Y”) and a result that tests it
+Evaluation on a wider set of real datasets
+Training someone else can reproduce on a laptop or free Colab, with runtime noted
+An explanation a newcomer could follow of how the prior shapes what the model learns
+Share your trained weights
+What the judges will look for
+Did you understand what you built
+A creative use case: a change that targets a real kind of data or problem, not a random knob
+An explainer video (ideally): explain it so Sprout gets it
+Honest comparison against the baseline
+Clarity
+Helpful resources
+DeepLearning.AI course (go to final lesson) ↗
+Pretrain nanoTabPFN cookbook (same notebook used in DeepLearning.AI) ↗
+nanoTabPFN repo ↗
+TabPFN repo ↗
+TabPFN paper: original (arXiv) ↗
+TabPFN paper: Nature 2025 ↗
+Ready to submit?
+Sign up or log in with a free Prior Labs account, then join Advent of TabPFN-4 to submit an entry for this door.
+
+PRIZE FOR THE WINNER
+€500 gift card
+
+Sign in to submit
+
+===== DOOR 24 =====
+We value your privacy
+
+We use cookies to enhance your browsing experience, serve personalised ads or content, and analyse our traffic. By clicking "Accept All", you consent to our use of cookies.
+
+Customise
+Reject All
+Accept All
+Sign in
+Back to the calendar
+
+DOOR 24 · DECEMBER 24
+
+🖼️
+Multimodal TabPFN
+
+Open · entries close 14 Jan, 23:59 CET (15d 13h left)
+
+Help TabPFN read the text and see the images in your tables.
+
+PRIZE FOR THE WINNER
+€500 gift card
+
+🧝 A message from the Prior elves
+
+The last door. This year the wish lists came in with drawings and little notes attached: “a red bike like this one”, “something that sounds like the ocean”. Elf Holly runs the sorting room and TabPFN has been great at the numbers and categories, but it can’t read the notes or look at the drawings, so those columns get thrown out. Holly is sure the drawings matter. “Help TabPFN see and read, and I’ll save you a slice of the big cake.”
+
+The challenge
+
+Plenty of real tables have a product description, a review, a photo or a document attached to each row. TabPFN works on numbers and categories, so those columns usually get dropped. That’s a waste.
+
+Find a good way to turn text and image columns into features TabPFN can use, and show it improves results on a multimodal tabular benchmark (STRABLE or MulTaBench). The question is less “which embedding model” and more “how do you compress rich columns into a small number of useful features”.
+
+What to submit
+
+The simplest version that counts:
+
+Pick two or three datasets from STRABLE or MulTaBench
+Baseline: TabPFN (ideally TabPFN-4) with the text/image columns dropped
+Your version: embed the text/image columns (any off-the-shelf model), reduce to a manageable number of features, run TabPFN
+A table comparing the two, a README, and optionally a short video
+Standout submissions
+A preprocessing recipe that works across datasets, not one tuned per dataset
+Smart handling of TabPFN’s feature limits: dimensionality reduction, feature selection, summarisation via an LLM
+An ablation showing which part of the pipeline drives the gain
+Results across the full benchmark
+Honest reporting where the extra columns didn’t help
+What the judges will look for
+Measured improvement over the drop-the-columns baseline
+A creative solution: a method where the text or image representation improves over standard pipelines
+An explainer video (ideally): show us what the model can now “see” that it couldn’t before
+Generality and understanding of why it works
+Reproducibility
+Helpful resources
+Example notebook ↗
+STRABLE benchmark ↗
+MulTaBench benchmark ↗
+TabPFN repo ↗
+TabPFN extensions ↗
+Ready to submit?
+Sign up or log in with a free Prior Labs account, then join Advent of TabPFN-4 to submit an entry for this door.
+
+PRIZE FOR THE WINNER
+€500 gift card
+
+Sign in to submit
