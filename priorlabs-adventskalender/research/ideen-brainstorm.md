@@ -1,70 +1,79 @@
-# Ideen-Brainstorm (Advent of TabPFN-4) — v2
+# Ideen-Brainstorm (Advent of TabPFN-4) — v3
 
-> **Status:** verworfen 30.12. — Subagenten abgebrochen, Kram aufgeräumt.
-> Olist-Daten bleiben als Cache stehen (`submission/door-15-tabpfn-rel/data/`, 42 MB, .gz).
-> Grund: Print-Farm-Idee (15.1) war Extrapolation aus leerem Repo-Stub; Owner-Wunsch nach neuen Ideen.
-> Altes Repo `advent-tabpfn/` (hobby-Root): nur `tag22-nanoTabPFN.md` — eigener Scraping-Lauf, unverändert.
-> **Vollständiger alter Text:** Git-History (Commit `8946b19` + Vorgänger) oder `research/plan-review-gpt-sol.md`.
+> **Status:** v2 (G1: Roman) → heute v3, weil der User „überlege, zu welchem Door Roman passt".
+> Olist-Cache bleibt: `submission/door-15-tabpfn-rel/data/`, ~42 MB, .gz.
+> Quelle der Türtexte: `research/doors-fulltext.txt` (Scrape vom Event-Site).
 
 ---
 
-## v2 — Suchkriterien des Users (30.12.): „fortschrittlich & aktuell"
-> Initial: „was Neues überlegen" → dann „irgendetwas fortschrittliches, bspw. mit den…"
-> und der Ausschlag: **„Grace Roman Space Telescope ist das neue"** (JWST = Vorgänger-Impuls).
-> Recherche: Web-Suchen + Door-Fulltexts + Hugging-Face-Model-Cards (1.1.2027-Brücke).
+## Das映射: Roman-Microlensing (RMDC26) × die fünf offenen Doors
 
-## G1 · ROMAN-MICROLENSING — „Was Roman sehen wird — aus Tabellen" ⭐ Empfehlung
+### ⭐ Door 22 — „Train Your Own nanoTabPFN" — **DER MATCH**
+> Briefing: tiny TabPFN from scratch → **change ONE thing** → compare. „You don't need to beat the real TabPFN."
+> „A creative use case: **a change that targets a real kind of data or problem, not a random knob**."
 
-**Datenlage (RMDC26, public, CC0 — Roman Microlensing Data Challenge 2026):**
-- Trainings-Tier `RGES-PIT/MachineLearning`: **372.655 Events**, 3 Parquet-Tabellen:
-  - `_meta` (372k Zeilen): Labels `sim_label` + ~60 physikalische Parameter (tE_helio, u0lens1,
-    piE/piEe/piEN, Planet_mass/q/s/period, Lens_Mass, fs_F146…, extinction) + `final_weight`
-  - `_obs` (**18,4 Mrd. Zeilen, ~172 GB**): Flux-Zeitreihen (event_id, epoch_id, filt F087/F146/F213,
-    flux_uJy, flux_err, true_flux, saturation_flag) — nie lokal speichern!
-  - `_epoch` (98.974 Zeilen): bjd + Teleskop-Position (obs_x/y/z) → Parallaxe-Signatur
-- 3 Sim-Klassen: `1S1L` (Einzel-Linse), `1S2L` (Stern+Planet), `2S2L` (+ binäre Quelle)
-- Anomalie-Flag: `ObsGroup_0_chi2 > 160` → Anomalie (Planet-Perturbation, Caustics, finite-source)
-- Zugriff: DuckDB remote auf `hf://datasets/RGES-PIT/MachineLearning/...` — per-Event-Query ohne Full-Download.
+- **Das eine Ding:** Roman-Events sind *kursive* tabellarische Probleme —
+  `1S1L` (299k) vs. `1S2L` (35,6k) vs. `2S2L` (42,9k) = **starkes Klassen-Imbalance (~8:1:1)**
+  + Anomalien (`ObsGroup_0_chi2`-Schwelle) + `is_out_of_season`-Lücken.
+- **Hypothese (exakt das, was die Judges wollen):** *„Ein Prior, der unbalancierte, anomalienschiebe-
+ ichtige Tabellen sieht (z. B. via class-aware synthetic sampling beim nanoTabPFN-Training),
+  hilft auf Roman-artigen Events — und wird am echten TabPFN auf denselben Events gemessen."*
+- **Evaluation:** nanoTabPFN-Baseline vs. variant (unser Change) auf meta-Tabellen (372k, ≤60 Spalten,
+  Laptop-Standard; Subsample pro Klasse für die kleinste Variant) + echte TabPFN-Referenz,
+  Metrik pro Klasse. `final_weight`-Resampling = zweite, ehrliche Achse.
+- **Dokumentierter Vergleichspunkt:** BinML (arXiv 2612.04300) — NN auf partiellen Kurven:
+  AP 0.843 (finetuned) vs. 0.436 (in-house GBDT-Achse) → wir vergleichen *dieselbe* Achse,
+  mit TabPFN als drittem Pol.
+- **Warum 22 und nicht 10/15/17:** (a) Roman braucht keine Sim/Robotik, (b) nanoTabPFN = ehrlicher,
+  kleiner Scope als „300+-Spalten-Tabellen in 5 Tagen", (c) „change one thing" = unsere Bias-Story
+  trifft das wörtliche Kernkriterium.
 
-**Warum das gewinnt:**
-1. **Topical:** Roman = *das* neue Weltraumteleskop (Launch ~2027; User-Exact-Wort: „das neue").
-   RMDC26 lief 2026 als offizieller Community-Challenge — Daten frisch, Judges kennen das Teleskop.
-2. **Rein tabular:** meta-Tabelle = normale Tabelle; keine Bilder, keine Light-Curve-Arrays nötig
-   (falls doch: pro Event aggregierte Flux-Features aus `_obs` — aber meta reicht für Start).
-3. **TabPFN-Passung:**
-   - Klassifikation `sim_label` (1S1L vs. 1S2L vs. 2S2L) aus physikalischen Parametern
-   - Regression `Planet_mass` (nur 1S2L/2S2L) — kleine Stichprobe (~31k bzw. ~41k Events) = TabPFN-Sweet-Spot
-   - Binär: Anomalie (`ObsGroup_0_chi2`-Schwelle) — mit/ohne `is_out_of_season`-Filter als Ablation
-4. **Story:** „TabPFN lernt, was Roman sehen wird — statt Light Curves zu fitten, liest es die
-   Tabellen der Challenge." + ehrliche Vergleichsachse: `final_weight`-Resampling (bias-korrigiert) vs. roh.
-5. **Aufwand:** meta+epoch sind klein (< 1 GB). `_obs` nur für aggregierte Features pro Event
-   (median/amp/rise-time/peak-flux je Filter) — per remote-Query gesampelt (z. B. 20k Events).
+### Door 10 — „Best Predictive Agent" — **ZWEITER TRÄGER (Deadline HEUTE!)**
+> Briefing: LLM-Agent, der Frage+CSV annimmt, Routing „prediction vs. lookup" macht, sonst TabPFN ruft.
 
-**Machbarkeit & Grenzen:**
-- v4-Limits: train_set_max_rows 10M ✓ (372k), max_cols 23k ✓, cells 20,48 Mrd ✓
-- Fallstrick: `is_out_of_season`-Events (Peak in Lücke) sind schwer → Ablation zeigen, nicht verstecken.
-- Referenzpunkt aus der Literatur: BinML (arXiv 2612.04300) — NN auf partiellen Kurven AP 0.843 vs.
-  GBDT 0.436 → wir vergleichen TabPFN gegen *diese* Achse, Story schärft sich.
+- **Roman-Frisch-Trick:** Frage-Sample = echte RMDC26-Fragen („Ist dieses Event planetary?
+  Welcher planetare Kandidat? Welches Event hat Anomalie?"), Dataset = meta-CSV.
+  Routing-Entscheidung wird für den User sichtbar + begründet („prediction, weil Y gesucht wird").
+- **Standout-Features** fast geschenkt: TabPFN-4-`feature_importances` als „welche Features
+  zählten"-Erklärung, uncertainty = „wie sicher ist die Anomalie?", MCP-Server statt Handglue.
+- **Aber:** Deadline **heute 23:59 CET**. Nur machbar als *Schlank-Variante* (Agent + Routing +
+  Video ≈ 1 Tag) — oder als späterer Zweittür-Eintrag für D22 (gleiche Daten, anderer Frame!).
 
-## G2 · Exoplanet-Transit-Triage (NASA Exoplanet Archive) — Fallback Nr. 1
-- `toi`-Tabelle (ExoFOP-CSV): TESS-Disposition TFOPWG (CP/KP/FP/PC) + Period/Duration/Depth
-- Klassifikation Disposition aus stellar-parametrischen Features; Ground Truth: Astronet/ExoMiner
-- *Stärke:* riesige Community, verifizierbare Labels. *Schwäche:* weniger „fresh" (Kepler-Jahrmarkt).
+### Door 17 — „Give Tabby Limbs" — **ROMAN ALS CONTROL-LOOP? SCHWACH**
+> Briefing: TabPFN in Roboter-/Drohnen-/Sensor-Loop; „A simulator counts."
 
-## G3 · JWST-Spektren / Stellar-Population (Fallback Nr. 2)
-- Public-Spectral-Libraries (NIRSpec/MIRI-Zoom) → Tabellen (Wellenlängen-Bins, Linien-Fluxes)
-- Regression photometrische Rotverschiebung / Klassifikation Typ
-- *Stärke:* JWST-Impuls bleibt erhalten. *Schwäche:* „das alte" Teleskop; Datasets schwer kuratiert.
+- Roman ist eine *beobachtete* Population, kein Loop. Mögliche Umwege:
+  - **Slew-Scheduling:** TabPFN sagt „nächstes Event vs. Warteliste" → Simulator (Weltraum-Teleskop-Sim,
+    z. B. GULLS-Tools) → aber mehr Bauarbeit als Ertrag.
+  - **Mentimeter-Trick:** Sensor-Loop aus dem RMDC26 `_obs`-Substream (Epoch-Positionen) → Flotten-
+    Management. Konstruiert.
+- → Nur wenn User unbedingt den Loops-Slot will; nicht der natürliche Ort für Roman.
 
-## G4 · Duck-Pipeline (Door-17-Randnotiz — Keep for later)
-- Microduck-Walk aus Sensoren, `duckpfn`-Trick (1 Table = 1 predict), Sturz-Prognose 0,5 s voraus
-- Simulator zählt; eigener Spin statt bloßem Cookbook-Nachbau. Nur falls User Door 17 will.
+### Door 15 — „TabPFN-Rel" — Olist bleibt (relational), Roman passt *nicht*
+- RMDC26 ist eine flache meta-Tabelle (Event = Zeile). Relational nur erzwungen:
+  event↔epoch↔obs (1:N) — aber genau das ist der 172-GB-Teil, den wir remote sampeln müssten.
+- → Olist-Kandidat steht weiter zur Wahl (relational = Olists Herz), Roman in D15 erzwungen.
+
+### Door 24 — „Multimodal TabPFN" — Roman als *Zweit*-Eintrag möglich
+- STRABLE/MulTaBench sind Pflicht; Roman könnte dort als Extra-Datensatz rein
+  (Beschreibungen/Bilder zu Events?) — aber die Roman-Faszination sitzt in der *Tabelle*,
+  nicht im Bild. → Schwaches Verhältnis Aufwand/Ertrag.
 
 ---
 
-## Empfehlung & offene Entscheidung
+## Empfehlung
 
-**G1 (Roman-Microlensing)** als neuer Hauptkandidat: topical, frisch, rein tabular, Tabular-Passung
-(Kontext = Event, Population = 372k Events). Nächster Schritt: User entscheidet Ziel-Door —
-D10 leer (31.12., heute!) · D15 (5.1., Olist-Fund bleibt) · D17 (7.1.) · D22 (12.1.) · D24 (14.1.).
-**Frage:** Wo einreichen — und ob G1 auf die eine oder drei Slots soll?
+1. **Door 22 (nanoTabPFN) = Roman-Heimat.** Story: „Ein nano-TabPFN, der imbalance- und
+   anomalien-schiube Richttaffen lernt — gemessen an RMDC26 (Roman Microlensing Data Challenge 2026)."
+   Deadline 12.1. → 13 Tage. Changes auf dem Laptop, Referenz = echtes TabPFN-4.
+2. **Door 10 (Agent), falls heute Abend noch Zeit ist** — identische Daten, anderer Frame
+   (Routing/Explainability). Sonst als zweiter Slot bei D22 oder später bei D24-Duselfrage? nein.
+3. **Olist für D15** weiter im Standby (5.1.) — relational ist Olists自然; Roman verdrängt es nicht.
+4. G2 (Exoplanet-Transit, NASA Archive) bleibt Plan-B: gleiche Story, schwächer „das neue"-Faktor.
+
+## Nächste Schritte (Vorschlag)
+- [ ] User bestätigt: D22 als Roman-Ziel (+ optional D10 heute)
+- [ ] `RGES-PIT/MachineLearning` meta+epoch remote pullen (DuckDB `hf://`), Subsample ~50k Events,
+      Klassen-Balance-Report + erste TabPFN-4-Baseline-Klassifikation (3-Klassen)
+- [ ] daraus: nanoTabPFN-Variante (imbalance-aware prior) spezifizieren + Trainingsplan (Laptop)
+- [ ] README-Gerüst + Video-Sketch für die Judges
