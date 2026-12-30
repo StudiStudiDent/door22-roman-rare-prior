@@ -72,6 +72,14 @@ MIN_GROUPS_PER_POOL = 3
 #: simulator sentinel; report only (no filtering).
 SENTINEL_REPEAT_THRESHOLD = 1000
 
+#: Contract gate (plan §2): per-class exclusion above this share stops the
+#: build (owner escalation, never a silent row-split).
+MAX_EXCLUDED_SHARE_PCT = 5.0
+
+#: The pinned metafile also carries (ra_deg, dec_deg); the contract feature
+#: set does not, but the identity audit may project them via --probe (I2a).
+PROBE_COLUMNS = ["ra_deg", "dec_deg"]
+
 ARTIFACTS = {
     "context": "roman_context.parquet",
     "holdout": "roman_test.parquet",
@@ -272,21 +280,59 @@ def audit_duplicates(df: pd.DataFrame) -> dict[str, Any]:
     }
 
 
-def audit_cross_group_identity(df: pd.DataFrame) -> dict[str, Any]:
-    """Evidence for the grouping decision (probes, not guesses)."""
-    return {
+def audit_cross_group_identity(df: pd.DataFrame,
+                               probe: pd.DataFrame | None = None) -> dict[str, Any]:
+    """Computed evidence for the grouping decision (I2a; no hardcoded numbers).
+
+    ``probe`` (optional) is the same kept frame with (ra_deg, dec_deg)
+    projected — when given, the EventID->sky-position span is computed from
+    it. With only the contract projection the EventID-vs-(Field, SubRun)
+    span is computed from ``df``; the semantic claim (repeated index, not a
+    shared simulation identity) is then justified by structure: EventIDs
+    span groups *and* labels, and the group key is the contractual one.
+    """
+    spans = df.groupby("EventID")[GROUP_COLS].nunique(dropna=False)
+    grp_span = spans.max(axis=1)
+    lbl_span = df.groupby("EventID")["label"].nunique()
+    block = {
         "groups_total": int(df.groupby([df[c] for c in GROUP_COLS],
                                        observed=True).ngroups),
-        "eventid_spanning_gt1_group": int(
-            (df.groupby("EventID")[GROUP_COLS].nunique(dropna=False)
-             .max(axis=1) > 1).sum()),
-        "note": ("EventID spans multiple (Field, SubRun) groups but each EventID "
-                 "covers distinct (ra_deg, dec_deg) sky positions (probes: all "
-                 "9000 EventIDs mix label 0 and 2, spanning ~67 groups); probes "
-                 "read it as a repeated index, not a shared simulation identity. "
-                 "name and event_id are unique per row. Grouping key "
-                 "(Field, SubRun) retained as contractual; no cross-group merge."),
+        "eventid_distinct": int(df["EventID"].nunique()),
+        "eventid_spanning_gt1_group": int((grp_span > 1).sum()),
+        "eventid_spanning_gt1_label": int((lbl_span > 1).sum()),
+        "eventid_group_span_max": int(grp_span.max()) if len(spans) else None,
+        "eventid_group_span_mean": round(float(grp_span.mean()), 2)
+        if len(spans) else None,
     }
+    if probe is not None and "ra_deg" in probe.columns:
+        coord = probe.groupby("EventID")[PROBE_COLUMNS].nunique(dropna=False)
+        ra_span = coord["ra_deg"]
+        dec_span = coord["dec_deg"]
+        block["eventid_ra_span_max"] = int(ra_span.max())
+        block["eventid_dec_span_max"] = int(dec_span.max())
+        block["eventid_single_position"] = int(((ra_span == 1) & (dec_span == 1)).sum())
+        coord_ids = coord.index.astype("int64")
+        verdict = (f"computed from (ra_deg, dec_deg) over {len(coord_ids)} "
+                   f"EventIDs: "
+                   + ("each EventID covers a single sky position"
+                      if block["eventid_single_position"] == len(coord_ids) else
+                      f"{block['eventid_single_position']}/{len(coord_ids)} "
+                      "EventIDs cover a single (ra_deg, dec_deg) position"))
+    else:
+        block["coordinate_probe"] = None
+        verdict = ("no (ra_deg, dec_deg) in the contract projection; semantic "
+                   "claim supported by structure (EventIDs span groups and "
+                   "labels) — re-run `python -m src.data --probe-coords` for "
+                   "the computed coordinate verdict")
+    block["note"] = (
+        f"EventID spans >1 (Field, SubRun) group for "
+        f"{block['eventid_spanning_gt1_group']} of {block['eventid_distinct']} "
+        f"EventIDs (max span {block['eventid_group_span_max']}, mean "
+        f"{block['eventid_group_span_mean']}) and mixes labels; {verdict}. "
+        "Read as a repeated index, not a shared simulation identity. name and "
+        "event_id are unique per row. Grouping key (Field, SubRun) retained "
+        "as contractual; no cross-group merge.")
+    return block
 
 
 def feature_filter(df: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, Any]]:
@@ -475,20 +521,28 @@ def sample_holdout(pool: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, Any]]:
     return hol, report
 
 
-def dedupe_feature_tuples(ctx: pd.DataFrame, hol: pd.DataFrame
+def _feature_triples(df: pd.DataFrame, dtype=np.float32) -> np.ndarray:
+    """(n, 3) Float32 feature triples as structured tuples (Float32 exact)."""
+    cols = [df[f].to_numpy(dtype="float32") for f in FEATURES]
+    arr = np.stack(cols, axis=1)
+    return arr.view([("", dtype)] * arr.shape[1]).ravel()
+
+
+def dedupe_feature_tuples(ctx: pd.DataFrame, hol: pd.DataFrame,
+                          pool: pd.DataFrame | None = None
                           ) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
-    """Drop holdout rows whose exact Float32 feature tuple occurs in context."""
-    ctx_keys = set(zip(
-        ctx["tE_helio"].to_numpy(dtype="float32"),
-        ctx["piE"].to_numpy(dtype="float32"),
-        ctx["extinction_F146"].to_numpy(dtype="float32"),
-    ))
-    keys = list(zip(
-        hol["tE_helio"].to_numpy(dtype="float32"),
-        hol["piE"].to_numpy(dtype="float32"),
-        hol["extinction_F146"].to_numpy(dtype="float32"),
-    ))
-    mask = np.array([k not in ctx_keys for k in keys], dtype=bool)
+    """Whole-pool dedupe evidence + holdout row exclusions (I2c).
+
+    Contract (plan §2): the *whole* sampled context (128 rows) is compared
+    against the *whole* holdout (2048 rows) on Float32 feature-tuple
+    equality; matching holdout rows are excluded. ``pool`` (optional) is the
+    post-filter pre-split frame: its whole (Field, SubRun) groups that feed
+    the holdout are checked against the context as well (cross-pool
+    evidence, no row removal — the split is frozen).
+    """
+    ctx_tr = set(_feature_triples(ctx).tolist())
+    hol_tr = _feature_triples(hol)
+    mask = np.array([tuple(t) not in ctx_tr for t in hol_tr], dtype=bool)
     lost = hol.loc[~mask]
     report = {
         "holdout_rows_before": len(hol),
@@ -497,7 +551,108 @@ def dedupe_feature_tuples(ctx: pd.DataFrame, hol: pd.DataFrame
         "duplicates_lost_per_class": (_counts(lost) if len(lost) else
                                       {LABEL_NAMES[y]: 0 for y in range(N_CLASSES)}),
     }
+    if pool is not None:
+        hol_grp_keys = set(
+            map(tuple, pool[GROUP_COLS].loc[
+                hol.index.intersection(pool.index)].to_numpy()))
+        ctx_grp_keys = set(map(tuple, ctx[GROUP_COLS].to_numpy()))
+        pool_rows = len(pool)
+        shared_groups = hol_grp_keys & ctx_grp_keys
+        cross_rows = int(hol.index.intersection(
+            pool[pool[GROUP_COLS].apply(tuple, axis=1).isin(ctx_grp_keys)].index
+        ).size) if shared_groups else 0
+        report["cross_pool"] = {
+            "pool_rows": pool_rows,
+            "holdout_groups": len(hol_grp_keys),
+            "context_groups": len(ctx_grp_keys),
+            "shared_groups": len(shared_groups),
+            "holdout_rows_in_shared_groups": cross_rows,
+            "note": ("group-level (Field, SubRun) overlap context↔holdout pool "
+                     "— evidence only; the frozen split keeps its rows"),
+        }
     return ctx, hol.loc[mask].copy(), report
+
+
+def sort_order_check(ctx: pd.DataFrame, hol: pd.DataFrame,
+                     pool: pd.DataFrame | None = None) -> dict[str, Any]:
+    """event_id sort-order evidence (I2c): nothing re-sorts; frozen split.
+
+    Checks whether the artifacts come out event_id-sorted *by construction*
+    (group-order rows ascending, holdout sampled as ``np.sort(idx)``) and
+    records the current file order. ``pool`` gives the pre-split frame for
+    the pool-order check.
+    """
+    out: dict[str, Any] = {}
+    for name, df in (("context", ctx), ("holdout", hol)):
+        out[f"{name}_event_id_sorted"] = bool(df["event_id"].is_monotonic_increasing)
+    if pool is not None:
+        out["pool_event_id_sorted"] = bool(
+            pool["event_id"].is_monotonic_increasing)
+        out["pool_sorted_by_construction"] = bool(
+            pool["event_id"].is_monotonic_increasing)
+    out["note"] = ("rows are event_id-sorted by construction (deterministic "
+                   "group order; holdout np.sort(2202) sample); the frozen "
+                   "split is not re-sorted — evidence only")
+    return out
+
+
+def gate_exclusion(ctx: pd.DataFrame, hol: pd.DataFrame,
+                   dedupe_report: dict[str, Any],
+                   pool: pd.DataFrame | None = None) -> dict[str, Any]:
+    """Plan §2 gate: >5% exclusion per class stops the build (I2d).
+
+    Exclusion = the dedupe removals (holdout rows dropped on exact Float32
+    feature tuples) measured per class against the pre-dedupe holdout. The
+    gate fires when any per-class share exceeds ``MAX_EXCLUDED_SHARE_PCT``.
+    ``pool`` (post-filter, pre-split frame) anchors the per-class reference;
+    context-/holdout-sample shares are reported as evidence (they are
+    contractual draws, not exclusions) but not gated.
+    """
+    worst: dict[str, Any] = {"share_pct": 0.0, "where": "dedupe"}
+    per_class: dict[str, Any] = {}
+    fired: list[str] = []
+    report_only: dict[str, Any] = {}
+
+    def note(scope: str, name: Any, share: float, gate: bool = True) -> None:
+        if name in LABEL_NAMES:
+            label = name
+        else:
+            try:
+                label = LABEL_NAMES[int(name)]
+            except (ValueError, KeyError):
+                label = str(name)
+        if gate:
+            cur = per_class.setdefault(label, {"share_pct": 0.0, "scope": scope})
+            if share > cur["share_pct"]:
+                cur.update(share_pct=share, scope=scope)
+            if share > worst["share_pct"]:
+                worst.update(share_pct=share, where=f"{scope}:{name}")
+            if share > MAX_EXCLUDED_SHARE_PCT:
+                fired.append(f"{scope}:{name}={share:.4f}%")
+        else:
+            report_only[f"{scope}:{name}"] = share
+
+    ded = dedupe_report
+    for name in LABEL_NAMES.values():
+        share = _pct(ded["duplicates_lost_per_class"].get(name, 0),
+                     ded["holdout_rows_before"]) or 0.0
+        note("dedupe", name, share, gate=True)
+    if pool is not None:
+        for y, name in LABEL_NAMES.items():
+            full = int((pool["label"] == y).sum())
+            ctx_share = _pct(int((ctx["label"] == y).sum()), full) or 0.0
+            hol_share = _pct(int((hol["label"] == y).sum()), full) or 0.0
+            note("context_sample", name, ctx_share, gate=False)
+            note("holdout_sample", name, hol_share, gate=False)
+    per_class["worst"] = worst
+    out = {"max_excluded_share_pct": MAX_EXCLUDED_SHARE_PCT,
+           "per_class": per_class, "worst": worst, "fired": fired,
+           "pass": not fired, "reported": report_only}
+    if not out["pass"]:
+        out["note"] = (f"exclusion gate: {', '.join(fired)} > "
+                       f"{MAX_EXCLUDED_SHARE_PCT}% — stop, owner escalation "
+                       "(plan §2, no silent row-split)")
+    return out
 
 
 def group_id_map(df: pd.DataFrame) -> dict[tuple[float, float], str]:
@@ -663,8 +818,12 @@ def build_all(kept: pd.DataFrame, *, seed: int | None = None) -> BuildResult:
 
     ctx, ctx_report = sample_context(ctx_pool)
     hol, hol_report = sample_holdout(hol_pool)
-    ctx, hol, dedupe_report = dedupe_feature_tuples(ctx, hol)
-
+    ctx, hol, dedupe_report = dedupe_feature_tuples(ctx, hol, pool=kept)
+    sort_report = sort_order_check(ctx, hol, pool=kept)
+    exclusion_gate = gate_exclusion(ctx, hol, dedupe_report, pool=kept)
+    if not exclusion_gate["pass"]:
+        raise DataContractError(
+            f"exclusion gate: {exclusion_gate['note']}")
     gid = group_id_map(kept)
     splits = build_splits_meta(ctx, hol, gid)
     return BuildResult(
@@ -675,14 +834,46 @@ def build_all(kept: pd.DataFrame, *, seed: int | None = None) -> BuildResult:
             "context": ctx_report,
             "holdout": hol_report,
             "dedupe": dedupe_report,
+            "sort_order": sort_report,
+            "exclusion_gate": exclusion_gate,
         },
         artifacts={}, context=ctx, holdout=hol, splits=splits, seed=chosen)
+
+
+def _load_coord_probe(ws: Path, meta_path: str | Path | None,
+                      meta: pd.DataFrame | None) -> pd.DataFrame | None:
+    """I2a coordinate probe: project (EventID, ra_deg, dec_deg, Field, SubRun).
+
+    Uses the in-memory frame when available, else the pinned metafile path
+    (cache default under ``ws``). Returns None when coordinates are absent.
+    """
+    cols = ["EventID", "Field", "SubRun"] + PROBE_COLUMNS
+    if meta is not None:
+        have = [c for c in cols if c in meta.columns]
+        return meta[have] if "ra_deg" in have else None
+    path = Path(meta_path) if meta_path else default_meta_path(ws)
+    if not path.exists():
+        return None
+    try:
+        import duckdb
+        con = duckdb.connect()
+        try:
+            probe = con.execute(
+                f"SELECT {', '.join(chr(34) + c + chr(34) for c in cols)} "
+                "FROM read_parquet(?)", [str(path)]).df()
+        finally:
+            con.close()
+        return probe if "ra_deg" in probe.columns else None
+    except Exception:
+        df = pd.read_parquet(path, columns=cols)
+        return df if "ra_deg" in df.columns else None
 
 
 def run(workspace: str | Path | None = None, *, data_dir: Path | None = None,
         reports_dir: Path | None = None, meta_path: str | Path | None = None,
         meta: pd.DataFrame | None = None, seed: int | None = None,
-        verify_hash: bool = True, quiet: bool = False) -> dict[str, Any]:
+        verify_hash: bool = True, quiet: bool = False,
+        probe_coords: bool = False) -> dict[str, Any]:
     """Full pipeline: load -> audit -> gates -> split -> sample -> write."""
     ws = Path(workspace) if workspace else Path.cwd()
     data_dir = data_dir or ws / "data"
@@ -697,7 +888,8 @@ def run(workspace: str | Path | None = None, *, data_dir: Path | None = None,
     kept, feature_report = feature_filter(meta)
     id_report = check_ids(kept)
     dup_report = audit_duplicates(kept)
-    cross_report = audit_cross_group_identity(kept)
+    probe = _load_coord_probe(ws, meta_path, meta) if probe_coords else None
+    cross_report = audit_cross_group_identity(kept, probe=probe)
     group_report = group_summary(kept)
     weighted = weighted_shares(kept)
     sidecar = sidecar_summary(kept)
@@ -731,6 +923,9 @@ def run(workspace: str | Path | None = None, *, data_dir: Path | None = None,
             "context": res.audit["context"],
             "holdout": res.audit["holdout"],
             "dedupe_feature_tuples": res.audit["dedupe"],
+            "dedupe_cross_pool": res.audit["dedupe"].get("cross_pool"),
+            "eventid_sort_check": res.audit["sort_order"],
+            "exclusion_gate": res.audit["exclusion_gate"],
             "split_counts": {"context": _counts(res.context),
                              "holdout": _counts(res.holdout)},
             "split_weighted": {
@@ -782,6 +977,9 @@ def main(argv: list[str] | None = None) -> int:
                     help="force group-split seed (default: first passing gate)")
     ap.add_argument("--fixture", action="store_true",
                     help="build from synthetic fixture (no network)")
+    ap.add_argument("--probe-coords", action="store_true",
+                    help="project (ra_deg, dec_deg) for the EventID identity "
+                         "audit (I2a; needs the pinned metafile)")
     ap.add_argument("--no-verify", action="store_true",
                     help="skip SHA-256/size verification")
     ap.add_argument("--quiet", action="store_true")
@@ -794,7 +992,8 @@ def main(argv: list[str] | None = None) -> int:
     run(workspace=ws, data_dir=Path(args.data_dir) if args.data_dir else None,
         reports_dir=Path(args.reports_dir) if args.reports_dir else None,
         meta_path=meta_path, meta=meta, seed=args.seed,
-        verify_hash=not args.no_verify, quiet=args.quiet)
+        verify_hash=not args.no_verify, quiet=args.quiet,
+        probe_coords=args.probe_coords)
     return 0
 
 

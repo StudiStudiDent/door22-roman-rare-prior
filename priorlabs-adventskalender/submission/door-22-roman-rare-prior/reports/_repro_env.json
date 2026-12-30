@@ -1,0 +1,115 @@
+{
+  "python": "3.12.16",
+  "platform": "macOS-27.3.1-arm64-arm-64bit",
+  "chip": "Apple M5 Pro",
+  "cpu_count": 18,
+  "torch": "2.16.0",
+  "device_eval_default": "cpu",
+  "device_train_full": "mps",
+  "pins": {
+    "cookbook": "tabpfn-cookbook notebooks/pretrain_nanotabpfn.ipynb @ e1af3bef59872eaff2fe241538ab70dc49138c80",
+    "nanotabpfn": "automl/nanoTabPFN @ 6071eec58a1a3225854480125001d5a62e279f6d"
+  },
+  "train_runs": {
+    "course-2402": {
+      "config_hash": "6ace0925ba3e27e878e3c30ea8c493aab4414339bd806e1adf56002cf5696170",
+      "device": "mps",
+      "total_wall_s": 235.894
+    },
+    "rare3-2402": {
+      "config_hash": "1504400437c64baae98551308dcccf2b0c794717d467bec84e3843cd7397279e",
+      "device": "mps",
+      "total_wall_s": 347.212
+    },
+    "rare3-2403": {
+      "config_hash": "1504400437c64baae98551308dcccf2b0c794717d467bec84e3843cd7397279e",
+      "device": "mps",
+      "total_wall_s": 357.711
+    },
+    "rare3-2404": {
+      "config_hash": "1504400437c64baae98551308dcccf2b0c794717d467bec84e3843cd7397279e",
+      "device": "mps",
+      "total_wall_s": 344.479
+    }
+  },
+  "source": {
+    "sha256": null,
+    "revision": "a338d5bab441b5caf551d2fea9469aadfdc81ec1",
+    "bytes": null,
+    "meta_name": null,
+    "dataset": null
+  },
+  "data": {
+    "context": {
+      "sha256": "a76cea0596790ef8d6f2b750c077e9bf368d388da0ad45c9da4692b02b8e36d4",
+      "live": "a76cea0596790ef8d6f2b750c077e9bf368d388da0ad45c9da4692b02b8e36d4",
+      "match": true
+    },
+    "holdout": {
+      "sha256": "c765423b83d8ab244fb6fb5efaffc2dcf38a22797bbe463e52948bb66adb6d04",
+      "live": "c765423b83d8ab244fb6fb5efaffc2dcf38a22797bbe463e52948bb66adb6d04",
+      "match": true
+    },
+    "splits": {
+      "sha256": "b65877bdc89c157f181af8086d4127868592a896c2dd5555206040446fda2631",
+      "live": "b65877bdc89c157f181af8086d4127868592a896c2dd5555206040446fda2631",
+      "match": true
+    }
+  },
+  "checkpoints": {
+    "course/step-500": {
+      "sidecar": "58721a130592066e6e30c13a510b70b252ed90b817f90a746b721ee9f1247229",
+      "live": "58721a130592066e6e30c13a510b70b252ed90b817f90a746b721ee9f1247229",
+      "match": true
+    },
+    "course/step-2000": {
+      "sidecar": "fda9e6fb66d5f40c0fb01447824c2fc4ac54b43fc5b420f3cf904f60648b0a39",
+      "live": "fda9e6fb66d5f40c0fb01447824c2fc4ac54b43fc5b420f3cf904f60648b0a39",
+      "match": true
+    },
+    "rare3/step-500": {
+      "sidecar": "d2a6b5c1ee203287c534d6f7935a651e2926578b30eab8a14d552df1e6735833",
+      "live": "d2a6b5c1ee203287c534d6f7935a651e2926578b30eab8a14d552df1e6735833",
+      "match": true
+    },
+    "rare3/step-2000": {
+      "sidecar": "c3bf4c780370c1afb972cb596add6600a248b7788a3f535dc61ca0d332fa5be8",
+      "live": "c3bf4c780370c1afb972cb596add6600a248b7788a3f535dc61ca0d332fa5be8",
+      "match": true
+    }
+  },
+  "eval": {
+    "systems": [
+      "course",
+      "rare3",
+      "tabpfn4"
+    ],
+    "results": {
+      "course": {
+        "status": "ok",
+        "sha256": "fda9e6fb66d5f40c0fb01447824c2fc4ac54b43fc5b420f3cf904f60648b0a39",
+        "device": "cpu",
+        "eval_wall_s": 0.763
+      },
+      "rare3": {
+        "status": "ok",
+        "sha256": "c3bf4c780370c1afb972cb596add6600a248b7788a3f535dc61ca0d332fa5be8",
+        "device": "cpu",
+        "eval_wall_s": 0.73
+      },
+      "tabpfn4": {
+        "status": "ok",
+        "sha256": null,
+        "device": null,
+        "eval_wall_s": 2.27
+      },
+      "paired_delta_rare3_minus_course": {
+        "status": null,
+        "sha256": null,
+        "device": null,
+        "eval_wall_s": null
+      }
+    },
+    "device_field": "cpu"
+  }
+}

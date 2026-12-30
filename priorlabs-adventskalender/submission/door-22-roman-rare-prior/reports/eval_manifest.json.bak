@@ -1,0 +1,695 @@
+{
+  "systems": [
+    "course",
+    "rare3",
+    "tabpfn4"
+  ],
+  "holdout": {
+    "path": "data/roman_test.parquet",
+    "rows": 2048,
+    "labels": {
+      "1S1L": 1656,
+      "1S2L": 162,
+      "2S2L": 230
+    }
+  },
+  "context": {
+    "path": "data/roman_context.parquet",
+    "rows": 128,
+    "labels": {
+      "1S1L": 100,
+      "1S2L": 13,
+      "2S2L": 15
+    }
+  },
+  "features": [
+    "tE_helio",
+    "piE",
+    "extinction_F146"
+  ],
+  "label_column": "label",
+  "weight_column": "final_weight",
+  "seed": 2402,
+  "step": 2000,
+  "device": "cpu",
+  "n_bootstrap": 1000,
+  "bootstrap_seed": 2202,
+  "results": {
+    "course": {
+      "status": "ok",
+      "source": "local_checkpoint",
+      "mode": "course",
+      "checkpoint": "/Users/julius/Documents/hobby/priorlabs-adventskalender/submission/door-22-roman-rare-prior/checkpoints/course/seed-2402/step-2000.pt",
+      "sha256": "fda9e6fb66d5f40c0fb01447824c2fc4ac54b43fc5b420f3cf904f60648b0a39",
+      "num_parameters": 3712131,
+      "seed": 2402,
+      "step": 2000,
+      "device": "cpu",
+      "provenance": "context(128) -> query(2048), block 128, FP32 eval",
+      "metrics": {
+        "ap": {
+          "0": 0.9056166106595971,
+          "1": 0.08262718535553949,
+          "2": 0.294089586392208
+        },
+        "f1": {
+          "0": 0.8689376443418014,
+          "1": 0.0,
+          "2": 0.3091334894613583
+        },
+        "recall": {
+          "0": 0.908816425120773,
+          "1": 0.0,
+          "2": 0.28695652173913044
+        },
+        "prevalence": {
+          "0": 0.80859375,
+          "1": 0.0791015625,
+          "2": 0.1123046875
+        },
+        "support": {
+          "0": 1656,
+          "1": 162,
+          "2": 230
+        },
+        "macro_ap": 0.4274444608024482,
+        "weighted_f1": 0.7373346882842459,
+        "balanced_accuracy": 0.3985909822866345,
+        "accuracy": 0.76708984375,
+        "confusion": [
+          [
+            1505,
+            35,
+            116
+          ],
+          [
+            147,
+            0,
+            15
+          ],
+          [
+            156,
+            8,
+            66
+          ]
+        ],
+        "ap_minor": 0.18835838587387374
+      },
+      "ci": {
+        "class_0": {
+          "ap": {
+            "ci_lo": 0.890049101076817,
+            "ci_hi": 0.9200466974037131
+          },
+          "f1": {
+            "ci_lo": 0.8561383019592778,
+            "ci_hi": 0.8804637353524785
+          },
+          "recall": {
+            "ci_lo": 0.8938090677518996,
+            "ci_hi": 0.9219757879228246
+          },
+          "balanced_accuracy": {
+            "ci_lo": 0.3788950840980687,
+            "ci_hi": 0.4200355286213993
+          }
+        },
+        "class_1": {
+          "ap": {
+            "ci_lo": 0.06928144530311525,
+            "ci_hi": 0.09762793896189313
+          },
+          "f1": {
+            "ci_lo": 0.0,
+            "ci_hi": 0.0
+          },
+          "recall": {
+            "ci_lo": 0.0,
+            "ci_hi": 0.0
+          },
+          "balanced_accuracy": {
+            "ci_lo": 0.3788950840980687,
+            "ci_hi": 0.4200355286213993
+          }
+        },
+        "class_2": {
+          "ap": {
+            "ci_lo": 0.24487395750923757,
+            "ci_hi": 0.35025088179088076
+          },
+          "f1": {
+            "ci_lo": 0.252572410407462,
+            "ci_hi": 0.36621872410936207
+          },
+          "recall": {
+            "ci_lo": 0.23174344301382926,
+            "ci_hi": 0.3502408881441139
+          },
+          "balanced_accuracy": {
+            "ci_lo": 0.3788950840980687,
+            "ci_hi": 0.4200355286213993
+          }
+        },
+        "ap_minor": {
+          "ci_lo": 0.16404981144655018,
+          "ci_hi": 0.21850437850255786
+        },
+        "n_resamples": 1000
+      },
+      "weighted": {
+        "ap": {
+          "0": 588.1624918007333,
+          "1": 86.43451750674737,
+          "2": 101.80843415497809
+        },
+        "recall": {
+          "0": 0.9176883641605805,
+          "1": 0.0,
+          "2": 0.261431861144763
+        },
+        "class_share": {
+          "0": 0.9454024911755471,
+          "1": 0.021659399564685985,
+          "2": 0.032938109259766785
+        },
+        "ess_overall": 447.7543295674874,
+        "ess_per_class": {
+          "0": 407.2318366212953,
+          "1": 28.99275215747232,
+          "2": 48.42790550821629
+        },
+        "n_excluded": 0,
+        "accuracy": 0.7923762352291578,
+        "na_rules": {
+          "ap_na_below_ess20": [],
+          "recall_na_below_ess20": []
+        }
+      },
+      "eval_wall_s": 0.842
+    },
+    "rare3": {
+      "status": "ok",
+      "source": "local_checkpoint",
+      "mode": "rare3",
+      "checkpoint": "/Users/julius/Documents/hobby/priorlabs-adventskalender/submission/door-22-roman-rare-prior/checkpoints/rare3/seed-2402/step-2000.pt",
+      "sha256": "c3bf4c780370c1afb972cb596add6600a248b7788a3f535dc61ca0d332fa5be8",
+      "num_parameters": 3712131,
+      "seed": 2402,
+      "step": 2000,
+      "device": "cpu",
+      "provenance": "context(128) -> query(2048), block 128, FP32 eval",
+      "metrics": {
+        "ap": {
+          "0": 0.8984046923017167,
+          "1": 0.08664441227990016,
+          "2": 0.2961657227974581
+        },
+        "f1": {
+          "0": 0.8941684665226782,
+          "1": 0.0,
+          "2": 0.0
+        },
+        "recall": {
+          "0": 1.0,
+          "1": 0.0,
+          "2": 0.0
+        },
+        "prevalence": {
+          "0": 0.80859375,
+          "1": 0.0791015625,
+          "2": 0.1123046875
+        },
+        "support": {
+          "0": 1656,
+          "1": 162,
+          "2": 230
+        },
+        "macro_ap": 0.4270716091263583,
+        "weighted_f1": 0.7230190334773219,
+        "balanced_accuracy": 0.3333333333333333,
+        "accuracy": 0.80859375,
+        "confusion": [
+          [
+            1656,
+            0,
+            0
+          ],
+          [
+            162,
+            0,
+            0
+          ],
+          [
+            230,
+            0,
+            0
+          ]
+        ],
+        "ap_minor": 0.19140506753867914
+      },
+      "ci": {
+        "class_0": {
+          "ap": {
+            "ci_lo": 0.8820029556690808,
+            "ci_hi": 0.9141081302221975
+          },
+          "f1": {
+            "ci_lo": 0.883003018175256,
+            "ci_hi": 0.9036475914505046
+          },
+          "recall": {
+            "ci_lo": 1.0,
+            "ci_hi": 1.0
+          },
+          "balanced_accuracy": {
+            "ci_lo": 0.3333333333333333,
+            "ci_hi": 0.3333333333333333
+          }
+        },
+        "class_1": {
+          "ap": {
+            "ci_lo": 0.07265456166402566,
+            "ci_hi": 0.10312336852474814
+          },
+          "f1": {
+            "ci_lo": 0.0,
+            "ci_hi": 0.0
+          },
+          "recall": {
+            "ci_lo": 0.0,
+            "ci_hi": 0.0
+          },
+          "balanced_accuracy": {
+            "ci_lo": 0.3333333333333333,
+            "ci_hi": 0.3333333333333333
+          }
+        },
+        "class_2": {
+          "ap": {
+            "ci_lo": 0.24013569077991356,
+            "ci_hi": 0.3560758420683835
+          },
+          "f1": {
+            "ci_lo": 0.0,
+            "ci_hi": 0.0
+          },
+          "recall": {
+            "ci_lo": 0.0,
+            "ci_hi": 0.0
+          },
+          "balanced_accuracy": {
+            "ci_lo": 0.3333333333333333,
+            "ci_hi": 0.3333333333333333
+          }
+        },
+        "ap_minor": {
+          "ci_lo": 0.1646364206511979,
+          "ci_hi": 0.22150896972310338
+        },
+        "n_resamples": 1000
+      },
+      "weighted": {
+        "ap": {
+          "0": 614.9127597291458,
+          "1": 87.4160208346857,
+          "2": 101.37792215146196
+        },
+        "recall": {
+          "0": 1.0,
+          "1": 0.0,
+          "2": 0.0
+        },
+        "class_share": {
+          "0": 0.9454024911755471,
+          "1": 0.021659399564685985,
+          "2": 0.032938109259766785
+        },
+        "ess_overall": 447.7543295674874,
+        "ess_per_class": {
+          "0": 407.2318366212953,
+          "1": 28.99275215747232,
+          "2": 48.42790550821629
+        },
+        "n_excluded": 0,
+        "accuracy": 0.9454024911755471,
+        "na_rules": {
+          "ap_na_below_ess20": [],
+          "recall_na_below_ess20": []
+        }
+      },
+      "eval_wall_s": 0.859
+    },
+    "tabpfn4": {
+      "status": "ok",
+      "source": "rest",
+      "wall_s": 1.714,
+      "calls": [
+        {
+          "call": "prepare_train_set_upload",
+          "latency_s": 0.177,
+          "status": 200,
+          "bytes": {
+            "x_train": 5424,
+            "y_train": 1218
+          }
+        },
+        {
+          "call": "upload_x_train",
+          "latency_s": 0.13,
+          "status": 200,
+          "bytes": 5424
+        },
+        {
+          "call": "upload_y_train",
+          "latency_s": 0.146,
+          "status": 200,
+          "bytes": 1218
+        },
+        {
+          "call": "fit",
+          "latency_s": 0.54,
+          "status": 200,
+          "polls": "get_fit_status",
+          "result_status": "completed",
+          "fit_timings": {
+            "elapsed_s": 0.253,
+            "queue_wait_s": 0.146,
+            "train_set_transform_s": 0.107,
+            "fit_s": 0.0
+          }
+        },
+        {
+          "call": "prepare_test_set_upload",
+          "latency_s": 0.117,
+          "status": 200,
+          "bytes": 45525
+        },
+        {
+          "call": "upload_x_test",
+          "latency_s": 0.086,
+          "status": 200,
+          "bytes": 45525
+        },
+        {
+          "call": "predict",
+          "latency_s": 0.518,
+          "status": 200,
+          "polls": "get_predict_result",
+          "result_status": null,
+          "predict_timings": {
+            "test_set_transform_queue_wait_s": 0.092,
+            "test_set_transform_s": 0.051,
+            "predict_queue_wait_s": 0.0,
+            "predict_s": 0.163
+          }
+        }
+      ],
+      "fitted_train_set_id": "01a2c71b-cbc9-7621-8933-87c86abbf009",
+      "provenance": "REST v4_default; context 128 + query 2048",
+      "metrics": {
+        "ap": {
+          "0": 0.964706934128564,
+          "1": 0.1872608437188518,
+          "2": 0.5165503204605618
+        },
+        "f1": {
+          "0": 0.8958615093318907,
+          "1": 0.0,
+          "2": 0.05907172995780591
+        },
+        "recall": {
+          "0": 1.0,
+          "1": 0.0,
+          "2": 0.030434782608695653
+        },
+        "prevalence": {
+          "0": 0.80859375,
+          "1": 0.0791015625,
+          "2": 0.1123046875
+        },
+        "support": {
+          "0": 1656,
+          "1": 162,
+          "2": 230
+        },
+        "macro_ap": 0.5561726994359925,
+        "weighted_f1": 0.7310220494843293,
+        "balanced_accuracy": 0.34347826086956523,
+        "accuracy": 0.81201171875,
+        "confusion": [
+          [
+            1656,
+            0,
+            0
+          ],
+          [
+            162,
+            0,
+            0
+          ],
+          [
+            223,
+            0,
+            7
+          ]
+        ],
+        "ap_minor": 0.3519055820897068
+      },
+      "ci": {
+        "class_0": {
+          "ap": {
+            "ci_lo": 0.9586220856574555,
+            "ci_hi": 0.9698614877928179
+          },
+          "f1": {
+            "ci_lo": 0.884825327510917,
+            "ci_hi": 0.9057851285915735
+          },
+          "recall": {
+            "ci_lo": 1.0,
+            "ci_hi": 1.0
+          },
+          "balanced_accuracy": {
+            "ci_lo": 0.3373008061492313,
+            "ci_hi": 0.35111165048543685
+          }
+        },
+        "class_1": {
+          "ap": {
+            "ci_lo": 0.14769272147707033,
+            "ci_hi": 0.23720944833246088
+          },
+          "f1": {
+            "ci_lo": 0.0,
+            "ci_hi": 0.0
+          },
+          "recall": {
+            "ci_lo": 0.0,
+            "ci_hi": 0.0
+          },
+          "balanced_accuracy": {
+            "ci_lo": 0.3373008061492313,
+            "ci_hi": 0.35111165048543685
+          }
+        },
+        "class_2": {
+          "ap": {
+            "ci_lo": 0.4576354824014782,
+            "ci_hi": 0.5841916945469054
+          },
+          "f1": {
+            "ci_lo": 0.02352483405813687,
+            "ci_hi": 0.10126873942717145
+          },
+          "recall": {
+            "ci_lo": 0.011902418447694038,
+            "ci_hi": 0.05333495145631068
+          },
+          "balanced_accuracy": {
+            "ci_lo": 0.3373008061492313,
+            "ci_hi": 0.35111165048543685
+          }
+        },
+        "ap_minor": {
+          "ci_lo": 0.3176551786452953,
+          "ci_hi": 0.39093250821565756
+        },
+        "n_resamples": 1000
+      },
+      "weighted": {
+        "ap": {
+          "0": 434.3287895648041,
+          "1": 73.27147397230354,
+          "2": 94.85623705913159
+        },
+        "recall": {
+          "0": 1.0,
+          "1": 0.0,
+          "2": 0.04232587915618422
+        },
+        "class_share": {
+          "0": 0.9454024911755471,
+          "1": 0.021659399564685985,
+          "2": 0.032938109259766785
+        },
+        "ess_overall": 447.7543295674874,
+        "ess_per_class": {
+          "0": 407.2318366212953,
+          "1": 28.99275215747232,
+          "2": 48.42790550821629
+        },
+        "n_excluded": 0,
+        "accuracy": 0.9454891958471819,
+        "na_rules": {
+          "ap_na_below_ess20": [],
+          "recall_na_below_ess20": []
+        }
+      },
+      "eval_wall_s": 2.228
+    },
+    "paired_delta_rare3_minus_course": {
+      "ap_minor_delta": {
+        "delta": 0.002332598470724562,
+        "ci_lo": -0.016964881736130557,
+        "ci_hi": 0.020326382647859676,
+        "p_gt_0": 0.59
+      },
+      "macro_ap_delta": {
+        "delta": -0.0008718449222332492,
+        "ci_lo": -0.013914932806812053,
+        "ci_hi": 0.011467184923814575,
+        "p_gt_0": 0.44
+      },
+      "per_class_ap_delta": {
+        "0": {
+          "delta": -0.007280731708148871,
+          "ci_lo": -0.011140302665795524,
+          "ci_hi": -0.003622924760277974,
+          "p_gt_0": 0.0
+        },
+        "1": {
+          "delta": 0.004155541945354884,
+          "ci_lo": 0.000854381971009651,
+          "ci_hi": 0.007718058267525376,
+          "p_gt_0": 0.992
+        },
+        "2": {
+          "delta": 0.00050965499609424,
+          "ci_lo": -0.03810878245562082,
+          "ci_hi": 0.037340795834983564,
+          "p_gt_0": 0.514
+        }
+      },
+      "n_bootstrap": 1000,
+      "seed": 2202
+    }
+  },
+  "rest_status": {
+    "endpoint": "https://api.priorlabs.ai",
+    "model_path": "v4_default",
+    "rows": {
+      "context": 128,
+      "holdout": 2048
+    },
+    "feature_columns": [
+      "tE_helio",
+      "piE",
+      "extinction_F146"
+    ],
+    "label_column": "label",
+    "labels": {
+      "0": "1S1L",
+      "1": "1S2L",
+      "2": "2S2L"
+    },
+    "status": "ok",
+    "wall_s": 1.714,
+    "timings": {
+      "test_set_transform_queue_wait_s": 0.092,
+      "test_set_transform_s": 0.051,
+      "predict_queue_wait_s": 0.0,
+      "predict_s": 0.163
+    },
+    "input_hash": "4081c3006a334c91e4002e2fc7280cd622343f6ffd0d08aaa0fbadf9b7e9c3cf",
+    "calls": [
+      {
+        "call": "prepare_train_set_upload",
+        "latency_s": 0.177,
+        "status": 200,
+        "bytes": {
+          "x_train": 5424,
+          "y_train": 1218
+        }
+      },
+      {
+        "call": "upload_x_train",
+        "latency_s": 0.13,
+        "status": 200,
+        "bytes": 5424
+      },
+      {
+        "call": "upload_y_train",
+        "latency_s": 0.146,
+        "status": 200,
+        "bytes": 1218
+      },
+      {
+        "call": "fit",
+        "latency_s": 0.54,
+        "status": 200,
+        "polls": "get_fit_status",
+        "result_status": "completed",
+        "fit_timings": {
+          "elapsed_s": 0.253,
+          "queue_wait_s": 0.146,
+          "train_set_transform_s": 0.107,
+          "fit_s": 0.0
+        }
+      },
+      {
+        "call": "prepare_test_set_upload",
+        "latency_s": 0.117,
+        "status": 200,
+        "bytes": 45525
+      },
+      {
+        "call": "upload_x_test",
+        "latency_s": 0.086,
+        "status": 200,
+        "bytes": 45525
+      },
+      {
+        "call": "predict",
+        "latency_s": 0.518,
+        "status": 200,
+        "polls": "get_predict_result",
+        "result_status": null,
+        "predict_timings": {
+          "test_set_transform_queue_wait_s": 0.092,
+          "test_set_transform_s": 0.051,
+          "predict_queue_wait_s": 0.0,
+          "predict_s": 0.163
+        }
+      }
+    ],
+    "fitted_train_set_id": "01a2c71b-cbc9-7621-8933-87c86abbf009",
+    "fitted_test_set_id": "01a2c71b-ce99-7ef0-b9ea-e0bc65e9efcc",
+    "billing_model_version": "v4",
+    "model_id": "/app/tabpfn_models/tabpfn-v4-20261116.safetensors",
+    "package_version": "10.3.0",
+    "quote": {
+      "rows_sent": {
+        "x_train": 128,
+        "y_train": 128,
+        "x_test": 2048
+      },
+      "input_hash": "4081c3006a334c91e4002e2fc7280cd622343f6ffd0d08aaa0fbadf9b7e9c3cf"
+    }
+  },
+  "environment": {
+    "platform": "macOS-27.3.1-arm64-arm-64bit",
+    "python": "3.12.16",
+    "torch": "2.16.0",
+    "device": "cpu"
+  }
+}

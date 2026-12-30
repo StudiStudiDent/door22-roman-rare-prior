@@ -1,0 +1,14 @@
+{
+  "rows": 157,
+  "systems": {
+    "course": "ok",
+    "course-step500": "ok",
+    "rare3": "ok",
+    "rare3-step500": "ok",
+    "_context_dummy": null,
+    "_season_holdout": null,
+    "paired_delta": null,
+    "paired_delta_rare3_minus_course": null
+  },
+  "predictions": 8192
+}

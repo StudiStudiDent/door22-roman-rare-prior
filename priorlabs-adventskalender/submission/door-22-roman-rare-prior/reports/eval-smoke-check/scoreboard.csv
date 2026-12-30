@@ -1,0 +1,37 @@
+system,level,metric,value,ci_lo,ci_hi,support,note
+course,class,ap_class_0,0.810598,0.786976,0.834478,1656,1S1L
+course,class,f1_class_0,0.894168,0.883003,0.903648,1656,1S1L
+course,class,recall_class_0,1.0,1.0,1.0,1656,1S1L
+course,class,prevalence_class_0,0.808594,,,1656,1S1L
+course,class,ap_class_1,0.074035,0.062142,0.087622,162,1S2L
+course,class,f1_class_1,0.0,0.0,0.0,162,1S2L
+course,class,recall_class_1,0.0,0.0,0.0,162,1S2L
+course,class,prevalence_class_1,0.079102,,,162,1S2L
+course,class,ap_class_2,0.212396,0.174097,0.256661,230,2S2L
+course,class,f1_class_2,0.0,0.0,0.0,230,2S2L
+course,class,recall_class_2,0.0,0.0,0.0,230,2S2L
+course,class,prevalence_class_2,0.112305,,,230,2S2L
+course,aggregate,macro_ap,0.365676,,,2048,mean OvR AP
+course,aggregate,ap_minor,0.143215,0.12427,0.166981,2048,"(AP_1S2L + AP_2S2L)/2, unweighted"
+course,aggregate,weighted_f1,0.723019,,,2048,support-weighted F1
+course,aggregate,balanced_accuracy,0.333333,,,2048,mean per-class recall
+course,aggregate,accuracy,0.808594,,,2048,argmax accuracy
+rare3,class,ap_class_0,0.791556,0.764362,0.817433,1656,1S1L
+rare3,class,f1_class_0,0.894168,0.883003,0.903648,1656,1S1L
+rare3,class,recall_class_0,1.0,1.0,1.0,1656,1S1L
+rare3,class,prevalence_class_0,0.808594,,,1656,1S1L
+rare3,class,ap_class_1,0.061913,0.052284,0.073211,162,1S2L
+rare3,class,f1_class_1,0.0,0.0,0.0,162,1S2L
+rare3,class,recall_class_1,0.0,0.0,0.0,162,1S2L
+rare3,class,prevalence_class_1,0.079102,,,162,1S2L
+rare3,class,ap_class_2,0.203716,0.167029,0.24573,230,2S2L
+rare3,class,f1_class_2,0.0,0.0,0.0,230,2S2L
+rare3,class,recall_class_2,0.0,0.0,0.0,230,2S2L
+rare3,class,prevalence_class_2,0.112305,,,230,2S2L
+rare3,aggregate,macro_ap,0.352395,,,2048,mean OvR AP
+rare3,aggregate,ap_minor,0.132815,0.114369,0.154669,2048,"(AP_1S2L + AP_2S2L)/2, unweighted"
+rare3,aggregate,weighted_f1,0.723019,,,2048,support-weighted F1
+rare3,aggregate,balanced_accuracy,0.333333,,,2048,mean per-class recall
+rare3,aggregate,accuracy,0.808594,,,2048,argmax accuracy
+rare3-course,paired,ap_minor_delta,-0.010421,-0.016246,-0.004388,2048,"paired bootstrap, P(delta>0)=0.000"
+rare3-course,paired,macro_ap_delta,-0.013456,-0.022955,-0.004205,2048,"paired bootstrap, P(delta>0)=0.004"

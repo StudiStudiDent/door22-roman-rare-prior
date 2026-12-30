@@ -2,11 +2,11 @@
   "event": "summary",
   "mode": "course",
   "seed": 2402,
-  "device": "cpu",
+  "device": "mps",
   "completed_updates": 25,
   "epochs": 1,
   "steps_per_epoch": 25,
-  "total_wall_s": 21.0,
+  "total_wall_s": 4.402,
   "finite_loss": true,
   "labels_seen": [
     0.0,
@@ -47,5 +47,7 @@
     "nanotabpfn": "automl/nanoTabPFN @ 6071eec58a1a3225854480125001d5a62e279f6d"
   },
   "num_parameters": 3712131,
-  "checkpoints": []
+  "checkpoints": [
+    "checkpoints-smoke/course/seed-2402/step-25.pt"
+  ]
 }

@@ -1,0 +1,87 @@
+mode=course seeds=[2403] device=mps epochs=80x25 batch=50 lr=0.0001
+
+=== course-seed-2403 ===
+epoch   1 |   4.5s | loss 0.9983 | updates 25
+epoch   2 |   4.4s | loss 0.8921 | updates 50
+epoch   3 |   4.4s | loss 0.8744 | updates 75
+epoch   4 |   4.4s | loss 0.8662 | updates 100
+epoch   5 |   4.4s | loss 0.8624 | updates 125
+epoch   6 |   4.4s | loss 0.8422 | updates 150
+epoch   7 |   4.4s | loss 0.8291 | updates 175
+epoch   8 |   4.4s | loss 0.8080 | updates 200
+epoch   9 |   4.5s | loss 0.8043 | updates 225
+epoch  10 |   4.4s | loss 0.7861 | updates 250
+epoch  11 |   4.5s | loss 0.7723 | updates 275
+epoch  12 |   4.4s | loss 0.7710 | updates 300
+epoch  13 |   4.4s | loss 0.7534 | updates 325
+epoch  14 |   4.3s | loss 0.7287 | updates 350
+epoch  15 |   4.4s | loss 0.7485 | updates 375
+epoch  16 |   4.4s | loss 0.7536 | updates 400
+epoch  17 |   4.4s | loss 0.7386 | updates 425
+epoch  18 |   4.3s | loss 0.7339 | updates 450
+epoch  19 |   4.4s | loss 0.7268 | updates 475
+epoch  20 |   4.4s | loss 0.7212 | updates 500
+checkpoint step-500 -> /Users/julius/Documents/hobby/priorlabs-adventskalender/submission/door-22-roman-rare-prior/checkpoints/course/seed-2403/step-500.pt sha256=2d25ccf12fa1198c…
+epoch  21 |   4.4s | loss 0.7227 | updates 525
+epoch  22 |   4.4s | loss 0.7165 | updates 550
+epoch  23 |   4.4s | loss 0.7002 | updates 575
+epoch  24 |   4.3s | loss 0.7147 | updates 600
+epoch  25 |   4.3s | loss 0.7277 | updates 625
+epoch  26 |   4.4s | loss 0.7078 | updates 650
+epoch  27 |   4.4s | loss 0.7106 | updates 675
+epoch  28 |   4.4s | loss 0.7365 | updates 700
+epoch  29 |   4.3s | loss 0.7077 | updates 725
+epoch  30 |   4.3s | loss 0.7292 | updates 750
+epoch  31 |   4.4s | loss 0.7195 | updates 775
+epoch  32 |   4.4s | loss 0.7243 | updates 800
+epoch  33 |   4.4s | loss 0.7200 | updates 825
+epoch  34 |   4.4s | loss 0.7111 | updates 850
+epoch  35 |   4.1s | loss 0.6951 | updates 875
+epoch  36 |   4.3s | loss 0.7091 | updates 900
+epoch  37 |   7.2s | loss 0.6948 | updates 925
+epoch  38 |   4.0s | loss 0.7193 | updates 950
+epoch  39 |   4.1s | loss 0.7010 | updates 975
+epoch  40 |   3.8s | loss 0.7201 | updates 1000
+epoch  41 |   3.7s | loss 0.7127 | updates 1025
+epoch  42 |   4.0s | loss 0.7100 | updates 1050
+epoch  43 |   3.5s | loss 0.7015 | updates 1075
+epoch  44 |   3.4s | loss 0.6914 | updates 1100
+epoch  45 |   3.8s | loss 0.7385 | updates 1125
+epoch  46 |   6.7s | loss 0.7134 | updates 1150
+epoch  47 |   4.0s | loss 0.7035 | updates 1175
+epoch  48 |   4.2s | loss 0.7206 | updates 1200
+epoch  49 |   4.1s | loss 0.6976 | updates 1225
+epoch  50 |   3.9s | loss 0.6858 | updates 1250
+epoch  51 |   4.2s | loss 0.6970 | updates 1275
+epoch  52 |   4.0s | loss 0.7096 | updates 1300
+epoch  53 |   3.4s | loss 0.7126 | updates 1325
+epoch  54 |   3.6s | loss 0.7085 | updates 1350
+epoch  55 |   3.6s | loss 0.6962 | updates 1375
+epoch  56 |   5.8s | loss 0.7152 | updates 1400
+epoch  57 |   7.5s | loss 0.7059 | updates 1425
+epoch  58 |   4.6s | loss 0.7079 | updates 1450
+epoch  59 |   4.2s | loss 0.6931 | updates 1475
+epoch  60 |   4.4s | loss 0.6997 | updates 1500
+epoch  61 |   4.9s | loss 0.6870 | updates 1525
+epoch  62 |   5.7s | loss 0.6880 | updates 1550
+epoch  63 |   6.3s | loss 0.6871 | updates 1575
+epoch  64 |   5.5s | loss 0.6934 | updates 1600
+epoch  65 |   5.5s | loss 0.6777 | updates 1625
+epoch  66 |   5.4s | loss 0.7006 | updates 1650
+epoch  67 |   5.3s | loss 0.7183 | updates 1675
+epoch  68 |   5.4s | loss 0.7026 | updates 1700
+epoch  69 |   5.3s | loss 0.6778 | updates 1725
+epoch  70 |   5.4s | loss 0.7013 | updates 1750
+epoch  71 |   6.0s | loss 0.6975 | updates 1775
+epoch  72 |   5.6s | loss 0.7051 | updates 1800
+epoch  73 |   6.0s | loss 0.6977 | updates 1825
+epoch  74 |   5.3s | loss 0.7085 | updates 1850
+epoch  75 |   5.5s | loss 0.7167 | updates 1875
+epoch  76 |   5.5s | loss 0.6949 | updates 1900
+epoch  77 |   7.5s | loss 0.6837 | updates 1925
+epoch  78 |   5.4s | loss 0.6991 | updates 1950
+epoch  79 |   5.8s | loss 0.6917 | updates 1975
+epoch  80 |   5.8s | loss 0.7101 | updates 2000
+checkpoint step-2000 -> /Users/julius/Documents/hobby/priorlabs-adventskalender/submission/door-22-roman-rare-prior/checkpoints/course/seed-2403/step-2000.pt sha256=2a81f539c058b927…
+
+done: 1 runs, total wall 377.6s

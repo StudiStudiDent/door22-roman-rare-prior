@@ -1,0 +1,354 @@
+{
+ "schema": "pairs.v1",
+ "generated": "2026-12-30T21:30:37",
+ "pair_definition": "(course, rare3) je Seed; Delta = rare3 \u2212 course; CI = Bootstrap (n=1000) je Seed-Paar",
+ "no_population_ci": true,
+ "seeds": [
+  2402,
+  2403,
+  2404
+ ],
+ "sources": {
+  "2402": "reports/scoreboard.json",
+  "2403": "reports/pairs/seed-2403/scoreboard.json",
+  "2404": "reports/pairs/seed-2404/scoreboard.json"
+ },
+ "pairs": {
+  "2402": {
+   "ap_minor": {
+    "system": "rare3 \u2212 course",
+    "level": "observed",
+    "metric": "observed_ap_minor_delta",
+    "value": 0.00304668078266071,
+    "ci_lo": -0.01732288078111516,
+    "ci_hi": 0.020234601598192126,
+    "support": 2048,
+    "note": "observed delta (full holdout) \u2014 primary"
+   },
+   "macro_ap": {
+    "system": "rare3 \u2212 course",
+    "level": "observed",
+    "metric": "observed_macro_ap_delta",
+    "value": -0.0003728308518782253,
+    "ci_lo": -0.014104028527490983,
+    "ci_hi": 0.01125807697754145,
+    "support": 2048,
+    "note": "observed delta (full holdout) \u2014 primary"
+   },
+   "weighted_f1": {
+    "system": "rare3 \u2212 course",
+    "level": "observed",
+    "metric": "observed_weighted_f1_delta",
+    "value": -0.014315654806923983,
+    "ci_lo": -0.028975088193075874,
+    "ci_hi": -0.00032429076355724307,
+    "support": 2048,
+    "note": "observed delta (full holdout) \u2014 primary"
+   },
+   "balanced_accuracy": {
+    "system": "rare3 \u2212 course",
+    "level": "observed",
+    "metric": "observed_balanced_accuracy_delta",
+    "value": -0.06525764895330116,
+    "ci_lo": -0.08670219528806603,
+    "ci_hi": -0.045561750764735384,
+    "support": 2048,
+    "note": "observed delta (full holdout) \u2014 primary"
+   }
+  },
+  "2403": {
+   "ap_minor": {
+    "system": "rare3 \u2212 course",
+    "level": "observed",
+    "metric": "observed_ap_minor_delta",
+    "value": -0.0019609645555734856,
+    "ci_lo": -0.016425079513895192,
+    "ci_hi": 0.011910653549480187,
+    "support": 2048,
+    "note": "observed delta (full holdout) \u2014 primary"
+   },
+   "macro_ap": {
+    "system": "rare3 \u2212 course",
+    "level": "observed",
+    "metric": "observed_macro_ap_delta",
+    "value": -0.0031259035014308267,
+    "ci_lo": -0.013293396640791048,
+    "ci_hi": 0.006531175683038152,
+    "support": 2048,
+    "note": "observed delta (full holdout) \u2014 primary"
+   },
+   "weighted_f1": {
+    "system": "rare3 \u2212 course",
+    "level": "observed",
+    "metric": "observed_weighted_f1_delta",
+    "value": -0.005740625340594829,
+    "ci_lo": -0.01658437586398006,
+    "ci_hi": 0.005136502707020518,
+    "support": 2048,
+    "note": "observed delta (full holdout) \u2014 primary"
+   },
+   "balanced_accuracy": {
+    "system": "rare3 \u2212 course",
+    "level": "observed",
+    "metric": "observed_balanced_accuracy_delta",
+    "value": -0.022821613884415837,
+    "ci_lo": -0.040136621787771116,
+    "ci_hi": -0.006648230504377994,
+    "support": 2048,
+    "note": "observed delta (full holdout) \u2014 primary"
+   }
+  },
+  "2404": {
+   "ap_minor": {
+    "system": "rare3 \u2212 course",
+    "level": "observed",
+    "metric": "observed_ap_minor_delta",
+    "value": -0.0329527557888907,
+    "ci_lo": -0.05272387752030931,
+    "ci_hi": -0.009848938512276289,
+    "support": 2048,
+    "note": "observed delta (full holdout) \u2014 primary"
+   },
+   "macro_ap": {
+    "system": "rare3 \u2212 course",
+    "level": "observed",
+    "metric": "observed_macro_ap_delta",
+    "value": -0.024073272356057607,
+    "ci_lo": -0.036879949866910025,
+    "ci_hi": -0.008464681351585086,
+    "support": 2048,
+    "note": "observed delta (full holdout) \u2014 primary"
+   },
+   "weighted_f1": {
+    "system": "rare3 \u2212 course",
+    "level": "observed",
+    "metric": "observed_weighted_f1_delta",
+    "value": 0.009437243216288804,
+    "ci_lo": 0.003077983029692472,
+    "ci_hi": 0.016156467575299722,
+    "support": 2048,
+    "note": "observed delta (full holdout) \u2014 primary"
+   },
+   "balanced_accuracy": {
+    "system": "rare3 \u2212 course",
+    "level": "observed",
+    "metric": "observed_balanced_accuracy_delta",
+    "value": 0.005689747718733207,
+    "ci_lo": -0.005996918178300013,
+    "ci_hi": 0.016289739763200306,
+    "support": 2048,
+    "note": "observed delta (full holdout) \u2014 primary"
+   }
+  }
+ },
+ "aggregate": {
+  "ap_minor": {
+   "per_seed": {
+    "2402": {
+     "delta": 0.003047,
+     "ci95": [
+      -0.017323,
+      0.020235
+     ],
+     "n_bootstrap": null
+    },
+    "2403": {
+     "delta": -0.001961,
+     "ci95": [
+      -0.016425,
+      0.011911
+     ],
+     "n_bootstrap": null
+    },
+    "2404": {
+     "delta": -0.032953,
+     "ci95": [
+      -0.052724,
+      -0.009849
+     ],
+     "n_bootstrap": null
+    }
+   },
+   "mean": -0.010622,
+   "min": -0.032953,
+   "max": 0.003047,
+   "ci_avg": [
+    -0.028824,
+    0.007432
+   ],
+   "sign": [
+    "+",
+    "-",
+    "-"
+   ],
+   "sign_flip": true
+  },
+  "macro_ap": {
+   "per_seed": {
+    "2402": {
+     "delta": -0.000373,
+     "ci95": [
+      -0.014104,
+      0.011258
+     ],
+     "n_bootstrap": null
+    },
+    "2403": {
+     "delta": -0.003126,
+     "ci95": [
+      -0.013293,
+      0.006531
+     ],
+     "n_bootstrap": null
+    },
+    "2404": {
+     "delta": -0.024073,
+     "ci95": [
+      -0.03688,
+      -0.008465
+     ],
+     "n_bootstrap": null
+    }
+   },
+   "mean": -0.009191,
+   "min": -0.024073,
+   "max": -0.000373,
+   "ci_avg": [
+    -0.021426,
+    0.003108
+   ],
+   "sign": [
+    "-",
+    "-",
+    "-"
+   ],
+   "sign_flip": false
+  },
+  "weighted_f1": {
+   "per_seed": {
+    "2402": {
+     "delta": -0.014316,
+     "ci95": [
+      -0.028975,
+      -0.000324
+     ],
+     "n_bootstrap": null
+    },
+    "2403": {
+     "delta": -0.005741,
+     "ci95": [
+      -0.016584,
+      0.005137
+     ],
+     "n_bootstrap": null
+    },
+    "2404": {
+     "delta": 0.009437,
+     "ci95": [
+      0.003078,
+      0.016156
+     ],
+     "n_bootstrap": null
+    }
+   },
+   "mean": -0.00354,
+   "min": -0.014316,
+   "max": 0.009437,
+   "ci_avg": [
+    -0.01416,
+    0.00699
+   ],
+   "sign": [
+    "-",
+    "-",
+    "+"
+   ],
+   "sign_flip": true
+  },
+  "balanced_accuracy": {
+   "per_seed": {
+    "2402": {
+     "delta": -0.065258,
+     "ci95": [
+      -0.086702,
+      -0.045562
+     ],
+     "n_bootstrap": null
+    },
+    "2403": {
+     "delta": -0.022822,
+     "ci95": [
+      -0.040137,
+      -0.006648
+     ],
+     "n_bootstrap": null
+    },
+    "2404": {
+     "delta": 0.00569,
+     "ci95": [
+      -0.005997,
+      0.01629
+     ],
+     "n_bootstrap": null
+    }
+   },
+   "mean": -0.027463,
+   "min": -0.065258,
+   "max": 0.00569,
+   "ci_avg": [
+    -0.044279,
+    -0.011973
+   ],
+   "sign": [
+    "-",
+    "-",
+    "+"
+   ],
+   "sign_flip": true
+  }
+ },
+ "training": {
+  "course-2402": {
+   "completed_updates": 2000,
+   "total_wall_s": 235.894,
+   "finite_loss": true,
+   "config_hash": "6ace0925ba3e27e878e3c30ea8c493aab4414339bd806e1adf56002cf5696170",
+   "device": "mps"
+  },
+  "course-2403": {
+   "completed_updates": 2000,
+   "total_wall_s": 377.583,
+   "finite_loss": true,
+   "config_hash": "6ace0925ba3e27e878e3c30ea8c493aab4414339bd806e1adf56002cf5696170",
+   "device": "mps"
+  },
+  "course-2404": {
+   "completed_updates": 2000,
+   "total_wall_s": 382.576,
+   "finite_loss": true,
+   "config_hash": "6ace0925ba3e27e878e3c30ea8c493aab4414339bd806e1adf56002cf5696170",
+   "device": "mps"
+  },
+  "rare3-2402": {
+   "completed_updates": 2000,
+   "total_wall_s": 347.212,
+   "finite_loss": true,
+   "config_hash": "1504400437c64baae98551308dcccf2b0c794717d467bec84e3843cd7397279e",
+   "device": "mps"
+  },
+  "rare3-2403": {
+   "completed_updates": 2000,
+   "total_wall_s": 357.711,
+   "finite_loss": true,
+   "config_hash": "1504400437c64baae98551308dcccf2b0c794717d467bec84e3843cd7397279e",
+   "device": "mps"
+  },
+  "rare3-2404": {
+   "completed_updates": 2000,
+   "total_wall_s": 344.479,
+   "finite_loss": true,
+   "config_hash": "1504400437c64baae98551308dcccf2b0c794717d467bec84e3843cd7397279e",
+   "device": "mps"
+  }
+ }
+}

@@ -245,6 +245,11 @@ def train_one_run(cfg, mode, seed, device, checkpoint_steps=(500, 2000), log_pat
     optimizer = schedulefree.AdamWScheduleFree(model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
     criterion = nn.CrossEntropyLoss()
 
+    # checkpoint_dir is a destination, not part of the training recipe: strip it
+    # (and its inherited default) so config_hash stays stable across --checkpoint-dir.
+    recipe_cfg = json.loads(json.dumps(cfg))
+    recipe_cfg.pop("checkpoint_dir", None)
+
     epochs = cfg["epochs"]
     spe = cfg["steps_per_epoch"]
     total_steps = epochs * spe
@@ -322,7 +327,7 @@ def train_one_run(cfg, mode, seed, device, checkpoint_steps=(500, 2000), log_pat
                     ck, model, optimizer,
                     extra={
                         "mode": mode, "seed": seed, "step": step_at, "epoch": epoch,
-                        "config": cfg, "config_hash": config_hash(cfg),
+                        "config": recipe_cfg, "config_hash": config_hash(recipe_cfg),
                         "device": device, "hardware": hardware_info(), "pins": pins(),
                         "num_parameters": count_parameters(model),
                     },
@@ -349,8 +354,8 @@ def train_one_run(cfg, mode, seed, device, checkpoint_steps=(500, 2000), log_pat
         "total_wall_s": round(total_wall, 3),
         "finite_loss": finite_ok,
         "labels_seen": sorted(labels_seen),
-        "config": cfg,
-        "config_hash": config_hash(cfg),
+        "config": recipe_cfg,
+        "config_hash": config_hash(recipe_cfg),
         "hardware": hardware_info(),
         "pins": pins(),
         "num_parameters": count_parameters(model),
@@ -381,6 +386,8 @@ def main(argv=None):
     ap.add_argument("--device", default=os.environ.get("DEVICE", "auto"))
     ap.add_argument("--checkpoint-step", type=int, action="append", default=None, dest="checkpoint_steps")
     ap.add_argument("--log-suffix", default=None, help="suffix for the log/manifest tag, e.g. 'smoke'")
+    ap.add_argument("--checkpoint-dir", default=None,
+                    help="override checkpoint destination (default: checkpoints/)")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
 
@@ -388,6 +395,8 @@ def main(argv=None):
     cfg = json.loads(json.dumps(cfg))  # deep copy
     if args.mode:
         cfg["prior_mode"] = args.mode
+    if args.checkpoint_dir:
+        cfg["checkpoint_dir"] = args.checkpoint_dir
     mode = cfg.get("prior_mode", "course")
     if args.epochs:
         cfg["epochs"] = args.epochs

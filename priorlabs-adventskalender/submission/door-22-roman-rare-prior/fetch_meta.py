@@ -2,7 +2,7 @@
 import hashlib, json, os, sys
 from pathlib import Path
 
-WS = Path("/Users/julius/Documents/hobby/priorlabs-adventskalender/submission/door-22-roman-rare-prior")
+WS = Path(__file__).resolve().parent
 REV = "a338d5bab441b5caf551d2fea9469aadfdc81ec1"
 FILE = "RMDC26_ML_Data_meta.parquet"
 EXPECT_SHA = "aab43c64891170465842e730d66b5c2bbf2f2cb83e2bf12fa4c329c71dbd78ba"

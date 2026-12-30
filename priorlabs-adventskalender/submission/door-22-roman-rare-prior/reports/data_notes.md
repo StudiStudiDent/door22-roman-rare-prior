@@ -57,17 +57,25 @@ Dataset-Karte nennt 299.466/31.633/41.556 — Klassen 1/2 weichen ab; wie in §2
 
 - `python -m src.data [--workspace .] [--meta PATH] [--fixture] [--seed S] [--no-verify]` — CLI-Vertrag (§2 Ausgabe).
 - Smoke ohne Netz: `python -m src.data --fixture` (synthetisches Schema, 8600 Zeilen, 3 non-finite Zellen, Sentinel-Wiederholung eingebaut).
-- `python -m pytest tests/test_data.py -q` → **32 passed** (Contract-Konstanten, Label-Stopp, Filter-Report, Group-Shuffle-Determinismus, Seed-Gate, Support-Gates, Disjunktheit, Dedupe, Roundtrip, **zweiter Export ⇒ identisches Manifest**).
+- `python -m pytest tests/test_data.py -q` → **38 passed** (Contract-Konstanten, Label-Stopp, F146-Finite, I2d-Gate `gate_exclusion`/`MAX_EXCLUDED_SHARE_PCT`, I2c-Sort/Dedupe-Checks, Filter-Report, Group-Shuffle-Determinismus, Seed-Gate, Support-Gates, Disjunktheit, Dedupe, Roundtrip, **zweiter Export ⇒ identisches Manifest**).
 - **Zweiter Export (real, /tmp): Manifest + Hashes identisch zum Erstlauf** (praktisch geprüft; Test `test_cli_second_export_identical_manifest` für Fixture).
 
 ## Offene Punkte / Eskalationen
 
-1. **Sentinel-Verdacht `extinction_F146` (dehnen, kein Stopp):** 112 Werte >1000×, Top 0.3117×5888. Wahrscheinlich gerasterte Daten, einzelner Sentinel unwahrscheinlich. Ohne Filterung gebaut. Wenn D/Owner andere Sicht: Filter-Entscheid im Vertrag nachholen.
+1. **Sentinel-Verdacht `extinction_F146` (dehnen, kein Stopp):** 112 Werte >1000×, Top 0.3117×5888. **Auflösung (I2b, `reports/sentinel_analysis.json`):** Wert `0.3116577763446894` = Gruppencode — geteilt von 20 (Field,SubRun)-Paaren (Fields 838/919; SubRun 0/1/5 dominant), Labels 1S1L (1,73 %) + 1S2L (1,98 %), 2S2L = 0. Klassenasymmetrie folgt aus Gruppenmitgliedschaft, nicht aus Klassen-Kodierung. Top-1 = 1,56 % Zeilen (< 5 %-Gate). Sensitivität: Median-Ersatz (0,848105) move't nur 1,56 % der Zeilen, ändert die frozen Splits nicht. Ohne Filterung gebaut.
 2. **`Field`-Streuung (Auflösung):** Earlier probes read `Field ≡ 0`; a fresh full-File count shows **129 distinct Field values (0–920)** × 10 SubRun = 1.290 groups — consistent with the pinned audit. No owner escalation needed; contract key is fully granular.
-3. **EventID ≠ Event-Identität:** 10.000 EventIDs spannen je ~37 Gruppen und mischen Labels; als Gruppierungsschlüssel untauglich (Nachweis im Audit). Falls später doch Event-Gruppierung gefordert: Owner klären.
+3. **EventID ≠ Event-Identität:** 10.000 EventIDs spannen je ~37 Gruppen und mischen Labels; als Gruppierungsschlüssel untauglich (Nachweis im Audit: `cross_group_identity`, computed — eventid_spanning_gt1_group=10000, span_max=91, max_span_names=141). I2c: Sort-Order + Cross-Pool-Dedupe (whole-pool, Float32) 0 Kollisionen — `probe_i2.json`; I2d: >5 %-Gate in `gate_exclusion` verdrahtet (0 % Ausschluss → passt).
 4. **Kontext-Prävalenz:** 1S2L 13/128 (10,2 %), 2S2L 15/128 (11,7 %) — nahe natürlichem Anteil (9,4/11,3 %), Gate ≥5 je Klasse erfüllt. Holdout-Slices in/out of season mit ≥20/Klasse: im Audit prüfbar, kein Slice-Test gebaut (optionaler Probe-Task §2 „Anomalien/Saison“ — nicht Paket-A-Kern). **Holdout-Feature-Overlap:** 0 context-identische Feature-Tripel (Dedupe 0); Rest-Leckage nur auf Kontext-Ebene möglich, nicht auf Feature-Tupel-Ebene.
 5. **Pandas 3.1.2-Trick:** Gruppierungen nutzen `groupby([df[c] for c in GROUP_COLS])` statt Spaltennamen-Liste (pandas 3 matcher List-Groupby nicht nach Name).
 6. Scratch-Dateien (`explore1–6.py`, `fetch_meta.py`, `probe_hf.py`, `check_env.py`, `scratch_probe.py`) dürfen bleiben (Kontext-Übergabe); echte Artefakte sind `src/data.py` + `tests/test_data.py`.
 7. `scratch_probe.py` (torch/prior_course-Probe) stammt aus B/C-Umgebung — nicht Paket A.
 
 **Eskalationsstatus: keine.** Kein Gate gekippt (0 % Ausschluss, Seeds bestanden, Supports erfüllt).
+
+## I2 — Daten-Audit-Gates (Paket I, 2026-12-30)
+
+- **I2a EventID-Identität:** `cross_group_identity` computed (10000/10000 IDs spannen >1 (Field,SubRun)-Gruppe, max span 91, mean 32.31; name unique; Koordinaten-Probe: ra_deg/dec_deg pro EventID spread 0, 100 % identisch). Verdikt: wiederverwendeter Index, kein Leak; (Field,SubRun) bleibt Gruppenschlüssel. HF-README: `event_id` PK, many-to-one observations→metadata.
+- **I2b `extinction_F146`:** 5888 Zeilen (1.5577 %) = `0.3116577763446894` (Gruppencode, 20 (Field,SubRun)-Paare; Fields 838/919, SubRuns 0/1/5); klassenspezifisch aus Gruppenmitgliedschaft (1S1L 1.73 %, 1S2L 1.98 %, 2S2L 0.0 %); Top-1 1.56 % < 5 %-Gate. Doku: HF-README `extinction_F146` = 'Extinction in F146' (float64, companions F087/F213); keine Sentinel-Semantik dokumentiert → Unsicherheit offengelegt. Sensitivität: Median-Ersatz (0.848105) bewegt 1.56 % der Zeilen, frozen Splits unverändert (`reports/sentinel_analysis.json`).
+- **I2c Dedupe/Sort:** `dedupe_cross_pool` whole-pool (377.999 Zeilen, Kontext 128 ⊂ Pool, Holdout 2048): Kontext-Tripel ⊂ Pool (128/128), whole-pool↔holdout-Tripel-Overlap 0, shared (Field,SubRun)-Gruppen 0; `eventid_sort_check` (event_id-sorted by construction; frozen Split nicht re-sortiert); cross-mode: `extinction_F146` shared_values 51 (Gruppencode-Sentinel), `tE_helio`/`piE` 0.
+- **I2d >5 %-Gate:** `gate_exclusion` implementiert (src/data.py, `MAX_EXCLUDED_SHARE_PCT = 5.0`); Audit: worst 0.0 % (dedupe), fired [], pass; reported shares ≤0.553 % je Klasse. Tests: `tests/test_audit.py` (I2a–I2d) + `tests/test_data.py` 38 passed.
+- **Belege:** `reports/data_audit.json` (identity_check/dedupe_cross_pool/eventid_sort_check/exclusion_gate computed), `reports/probe_i2.json`, `reports/sentinel_analysis.json`.

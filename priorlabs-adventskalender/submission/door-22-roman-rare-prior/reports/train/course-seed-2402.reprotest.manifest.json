@@ -1,0 +1,53 @@
+{
+  "event": "summary",
+  "mode": "course",
+  "seed": 2402,
+  "device": "cpu",
+  "completed_updates": 1,
+  "epochs": 1,
+  "steps_per_epoch": 1,
+  "total_wall_s": 0.725,
+  "finite_loss": true,
+  "labels_seen": [
+    0.0,
+    1.0,
+    2.0
+  ],
+  "config": {
+    "epochs": 1,
+    "steps_per_epoch": 1,
+    "batch_size": 50,
+    "num_rows": 50,
+    "num_features": 3,
+    "max_classes": 3,
+    "lr": 0.0001,
+    "weight_decay": 0.0,
+    "clip": 1.0,
+    "seeds": [
+      2402
+    ],
+    "prior_mode": "course",
+    "model": {
+      "embedding_size": 192,
+      "num_attention_heads": 6,
+      "mlp_hidden_size": 768,
+      "num_layers": 6,
+      "num_outputs": 3
+    }
+  },
+  "config_hash": "3f7ef29bc4f814c1e5db1b7aa3294ad5d4fd44679fe51b963103aeb72d386a97",
+  "hardware": {
+    "platform": "macOS-27.3.1-arm64-arm-64bit",
+    "python": "3.12.16",
+    "chip": "Apple M5 Pro",
+    "cpu_count": 18
+  },
+  "pins": {
+    "cookbook": "tabpfn-cookbook notebooks/pretrain_nanotabpfn.ipynb @ e1af3bef59872eaff2fe241538ab70dc49138c80",
+    "nanotabpfn": "automl/nanoTabPFN @ 6071eec58a1a3225854480125001d5a62e279f6d"
+  },
+  "num_parameters": 3712131,
+  "checkpoints": [
+    "/private/var/folders/1p/rgsjjg5549l1xftq1qq5xn240000gn/T/pytest-of-julius/pytest-385/test_evaluate_uses_given_check0/course/seed-2402/step-1.pt"
+  ]
+}

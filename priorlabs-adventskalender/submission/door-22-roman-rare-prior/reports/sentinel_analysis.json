@@ -1,0 +1,110 @@
+{
+  "feature": "extinction_F146",
+  "value": 0.3116577763446894,
+  "rows_total": 377999,
+  "rows_sentinel": 5888,
+  "rows_pct": 1.5577,
+  "distinct_values": 2249,
+  "top5_values": [
+    {
+      "value": 0.311657776345,
+      "count": 5888
+    },
+    {
+      "value": 0.742187482873,
+      "count": 5398
+    },
+    {
+      "value": 0.420623712346,
+      "count": 4346
+    },
+    {
+      "value": 0.643889546407,
+      "count": 4180
+    },
+    {
+      "value": 0.574547587134,
+      "count": 4098
+    }
+  ],
+  "per_class_sentinel": {
+    "RMDC26_1S1L_ML": 5182,
+    "RMDC26_1S2L_ML": 706
+  },
+  "per_class_all": {
+    "RMDC26_1S1L_ML": 299466,
+    "RMDC26_1S2L_ML": 35647,
+    "RMDC26_2S2L_ML": 42886
+  },
+  "per_class_pct": {
+    "RMDC26_1S1L_ML": 1.73,
+    "RMDC26_1S2L_ML": 1.981,
+    "RMDC26_2S2L_ML": 0.0
+  },
+  "groups_sentinel_distinct": 20,
+  "by_field": {
+    "838.0": 2892,
+    "919.0": 2996
+  },
+  "top_groups": [
+    {
+      "Field": 919.0,
+      "SubRun": 0.0,
+      "rows": 1393
+    },
+    {
+      "Field": 838.0,
+      "SubRun": 1.0,
+      "rows": 1344
+    },
+    {
+      "Field": 919.0,
+      "SubRun": 1.0,
+      "rows": 1313
+    },
+    {
+      "Field": 838.0,
+      "SubRun": 0.0,
+      "rows": 1288
+    },
+    {
+      "Field": 919.0,
+      "SubRun": 5.0,
+      "rows": 44
+    },
+    {
+      "Field": 838.0,
+      "SubRun": 5.0,
+      "rows": 43
+    },
+    {
+      "Field": 919.0,
+      "SubRun": 3.0,
+      "rows": 41
+    },
+    {
+      "Field": 838.0,
+      "SubRun": 3.0,
+      "rows": 40
+    }
+  ],
+  "quantiles": {
+    "0.5": 0.848105,
+    "0.9": 3.180586,
+    "0.99": 5.036499,
+    "0.999": 6.193097
+  },
+  "verdict": "Group-level (not class-level) encoding: value shared by 20 (Field,SubRun) pairs (Fields 838/919, SubRuns 0/1/5 dominant); class asymmetry follows from group membership (1S1L 1.73%, 1S2L 1.98%, 2S2L 0.0%). Top-1 value = 1.56% of rows, below the 5% gate. Sensitivity: replacing the sentinel with the column median (0.848105) would move only ~1.56% of rows and does not alter the frozen splits.",
+  "sensitivity": {
+    "replace_with": "median",
+    "median": 0.848105,
+    "rows_affected_pct": 1.5577
+  },
+  "documentation": {
+    "source": "HF dataset card RGES-PIT/MachineLearning (README.md, raw/main)",
+    "extinction_F146": "Extinction in F146 (float64) — F146 = Roman wide/filter band; companion fields extinction_F087, extinction_F213 (float64).",
+    "event_id": "PK in the meta file; many-to-one from observations→metadata (each event has one metadata record).",
+    "no_f146_semantics": "README gibt keine Sentinel-/Raster-Semantik für extinction_F146; 0.3116577763446894 wird aus Verteilung abgeleitet (Gruppencode, 20 (Field,SubRun)-Paare), nicht dokumentiert."
+  },
+  "verdict_final": "Group-level (not class-level) encoding: value shared by 20 (Field, SubRun) pairs (Fields 838/919, SubRuns 0/1/5 dominant); class asymmetry follows from group membership (1S1L 1.73%, 1S2L 1.98%, 2S2L 0.0%). Top-1 value = 1.56% of rows, below the 5% gate. Sensitivity: replacing the sentinel with the column median (0.848105) moves only ~1.56% of rows and does not alter the frozen splits. Documentation: HF README labels extinction_F146 as 'Extinction in F146' (float64); no sentinel semantics documented — uncertainty disclosed."
+}

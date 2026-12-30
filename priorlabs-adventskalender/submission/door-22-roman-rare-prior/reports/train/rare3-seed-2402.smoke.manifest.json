@@ -6,7 +6,7 @@
   "completed_updates": 25,
   "epochs": 1,
   "steps_per_epoch": 25,
-  "total_wall_s": 5.184,
+  "total_wall_s": 4.07,
   "finite_loss": true,
   "labels_seen": [
     0.0,
@@ -48,6 +48,6 @@
   },
   "num_parameters": 3712131,
   "checkpoints": [
-    "/Users/julius/Documents/hobby/priorlabs-adventskalender/submission/door-22-roman-rare-prior/checkpoints/rare3/seed-2402/step-25.pt"
+    "checkpoints-smoke/rare3/seed-2402/step-25.pt"
   ]
 }

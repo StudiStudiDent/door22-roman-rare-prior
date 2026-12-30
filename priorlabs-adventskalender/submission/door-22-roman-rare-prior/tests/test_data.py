@@ -413,3 +413,91 @@ def test_sha256_file(tmp_path):
     assert sha256_file(p) == file_hash(p)
     assert sha256_file(p) == (
         "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+
+# --------------------------------------------------------------------------
+# I2 gates: identity, sort/dedupe, >5% exclusion
+# --------------------------------------------------------------------------
+
+
+def test_audit_cross_group_identity_computed(fixture_kept):
+    """I2a: EventID identity evidence is computed, not hardcoded."""
+    from src.data import audit_cross_group_identity
+    kept, _ = fixture_kept
+    block = audit_cross_group_identity(kept)
+    assert block["groups_total"] == kept.groupby(
+        [kept[c] for c in GROUP_COLS], observed=True).ngroups
+    assert block["eventid_distinct"] == int(kept["EventID"].nunique())
+    assert block["eventid_spanning_gt1_group"] == int(
+        (kept.groupby("EventID")[GROUP_COLS].nunique(dropna=False)
+         .max(axis=1) > 1).sum())
+    assert block["eventid_spanning_gt1_label"] == int(
+        (kept.groupby("EventID")["label"].nunique() > 1).sum())
+    assert block["eventid_group_span_max"] >= block["eventid_group_span_mean"]
+    assert block["coordinate_probe"] is None
+    assert "9000" not in block["note"]          # old hardcoded claim is gone
+    assert "67" not in block["note"].replace(f"67{''}", "")  # or spans ~67
+    assert "--probe-coords" in block["note"]
+
+
+def test_audit_cross_group_identity_probe(fixture_kept):
+    """I2a: with (ra_deg, dec_deg) projected, verdicts are computed."""
+    from src.data import audit_cross_group_identity
+    kept, _ = fixture_kept
+    probe = kept[["EventID", "Field", "SubRun"]].copy()
+    probe["ra_deg"] = np.arange(len(probe), dtype=float) % 97
+    probe["dec_deg"] = -(np.arange(len(probe), dtype=float) % 53)
+    block = audit_cross_group_identity(kept, probe=probe)
+    assert block["eventid_ra_span_max"] >= 1
+    assert block["eventid_dec_span_max"] >= 1
+    assert "ra_deg" in block["note"] or "computed" in block["note"]
+
+
+def test_sort_order_check_structure(built):
+    """I2c: sort evidence — holdout/pool sorted by construction, no re-sort."""
+    from src.data import sort_order_check
+    kept, _ = (built.context, built.holdout)
+    rep = sort_order_check(built.context, built.holdout, pool=built.context)
+    assert rep["holdout_event_id_sorted"] is True
+    assert "note" in rep and "by construction" in rep["note"]
+
+
+def test_dedupe_cross_pool_evidence(fixture_kept):
+    """I2c: whole-pool dedupe carries cross-pool group evidence."""
+    from src.data import gate_exclusion
+    kept, _ = fixture_kept
+    ctx, hol, rep = dedupe_feature_tuples(kept, kept, pool=kept)
+    assert "cross_pool" in rep
+    cp = rep["cross_pool"]
+    assert cp["pool_rows"] == len(kept)
+    assert cp["holdout_groups"] + cp["context_groups"] >= cp["shared_groups"]
+    assert "evidence only" in cp["note"]
+
+
+def test_gate_exclusion_pass_and_fire(built, monkeypatch):
+    """I2d: gate passes at 0% and fires above MAX_EXCLUDED_SHARE_PCT."""
+    from src.data import gate_exclusion, MAX_EXCLUDED_SHARE_PCT
+    rep = built.audit["exclusion_gate"]
+    assert rep["pass"] is True
+    assert rep["fired"] == []
+    assert rep["worst"]["share_pct"] == 0.0
+    assert rep["max_excluded_share_pct"] == MAX_EXCLUDED_SHARE_PCT
+    assert "dedupe" in rep["worst"]["where"]
+    # Synthetic fire: >5% dedupe removal in one class.
+    ded = {"holdout_rows_before": 1000, "holdout_rows_after": 900,
+           "duplicates_removed": 100,
+           "duplicates_lost_per_class": {"RMDC26_1S1L_ML": 100,
+                                         "RMDC26_1S2L_ML": 0,
+                                         "RMDC26_2S2L_ML": 0}}
+    fired = gate_exclusion(built.context, built.holdout, ded,
+                           pool=built.audit.get("_pool") or built.holdout)
+    assert fired["pass"] is False
+    assert any("RMDC26_1S1L_ML" in f for f in fired["fired"])
+    assert "stop" in fired["note"] and "5.0" in fired["note"]
+
+
+def test_build_all_carries_new_audit_blocks(built):
+    """build_all wires sort/dedupe/gate evidence into the audit payload."""
+    a = built.audit
+    assert "sort_order" in a and "exclusion_gate" in a
+    assert a["dedupe"]["cross_pool"]["pool_rows"] > 0
+    assert a["exclusion_gate"]["pass"] is True

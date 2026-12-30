@@ -1,0 +1,20 @@
+{
+  "endpoint": "https://api.priorlabs.ai",
+  "model_path": "v4_default",
+  "rows": {
+    "context": 128,
+    "holdout": 2048
+  },
+  "feature_columns": [
+    "tE_helio",
+    "piE",
+    "extinction_F146"
+  ],
+  "label_column": "label",
+  "labels": {
+    "0": "1S1L",
+    "1": "1S2L",
+    "2": "2S2L"
+  },
+  "status": "skipped"
+}
