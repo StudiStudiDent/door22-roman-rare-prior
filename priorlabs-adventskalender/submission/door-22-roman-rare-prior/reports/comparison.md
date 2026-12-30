@@ -17,3 +17,14 @@ Observed delta (rare3 − course, full holdout): AP_minor +0.003047 — primary 
 Paired bootstrap mean (legacy view): AP_minor +0.0021 [-0.0173, +0.0202], P(Δ>0)=0.578. Macro-AP -0.0011 [-0.0141, +0.0113].
 
 REST: ok · 1.616 s · rows {"context": 128, "holdout": 2048} · model /app/tabpfn_models/tabpfn-v4-20261116.safetensors · settings_hash 635b4c87b2d1c177bd547cfd53e51381cc48c6db66e6cf206b3b7fe09263b56c
+
+## Pairing (rare3 − course, Seed-Paare 2402–2404; beobachtete Deltas, keine Populations-CI — Voice §1)
+
+| Seed | Δ AP_minor [CI95] | Δ Macro-AP [CI95] | Δ Weighted-F1 [CI95] | Δ BalAcc [CI95] |
+|---|---|---|---|---|
+| 2402 | +0.0030 [−0.0173, +0.0202] | −0.0004 [−0.0141, +0.0113] | −0.0143 [−0.0290, −0.0003] | −0.0653 [−0.0867, −0.0456] |
+| 2403 | −0.0020 [−0.0164, +0.0119] | −0.0031 [−0.0133, +0.0065] | −0.0057 [−0.0166, +0.0051] | −0.0228 [−0.0401, −0.0066] |
+| 2404 | −0.0330 [−0.0527, −0.0098] | −0.0241 [−0.0369, −0.0085] | +0.0094 [+0.0031, +0.0162] | +0.0057 [−0.0060, +0.0163] |
+| Mittel [Min, Max] | −0.0106 [−0.0330, +0.0030] | −0.0092 [−0.0241, −0.0004] | −0.0035 [−0.0143, +0.0094] | −0.0275 [−0.0653, +0.0057] |
+
+Quellen: `reports/pairs.json` (Aggregat, `no_population_ci: true`), `reports/pairs/seed-<s>/scoreboard.json`. CI = Bootstrap-CI je Paar (B aus Eval-Manifesten); Zeilen = beobachtete Δ, Signifikanz nur je Paar, nicht über Paare aggregiert. Vollruns: course/seed-2403 377.583 s, course/seed-2404 382.576 s (device mps, 2000 Updates, finite_loss).

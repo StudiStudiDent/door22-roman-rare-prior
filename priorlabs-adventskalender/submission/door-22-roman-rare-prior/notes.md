@@ -78,6 +78,15 @@
   | Mittel [Min, Max] | −0.0106 [−0.0330, +0.0030] | −0.0092 [−0.0241, −0.0004] | −0.0035 [−0.0143, +0.0094] | −0.0275 [−0.0653, +0.0057] |
 - Vorzeichenwechsel: AP_minor (+/−/−), Weighted-F1 (−/−/+), BalAcc (−/−/+) flippt; Macro-AP eindeutig negativ (−/−/−, CI-Oberkante ≤ 0).
 - Legacy-View (Scoreboard, unverändert): AP_minor +0.0021 [−0.0173, +0.0202], P(Δ>0)=0.578; Macro-AP −0.0011 [−0.0141, +0.0113]. Kanonisches `reports/scoreboard.json` bleibt 18:17-Stand; Paare liegen in `reports/pairs.json`.
+- Pairing-Tabelle (`reports/comparison.md`, Seed-Paare 2402–2404):
+
+| Seed | Δ AP_minor [CI95] | Δ Macro-AP [CI95] | Δ Weighted-F1 [CI95] | Δ BalAcc [CI95] |
+|---|---|---|---|---|
+| 2402 | +0.0030 [−0.0173, +0.0202] | −0.0004 [−0.0141, +0.0113] | −0.0143 [−0.0290, −0.0003] | −0.0653 [−0.0867, −0.0456] |
+| 2403 | −0.0020 [−0.0164, +0.0119] | −0.0031 [−0.0133, +0.0065] | −0.0057 [−0.0166, +0.0051] | −0.0228 [−0.0401, −0.0066] |
+| 2404 | −0.0330 [−0.0527, −0.0098] | −0.0241 [−0.0369, −0.0085] | +0.0094 [+0.0031, +0.0162] | +0.0057 [−0.0060, +0.0163] |
+| Mittel [Min, Max] | −0.0106 [−0.0330, +0.0030] | −0.0092 [−0.0241, −0.0004] | −0.0035 [−0.0143, +0.0094] | −0.0275 [−0.0653, +0.0057] |
+
 
 ## I2 — Daten-Audit-Gates
 - **I2a EventID-Identität (computed):** `data_audit.json` Block `cross_group_identity` + `identity`: eventid_distinct 10000, eventid_spanning_gt1_group 10000, span_max 91, max_span_names 141, eventid_spanning_gt1_label 1000 (Label-Mix). Kein "9000…"-Hardcode mehr. Koordinaten: kein (ra_deg, dec_deg) im Vertrags-Projektion → name-basierte Gruppen-Check + Simulator-Semantik-Doku. `data_notes.md` korrigiert.
@@ -101,12 +110,13 @@
 
 ## Offene Punkte
 - Kanonisches `reports/scoreboard.json` bleibt 18:17-Stand; Paar-Zeilen in `reports/pairs.json` — Owner kann per G-Interface merge'n.
-- Git: HEAD `ad36de9` (H) — I-Artefakte noch uncommitted; Commit-Strategie Owner.
+- Git: **I-Commit erledigt** — `2c4ebd8` (I-Artefakte: src/data.py, src/verify.py, fetch_meta.py, tests/test_audit.py, tests/test_pairs.py, tests/test_data.py, tests/test_repro.py-Fixes, reports/pairs.json, reports/train/course-seed-2403/2404.jsonl, reports/data_notes.md, reports/pairs/seed-2403/2404) + `c57c28b` (review-Notizen, reprotest-Manifest-Reruns) — Message „Door 22 Pakete I+I-neu: Daten-Gates, Pair-Eval, verify.py, Repro-Verdrahtung". Checkpoints: `.gitignore`-Regel `checkpoints/` (Root) — `checkpoints/course/seed-240{3,4}` + `checkpoints-smoke` bleiben untracked (Repro über sha256-Sidecars + config_hash; `reports/weights.sha256` verlinkt die Bytes).
 - pytest-Plugin-Blocker (`huggingface_hub._pytest_plugin`) umgangen via `-p no:cacheprovider` + `PYTHONPATH=""` — Suite läuft; Entrypoint-Cleanup optional.
 
 ## Teststands-Checks (30.12.2026, `PYTHONPATH=""`)
 - test_audit 13 · test_pairs 11 · test_data 38 · test_verify 17 · test_repro 37 · test_eval 25 passed.
 - Vollsuite `pytest tests -q`: **199 passed, 0 failed, 180.17 s** (10 Testdateien).
+- **Vollsuite final (I-Close, 00:12):** `PYTHONPATH="" .venv/bin/python -m pytest tests/ -q -p no:cacheprovider` → **208 passed, 0 failed, 234.24 s** (11 Testdateien; Warnings-Ignore via `-W ignore::UserWarning -W ignore::DeprecationWarning` identisch). Commit-Hash: `2c4ebd8` + `0475512` (Amend-Kette Endstand `56054b4`, Inhalt identisch).
 
 ## Paket H — Stand nach MEMORY-Abbruch (30.12.2026, ~22:3x — final verifiziert)
 - **Ursache:** oMLX Memory Guard (52,4 GB > 51,4 GB hard watermark) brach den letzten pytest-Lauf ab. Alles liegt auf der Platte: reports/controls/*, src/controls.py (509 Z., committed in `ad36de9`), tests/test_controls.py (committed), reports/weight_diagnostics.json (committed).
