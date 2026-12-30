@@ -1,0 +1,792 @@
+{
+  "dataset": "breast_cancer",
+  "loader": "load_breast_cancer",
+  "n_features": 30,
+  "n_classes": 2,
+  "label_map": {
+    "0": 0,
+    "1": 2
+  },
+  "target_names": [
+    "malignant",
+    "benign"
+  ],
+  "n_rows": 569,
+  "dataset_blob_sha256": "0b963ea1a2db50b7b7db7634e567dc15a2e3fd004f11147eccfcf5e4206a9eaf",
+  "split_seed": 42,
+  "course_seed": 2402,
+  "device": "cpu",
+  "features": "original (cell-wise FeatureEncoder, kein Scaling/Projektion)",
+  "variants": {
+    "ctx_5050": {
+      "context_rows": 284,
+      "query_rows": 285,
+      "context_labels": "mixed",
+      "note": "50/50 stratifiziert, Seed 42",
+      "split_hash": "7376812d3eb5bcf1bdd9bec9436124fedf70a0f3cdfe62e6fc8150eacbb937b7",
+      "context_counts": {
+        "0": 106,
+        "2": 178
+      },
+      "query_counts": {
+        "0": 106,
+        "2": 179
+      },
+      "systems": {
+        "course_step500": {
+          "status": "ok",
+          "mode": "course",
+          "step": 500,
+          "wall_s": 0.704,
+          "checkpoint_sha256": "58721a130592066e6e30c13a510b70b252ed90b817f90a746b721ee9f1247229",
+          "path": "/Users/julius/Documents/hobby/priorlabs-adventskalender/submission/door-22-roman-rare-prior/checkpoints/course/seed-2402/step-500.pt",
+          "provenance": {
+            "mode": "course",
+            "seed": 2402,
+            "step": 500,
+            "device": "mps",
+            "num_parameters": 3712131,
+            "epoch": 20,
+            "eval_state": true
+          },
+          "metrics": {
+            "roc_auc_by_class": {
+              "0": 0.9838726678612839,
+              "2": 0.9833983345630863
+            },
+            "ap_by_class": {
+              "0": 0.9766533384039305,
+              "2": 0.9902092900740823
+            },
+            "macro_roc_auc": 0.9836355012121851,
+            "macro_ap": 0.9834313142390064,
+            "accuracy": 0.9228070175438596,
+            "balanced_accuracy": 0.9212343206493097,
+            "per_class": {
+              "0": {
+                "name": "0",
+                "roc_auc": 0.9838726678612839,
+                "ap": 0.9766533384039305,
+                "support": 106
+              },
+              "2": {
+                "name": "2",
+                "roc_auc": 0.9833983345630863,
+                "ap": 0.9902092900740823,
+                "support": 179
+              }
+            }
+          },
+          "support": {
+            "0": 106,
+            "2": 179
+          },
+          "ci": {
+            "per_class": {
+              "0": {
+                "roc_auc": {
+                  "ci_lo": 0.9726679638504363,
+                  "ci_hi": 0.9925998896585213
+                },
+                "ap": {
+                  "ci_lo": 0.958569314999763,
+                  "ci_hi": 0.9889748791883788
+                }
+              },
+              "2": {
+                "roc_auc": {
+                  "ci_lo": 0.971593255118117,
+                  "ci_hi": 0.9922134585334522
+                },
+                "ap": {
+                  "ci_lo": 0.9829269885523909,
+                  "ci_hi": 0.9956342182552271
+                }
+              }
+            },
+            "macro_ap": {
+              "ci_lo": 0.9716421379058107,
+              "ci_hi": 0.9921052574482628
+            },
+            "n_resamples": 300,
+            "seed": 2202
+          }
+        },
+        "course_step2000": {
+          "status": "ok",
+          "mode": "course",
+          "step": 2000,
+          "wall_s": 0.711,
+          "checkpoint_sha256": "fda9e6fb66d5f40c0fb01447824c2fc4ac54b43fc5b420f3cf904f60648b0a39",
+          "path": "/Users/julius/Documents/hobby/priorlabs-adventskalender/submission/door-22-roman-rare-prior/checkpoints/course/seed-2402/step-2000.pt",
+          "provenance": {
+            "mode": "course",
+            "seed": 2402,
+            "step": 2000,
+            "device": "mps",
+            "num_parameters": 3712131,
+            "epoch": 80,
+            "eval_state": true
+          },
+          "metrics": {
+            "roc_auc_by_class": {
+              "0": 0.9922525561294403,
+              "2": 0.9924633709286392
+            },
+            "ap_by_class": {
+              "0": 0.988572930896295,
+              "2": 0.995600717250843
+            },
+            "macro_roc_auc": 0.9923579635290398,
+            "macro_ap": 0.992086824073569,
+            "accuracy": 0.8736842105263158,
+            "balanced_accuracy": 0.8994413407821229,
+            "per_class": {
+              "0": {
+                "name": "0",
+                "roc_auc": 0.9922525561294403,
+                "ap": 0.988572930896295,
+                "support": 106
+              },
+              "2": {
+                "name": "2",
+                "roc_auc": 0.9924633709286392,
+                "ap": 0.995600717250843,
+                "support": 179
+              }
+            }
+          },
+          "support": {
+            "0": 106,
+            "2": 179
+          },
+          "ci": {
+            "per_class": {
+              "0": {
+                "roc_auc": {
+                  "ci_lo": 0.9858515994593378,
+                  "ci_hi": 0.9977461077462267
+                },
+                "ap": {
+                  "ci_lo": 0.9767717746971519,
+                  "ci_hi": 0.9965297496880664
+                }
+              },
+              "2": {
+                "roc_auc": {
+                  "ci_lo": 0.9858122032113106,
+                  "ci_hi": 0.9973286218919796
+                },
+                "ap": {
+                  "ci_lo": 0.9912268373322598,
+                  "ci_hi": 0.9985459711000553
+                }
+              }
+            },
+            "macro_ap": {
+              "ci_lo": 0.9856247371657911,
+              "ci_hi": 0.9972813983273823
+            },
+            "n_resamples": 300,
+            "seed": 2202
+          }
+        },
+        "rare3_step500": {
+          "status": "ok",
+          "mode": "rare3",
+          "step": 500,
+          "wall_s": 0.73,
+          "checkpoint_sha256": "d2a6b5c1ee203287c534d6f7935a651e2926578b30eab8a14d552df1e6735833",
+          "path": "/Users/julius/Documents/hobby/priorlabs-adventskalender/submission/door-22-roman-rare-prior/checkpoints/rare3/seed-2402/step-500.pt",
+          "provenance": {
+            "mode": "rare3",
+            "seed": 2402,
+            "step": 500,
+            "device": "mps",
+            "num_parameters": 3712131,
+            "epoch": 20,
+            "eval_state": true
+          },
+          "metrics": {
+            "roc_auc_by_class": {
+              "0": 0.9566775587646252,
+              "2": 0.9542004848740382
+            },
+            "ap_by_class": {
+              "0": 0.9431075987672075,
+              "2": 0.9701993410962609
+            },
+            "macro_roc_auc": 0.9554390218193317,
+            "macro_ap": 0.9566534699317342,
+            "accuracy": 0.8982456140350877,
+            "balanced_accuracy": 0.8862917676820913,
+            "per_class": {
+              "0": {
+                "name": "0",
+                "roc_auc": 0.9566775587646252,
+                "ap": 0.9431075987672075,
+                "support": 106
+              },
+              "2": {
+                "name": "2",
+                "roc_auc": 0.9542004848740382,
+                "ap": 0.9701993410962609,
+                "support": 179
+              }
+            }
+          },
+          "support": {
+            "0": 106,
+            "2": 179
+          },
+          "ci": {
+            "per_class": {
+              "0": {
+                "roc_auc": {
+                  "ci_lo": 0.9351019283719357,
+                  "ci_hi": 0.9781970630138697
+                },
+                "ap": {
+                  "ci_lo": 0.9097335435390757,
+                  "ci_hi": 0.9689870428450682
+                }
+              },
+              "2": {
+                "roc_auc": {
+                  "ci_lo": 0.9323304669952666,
+                  "ci_hi": 0.9759649580482241
+                },
+                "ap": {
+                  "ci_lo": 0.9513783283980259,
+                  "ci_hi": 0.9867685070156098
+                }
+              }
+            },
+            "macro_ap": {
+              "ci_lo": 0.9350627910025842,
+              "ci_hi": 0.9762952852439899
+            },
+            "n_resamples": 300,
+            "seed": 2202
+          }
+        },
+        "rare3_step2000": {
+          "status": "ok",
+          "mode": "rare3",
+          "step": 2000,
+          "wall_s": 0.727,
+          "checkpoint_sha256": "c3bf4c780370c1afb972cb596add6600a248b7788a3f535dc61ca0d332fa5be8",
+          "path": "/Users/julius/Documents/hobby/priorlabs-adventskalender/submission/door-22-roman-rare-prior/checkpoints/rare3/seed-2402/step-2000.pt",
+          "provenance": {
+            "mode": "rare3",
+            "seed": 2402,
+            "step": 2000,
+            "device": "mps",
+            "num_parameters": 3712131,
+            "epoch": 80,
+            "eval_state": true
+          },
+          "metrics": {
+            "roc_auc_by_class": {
+              "0": 0.9924106672288394,
+              "2": 0.9919890376304417
+            },
+            "ap_by_class": {
+              "0": 0.9888956438652153,
+              "2": 0.9952053078913953
+            },
+            "macro_roc_auc": 0.9921998524296405,
+            "macro_ap": 0.9920504758783053,
+            "accuracy": 0.9508771929824561,
+            "balanced_accuracy": 0.9416570043217034,
+            "per_class": {
+              "0": {
+                "name": "0",
+                "roc_auc": 0.9924106672288394,
+                "ap": 0.9888956438652153,
+                "support": 106
+              },
+              "2": {
+                "name": "2",
+                "roc_auc": 0.9919890376304417,
+                "ap": 0.9952053078913953,
+                "support": 179
+              }
+            }
+          },
+          "support": {
+            "0": 106,
+            "2": 179
+          },
+          "ci": {
+            "per_class": {
+              "0": {
+                "roc_auc": {
+                  "ci_lo": 0.985452347289486,
+                  "ci_hi": 0.9977416324671095
+                },
+                "ap": {
+                  "ci_lo": 0.9771394038400756,
+                  "ci_hi": 0.9964611455318876
+                }
+              },
+              "2": {
+                "roc_auc": {
+                  "ci_lo": 0.9846109622965418,
+                  "ci_hi": 0.9973881572164949
+                },
+                "ap": {
+                  "ci_lo": 0.9903994155725023,
+                  "ci_hi": 0.9985080956384048
+                }
+              }
+            },
+            "macro_ap": {
+              "ci_lo": 0.9846185472646631,
+              "ci_hi": 0.9974834198830537
+            },
+            "n_resamples": 300,
+            "seed": 2202
+          }
+        },
+        "course_ablation_step500_vs_step2000": {
+          "macro_roc_auc_delta": 0.008722462316854696,
+          "macro_ap_delta": 0.008655509834562536,
+          "roc_auc_by_class_delta": {
+            "0": 0.008379888268156388,
+            "2": 0.009065036365552892
+          }
+        },
+        "rare3_ablation_step500_vs_step2000": {
+          "macro_roc_auc_delta": 0.03676083061030877,
+          "macro_ap_delta": 0.035397005946571136,
+          "roc_auc_by_class_delta": {
+            "0": 0.03573310846421418,
+            "2": 0.03778855275640347
+          }
+        },
+        "paired_delta_rare3_minus_course_step2000": {
+          "ap_minor_delta": {
+            "delta": -0.00038177035712328757,
+            "ci_lo": -0.0019368157939157415,
+            "ci_hi": 0.0009995804261523438,
+            "p_gt_0": 0.303
+          },
+          "macro_ap_delta": {
+            "delta": -2.185570431815964e-05,
+            "ci_lo": -0.0019039473665602713,
+            "ci_hi": 0.0018827925243361126,
+            "p_gt_0": 0.485
+          },
+          "per_class_ap_delta": {
+            "0": {
+              "delta": 0.0003380589484869676,
+              "ci_lo": -0.0022041252836978442,
+              "ci_hi": 0.003109680516447413,
+              "p_gt_0": 0.584
+            },
+            "1": {
+              "delta": NaN,
+              "ci_lo": NaN,
+              "ci_hi": NaN,
+              "p_gt_0": 0.0
+            },
+            "2": {
+              "delta": -0.00038177035712328757,
+              "ci_lo": -0.0019368157939157415,
+              "ci_hi": 0.0009995804261523438,
+              "p_gt_0": 0.303
+            }
+          },
+          "n_bootstrap": 1000,
+          "seed": 2202
+        }
+      }
+    },
+    "ctx_mono": {
+      "context_rows": 42,
+      "query_rows": 285,
+      "context_labels": "mono class 0",
+      "note": "Kontext-Pr\u00e4valenz-Dummy: bis 42 Zeilen Klasse 0",
+      "split_hash": "25d5466e639d12287a0bbe3498ec2ae8b303f4dd6f89e184a415a7b75d219175",
+      "context_counts": {
+        "0": 42,
+        "2": 0
+      },
+      "query_counts": {
+        "0": 106,
+        "2": 179
+      },
+      "systems": {
+        "course_step500": {
+          "status": "ok",
+          "mode": "course",
+          "step": 500,
+          "wall_s": 0.251,
+          "checkpoint_sha256": "58721a130592066e6e30c13a510b70b252ed90b817f90a746b721ee9f1247229",
+          "path": "/Users/julius/Documents/hobby/priorlabs-adventskalender/submission/door-22-roman-rare-prior/checkpoints/course/seed-2402/step-500.pt",
+          "provenance": {
+            "mode": "course",
+            "seed": 2402,
+            "step": 500,
+            "device": "mps",
+            "num_parameters": 3712131,
+            "epoch": 20,
+            "eval_state": true
+          },
+          "metrics": {
+            "roc_auc_by_class": {
+              "0": 0.8573837883419416,
+              "2": 0.9025508590703067
+            },
+            "ap_by_class": {
+              "0": 0.8368905583081768,
+              "2": 0.8839745565656532
+            },
+            "macro_roc_auc": 0.8799673237061242,
+            "macro_ap": 0.8604325574369149,
+            "accuracy": 0.3719298245614035,
+            "balanced_accuracy": 0.5,
+            "per_class": {
+              "0": {
+                "name": "0",
+                "roc_auc": 0.8573837883419416,
+                "ap": 0.8368905583081768,
+                "support": 106
+              },
+              "2": {
+                "name": "2",
+                "roc_auc": 0.9025508590703067,
+                "ap": 0.8839745565656532,
+                "support": 179
+              }
+            }
+          },
+          "support": {
+            "0": 106,
+            "2": 179
+          },
+          "ci": {
+            "per_class": {
+              "0": {
+                "roc_auc": {
+                  "ci_lo": 0.8033465793328268,
+                  "ci_hi": 0.9051740177480042
+                },
+                "ap": {
+                  "ci_lo": 0.7729963316636909,
+                  "ci_hi": 0.892353101885394
+                }
+              },
+              "2": {
+                "roc_auc": {
+                  "ci_lo": 0.852883746256237,
+                  "ci_hi": 0.9422627542269051
+                },
+                "ap": {
+                  "ci_lo": 0.8090372728563214,
+                  "ci_hi": 0.9432145802012294
+                }
+              }
+            },
+            "macro_ap": {
+              "ci_lo": 0.8051443858708167,
+              "ci_hi": 0.9120401166748291
+            },
+            "n_resamples": 300,
+            "seed": 2202
+          }
+        },
+        "course_step2000": {
+          "status": "ok",
+          "mode": "course",
+          "step": 2000,
+          "wall_s": 0.197,
+          "checkpoint_sha256": "fda9e6fb66d5f40c0fb01447824c2fc4ac54b43fc5b420f3cf904f60648b0a39",
+          "path": "/Users/julius/Documents/hobby/priorlabs-adventskalender/submission/door-22-roman-rare-prior/checkpoints/course/seed-2402/step-2000.pt",
+          "provenance": {
+            "mode": "course",
+            "seed": 2402,
+            "step": 2000,
+            "device": "mps",
+            "num_parameters": 3712131,
+            "epoch": 80,
+            "eval_state": true
+          },
+          "metrics": {
+            "roc_auc_by_class": {
+              "0": 0.8901654896173712,
+              "2": 0.9293770422683673
+            },
+            "ap_by_class": {
+              "0": 0.8847954970565043,
+              "2": 0.9028520791451697
+            },
+            "macro_roc_auc": 0.9097712659428692,
+            "macro_ap": 0.8938237881008371,
+            "accuracy": 0.3719298245614035,
+            "balanced_accuracy": 0.5,
+            "per_class": {
+              "0": {
+                "name": "0",
+                "roc_auc": 0.8901654896173712,
+                "ap": 0.8847954970565043,
+                "support": 106
+              },
+              "2": {
+                "name": "2",
+                "roc_auc": 0.9293770422683673,
+                "ap": 0.9028520791451697,
+                "support": 179
+              }
+            }
+          },
+          "support": {
+            "0": 106,
+            "2": 179
+          },
+          "ci": {
+            "per_class": {
+              "0": {
+                "roc_auc": {
+                  "ci_lo": 0.8373848065223543,
+                  "ci_hi": 0.931845589632888
+                },
+                "ap": {
+                  "ci_lo": 0.8385335684851395,
+                  "ci_hi": 0.9282354777246038
+                }
+              },
+              "2": {
+                "roc_auc": {
+                  "ci_lo": 0.8848235128835217,
+                  "ci_hi": 0.9657777938364809
+                },
+                "ap": {
+                  "ci_lo": 0.8341663534286776,
+                  "ci_hi": 0.9639160190799906
+                }
+              }
+            },
+            "macro_ap": {
+              "ci_lo": 0.8443488919592615,
+              "ci_hi": 0.9407002610328445
+            },
+            "n_resamples": 300,
+            "seed": 2202
+          }
+        },
+        "rare3_step500": {
+          "status": "ok",
+          "mode": "rare3",
+          "step": 500,
+          "wall_s": 0.205,
+          "checkpoint_sha256": "d2a6b5c1ee203287c534d6f7935a651e2926578b30eab8a14d552df1e6735833",
+          "path": "/Users/julius/Documents/hobby/priorlabs-adventskalender/submission/door-22-roman-rare-prior/checkpoints/rare3/seed-2402/step-500.pt",
+          "provenance": {
+            "mode": "rare3",
+            "seed": 2402,
+            "step": 500,
+            "device": "mps",
+            "num_parameters": 3712131,
+            "epoch": 20,
+            "eval_state": true
+          },
+          "metrics": {
+            "roc_auc_by_class": {
+              "0": 0.7295246126278064,
+              "2": 0.8243385685675134
+            },
+            "ap_by_class": {
+              "0": 0.6856038333973752,
+              "2": 0.8457328431617391
+            },
+            "macro_roc_auc": 0.7769315905976599,
+            "macro_ap": 0.7656683382795572,
+            "accuracy": 0.3719298245614035,
+            "balanced_accuracy": 0.5,
+            "per_class": {
+              "0": {
+                "name": "0",
+                "roc_auc": 0.7295246126278064,
+                "ap": 0.6856038333973752,
+                "support": 106
+              },
+              "2": {
+                "name": "2",
+                "roc_auc": 0.8243385685675134,
+                "ap": 0.8457328431617391,
+                "support": 179
+              }
+            }
+          },
+          "support": {
+            "0": 106,
+            "2": 179
+          },
+          "ci": {
+            "per_class": {
+              "0": {
+                "roc_auc": {
+                  "ci_lo": 0.6653416408324667,
+                  "ci_hi": 0.7948009878635278
+                },
+                "ap": {
+                  "ci_lo": 0.6002944876066046,
+                  "ci_hi": 0.778751038940359
+                }
+              },
+              "2": {
+                "roc_auc": {
+                  "ci_lo": 0.7697314244666544,
+                  "ci_hi": 0.874469898948311
+                },
+                "ap": {
+                  "ci_lo": 0.7746706663234991,
+                  "ci_hi": 0.9005418974204443
+                }
+              }
+            },
+            "macro_ap": {
+              "ci_lo": 0.7063088050304827,
+              "ci_hi": 0.8213402056527676
+            },
+            "n_resamples": 300,
+            "seed": 2202
+          }
+        },
+        "rare3_step2000": {
+          "status": "ok",
+          "mode": "rare3",
+          "step": 2000,
+          "wall_s": 0.214,
+          "checkpoint_sha256": "c3bf4c780370c1afb972cb596add6600a248b7788a3f535dc61ca0d332fa5be8",
+          "path": "/Users/julius/Documents/hobby/priorlabs-adventskalender/submission/door-22-roman-rare-prior/checkpoints/rare3/seed-2402/step-2000.pt",
+          "provenance": {
+            "mode": "rare3",
+            "seed": 2402,
+            "step": 2000,
+            "device": "mps",
+            "num_parameters": 3712131,
+            "epoch": 80,
+            "eval_state": true
+          },
+          "metrics": {
+            "roc_auc_by_class": {
+              "0": 0.8871613787287868,
+              "2": 0.8950669336987457
+            },
+            "ap_by_class": {
+              "0": 0.8763117783152147,
+              "2": 0.883672477799639
+            },
+            "macro_roc_auc": 0.8911141562137662,
+            "macro_ap": 0.8799921280574268,
+            "accuracy": 0.37543859649122807,
+            "balanced_accuracy": 0.5027932960893855,
+            "per_class": {
+              "0": {
+                "name": "0",
+                "roc_auc": 0.8871613787287868,
+                "ap": 0.8763117783152147,
+                "support": 106
+              },
+              "2": {
+                "name": "2",
+                "roc_auc": 0.8950669336987457,
+                "ap": 0.883672477799639,
+                "support": 179
+              }
+            }
+          },
+          "support": {
+            "0": 106,
+            "2": 179
+          },
+          "ci": {
+            "per_class": {
+              "0": {
+                "roc_auc": {
+                  "ci_lo": 0.834011961722488,
+                  "ci_hi": 0.9281728939743052
+                },
+                "ap": {
+                  "ci_lo": 0.8247405424762437,
+                  "ci_hi": 0.9217247798922825
+                }
+              },
+              "2": {
+                "roc_auc": {
+                  "ci_lo": 0.8434198624517596,
+                  "ci_hi": 0.936115632328748
+                },
+                "ap": {
+                  "ci_lo": 0.810569663904821,
+                  "ci_hi": 0.9437750141827604
+                }
+              }
+            },
+            "macro_ap": {
+              "ci_lo": 0.8274059551366588,
+              "ci_hi": 0.9262666313133179
+            },
+            "n_resamples": 300,
+            "seed": 2202
+          }
+        },
+        "course_ablation_step500_vs_step2000": {
+          "macro_roc_auc_delta": 0.029803942236744985,
+          "macro_ap_delta": 0.03339123066392213,
+          "roc_auc_by_class_delta": {
+            "0": 0.032781701275429564,
+            "2": 0.026826183198060516
+          }
+        },
+        "rare3_ablation_step500_vs_step2000": {
+          "macro_roc_auc_delta": 0.11418256561610629,
+          "macro_ap_delta": 0.11432378977786961,
+          "roc_auc_by_class_delta": {
+            "0": 0.15763676610098032,
+            "2": 0.07072836513123226
+          }
+        },
+        "paired_delta_rare3_minus_course_step2000": {
+          "ap_minor_delta": {
+            "delta": -0.019811475016985085,
+            "ci_lo": -0.03824855229642072,
+            "ci_hi": -0.004033677163306399,
+            "p_gt_0": 0.007
+          },
+          "macro_ap_delta": {
+            "delta": -0.014151103469637747,
+            "ci_lo": -0.025326536719881977,
+            "ci_hi": -0.004741256247573196,
+            "p_gt_0": 0.002
+          },
+          "per_class_ap_delta": {
+            "0": {
+              "delta": -0.008490731922290409,
+              "ci_lo": -0.01772860833238705,
+              "ci_hi": -0.00042786008113385513,
+              "p_gt_0": 0.021
+            },
+            "1": {
+              "delta": NaN,
+              "ci_lo": NaN,
+              "ci_hi": NaN,
+              "p_gt_0": 0.0
+            },
+            "2": {
+              "delta": -0.019811475016985085,
+              "ci_lo": -0.03824855229642072,
+              "ci_hi": -0.004033677163306399,
+              "p_gt_0": 0.007
+            }
+          },
+          "n_bootstrap": 1000,
+          "seed": 2202
+        }
+      }
+    }
+  }
+}

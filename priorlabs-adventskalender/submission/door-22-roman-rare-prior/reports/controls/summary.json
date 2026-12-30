@@ -1,0 +1,127 @@
+{
+  "generated_utc": "2026-12-30T15:48:46+00:00",
+  "seed": 2402,
+  "steps": [
+    500,
+    2000
+  ],
+  "modes": [
+    "course",
+    "rare3"
+  ],
+  "device": "cpu",
+  "split_seed": 42,
+  "datasets": {
+    "iris": {
+      "n_rows": 150,
+      "n_features": 4,
+      "n_classes": 3,
+      "label_map": {
+        "0": 0,
+        "1": 1,
+        "2": 2
+      },
+      "dataset_blob_sha256": "a9ac1e04a6328a6d3365b6739ad154a8c597c0c32e948625868061b8d8abb3bd",
+      "ctx_5050": {
+        "context_rows": 75,
+        "query_rows": 75,
+        "course_step2000": {
+          "roc_auc_by_class": {
+            "0": 1.0,
+            "1": 0.9904,
+            "2": 0.9904
+          },
+          "macro_roc_auc": 0.9935999999999999,
+          "macro_ap": 0.9876351945998595
+        }
+      },
+      "ctx_mono": {
+        "course_step2000": {
+          "roc_auc_by_class": {
+            "0": 1.0,
+            "1": 0.9432,
+            "2": 0.9688
+          },
+          "macro_roc_auc": 0.9706666666666667,
+          "macro_ap": 0.949209832714725
+        }
+      }
+    },
+    "wine": {
+      "n_rows": 178,
+      "n_features": 13,
+      "n_classes": 3,
+      "label_map": {
+        "0": 0,
+        "1": 1,
+        "2": 2
+      },
+      "dataset_blob_sha256": "6b25e50716411793bdf9aceb22f3944744265c35a84b7e9e22fbdc72fb02f00e",
+      "ctx_5050": {
+        "context_rows": 88,
+        "query_rows": 90,
+        "course_step2000": {
+          "roc_auc_by_class": {
+            "0": 0.9972222222222222,
+            "1": 0.9722222222222222,
+            "2": 1.0
+          },
+          "macro_roc_auc": 0.9898148148148148,
+          "macro_ap": 0.9882516811930143
+        }
+      },
+      "ctx_mono": {
+        "course_step2000": {
+          "roc_auc_by_class": {
+            "0": 0.9961111111111111,
+            "1": 0.6224279835390947,
+            "2": 0.9393939393939394
+          },
+          "macro_roc_auc": 0.8526443446813817,
+          "macro_ap": 0.7489105277224276
+        }
+      }
+    },
+    "breast_cancer": {
+      "n_rows": 569,
+      "n_features": 30,
+      "n_classes": 2,
+      "label_map": {
+        "0": 0,
+        "1": 2
+      },
+      "dataset_blob_sha256": "0b963ea1a2db50b7b7db7634e567dc15a2e3fd004f11147eccfcf5e4206a9eaf",
+      "ctx_5050": {
+        "context_rows": 284,
+        "query_rows": 285,
+        "course_step2000": {
+          "roc_auc_by_class": {
+            "0": 0.9922525561294403,
+            "2": 0.9924633709286392
+          },
+          "macro_roc_auc": 0.9923579635290398,
+          "macro_ap": 0.992086824073569
+        }
+      },
+      "ctx_mono": {
+        "course_step2000": {
+          "roc_auc_by_class": {
+            "0": 0.8901654896173712,
+            "2": 0.9293770422683673
+          },
+          "macro_roc_auc": 0.9097712659428692,
+          "macro_ap": 0.8938237881008371
+        }
+      }
+    }
+  },
+  "weight_diagnostics": {
+    "ess_overall": 447.7543295674874,
+    "class_share_weighted": {
+      "0": 0.9454024911755471,
+      "1": 0.021659399564685985,
+      "2": 0.032938109259766785
+    },
+    "path": "/Users/julius/Documents/hobby/priorlabs-adventskalender/submission/door-22-roman-rare-prior/reports/weight_diagnostics.json"
+  }
+}

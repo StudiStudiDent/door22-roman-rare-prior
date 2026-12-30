@@ -1,0 +1,90 @@
+{
+  "source": {
+    "holdout": "data/roman_test.parquet",
+    "final_weight": "column final_weight",
+    "note": "kein data/final_weight.parquet-Sidecar; Weight-Shares aus Holdout-Parquet + data_audit.json"
+  },
+  "holdout": {
+    "n_rows": 2048,
+    "n_excluded_nonfinite_or_negative": 0,
+    "weight_sum": 314.7999423743048,
+    "weight_min": 1.7974441158273659e-06,
+    "weight_max": 3.5086247311969037
+  },
+  "ess_overall": 447.7543295674874,
+  "ess_per_class": {
+    "0": 407.2318366212953,
+    "1": 28.99275215747232,
+    "2": 48.42790550821629
+  },
+  "class_share_weighted": {
+    "0": 0.9454024911755471,
+    "1": 0.021659399564685985,
+    "2": 0.032938109259766785
+  },
+  "class_share_rows": {
+    "0": 0.80859375,
+    "1": 0.0791015625,
+    "2": 0.1123046875
+  },
+  "minority_weight_share_pct": {
+    "0": 94.5402,
+    "1": 2.1659,
+    "2": 3.2938
+  },
+  "na_rules": {
+    "ess_below_20": []
+  },
+  "audit_weighted_shares_total": {
+    "RMDC26_1S1L_ML": {
+      "rows": 299466,
+      "row_share_pct": 79.224,
+      "weight_sum": 60411.87432247595,
+      "weight_share_pct": 94.19,
+      "ess": 56034.63991809091
+    },
+    "RMDC26_1S2L_ML": {
+      "rows": 35647,
+      "row_share_pct": 9.4304,
+      "weight_sum": 1569.622664836104,
+      "weight_share_pct": 2.4472,
+      "ess": 5277.831807478608
+    },
+    "RMDC26_2S2L_ML": {
+      "rows": 42886,
+      "row_share_pct": 11.3455,
+      "weight_sum": 2156.799579902944,
+      "weight_share_pct": 3.3627,
+      "ess": 6365.777180189637
+    },
+    "_total": {
+      "rows": 377999,
+      "weight_sum": 64138.296567215
+    }
+  },
+  "audit_sidecar": {
+    "final_weight": {
+      "nulls": 0,
+      "zeros": 0,
+      "negatives": 0,
+      "nonfinite": 0,
+      "min": 3.8654323574912266e-07,
+      "max": 25.041016600191902
+    },
+    "ObsGroup_0_chi2": {
+      "nulls": 0,
+      "nonfinite": 0
+    },
+    "is_out_of_season": {
+      "true": 120792,
+      "false": 257207,
+      "null": 0
+    },
+    "season_rows_per_class": {
+      "RMDC26_1S1L_ML": 94949,
+      "RMDC26_1S2L_ML": 10500,
+      "RMDC26_2S2L_ML": 15343
+    }
+  },
+  "generated_utc": "2026-12-30T15:48:54+00:00"
+}
