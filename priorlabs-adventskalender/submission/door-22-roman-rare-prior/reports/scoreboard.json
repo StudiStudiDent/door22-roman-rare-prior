@@ -4,9 +4,9 @@
       "system": "course",
       "level": "class",
       "metric": "ap_class_0",
-      "value": 0.9056166106595971,
-      "ci_lo": 0.890049101076817,
-      "ci_hi": 0.9200466974037131,
+      "value": 0.9056166926412781,
+      "ci_lo": 0.8901294504716339,
+      "ci_hi": 0.9200946776351008,
       "support": 1656,
       "note": "1S1L"
     },
@@ -16,7 +16,7 @@
       "metric": "f1_class_0",
       "value": 0.8689376443418014,
       "ci_lo": 0.8561383019592778,
-      "ci_hi": 0.8804637353524785,
+      "ci_hi": 0.8804637353524783,
       "support": 1656,
       "note": "1S1L"
     },
@@ -44,9 +44,9 @@
       "system": "course",
       "level": "class",
       "metric": "ap_class_1",
-      "value": 0.08262718535553949,
-      "ci_lo": 0.06928144530311525,
-      "ci_hi": 0.09762793896189313,
+      "value": 0.0826271855812431,
+      "ci_lo": 0.0699380663394295,
+      "ci_hi": 0.09873108774336051,
       "support": 162,
       "note": "1S2L"
     },
@@ -84,9 +84,9 @@
       "system": "course",
       "level": "class",
       "metric": "ap_class_2",
-      "value": 0.294089586392208,
-      "ci_lo": 0.24487395750923757,
-      "ci_hi": 0.35025088179088076,
+      "value": 0.2940895873816223,
+      "ci_lo": 0.24659890640437448,
+      "ci_hi": 0.353256291524239,
       "support": 230,
       "note": "2S2L"
     },
@@ -95,7 +95,7 @@
       "level": "class",
       "metric": "f1_class_2",
       "value": 0.3091334894613583,
-      "ci_lo": 0.252572410407462,
+      "ci_lo": 0.2525724104074619,
       "ci_hi": 0.36621872410936207,
       "support": 230,
       "note": "2S2L"
@@ -124,7 +124,7 @@
       "system": "course",
       "level": "aggregate",
       "metric": "macro_ap",
-      "value": 0.4274444608024482,
+      "value": 0.42744448853471445,
       "ci_lo": null,
       "ci_hi": null,
       "support": 2048,
@@ -134,9 +134,9 @@
       "system": "course",
       "level": "aggregate",
       "metric": "ap_minor",
-      "value": 0.18835838587387374,
-      "ci_lo": 0.16404981144655018,
-      "ci_hi": 0.21850437850255786,
+      "value": 0.1883583864814327,
+      "ci_lo": 0.16573087947833084,
+      "ci_hi": 0.22042320830744705,
       "support": 2048,
       "note": "(AP_1S2L + AP_2S2L)/2, unweighted"
     },
@@ -171,12 +171,542 @@
       "note": "argmax accuracy"
     },
     {
+      "system": "course",
+      "level": "confusion",
+      "metric": "cm_1S1L__1S1L",
+      "value": 1505,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "course",
+      "level": "confusion",
+      "metric": "cm_1S1L__1S2L",
+      "value": 35,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "course",
+      "level": "confusion",
+      "metric": "cm_1S1L__2S2L",
+      "value": 116,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "course",
+      "level": "confusion",
+      "metric": "cm_1S2L__1S1L",
+      "value": 147,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "course",
+      "level": "confusion",
+      "metric": "cm_1S2L__1S2L",
+      "value": 0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "course",
+      "level": "confusion",
+      "metric": "cm_1S2L__2S2L",
+      "value": 15,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "course",
+      "level": "confusion",
+      "metric": "cm_2S2L__1S1L",
+      "value": 156,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "course",
+      "level": "confusion",
+      "metric": "cm_2S2L__1S2L",
+      "value": 8,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "course",
+      "level": "confusion",
+      "metric": "cm_2S2L__2S2L",
+      "value": 66,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "course",
+      "level": "weighted",
+      "metric": "ap_w_class_0",
+      "value": 0.9557291991443961,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 1656,
+      "note": "final_weight AP; ESS=407.2318366212953"
+    },
+    {
+      "system": "course",
+      "level": "weighted",
+      "metric": "recall_w_class_0",
+      "value": 0.8318413252646035,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 1656,
+      "note": "final_weight recall; ESS=407.2318366212953"
+    },
+    {
+      "system": "course",
+      "level": "weighted",
+      "metric": "ap_w_class_1",
+      "value": 0.020526562403716832,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 162,
+      "note": "final_weight AP; ESS=28.99275215747232"
+    },
+    {
+      "system": "course",
+      "level": "weighted",
+      "metric": "recall_w_class_1",
+      "value": 0.0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 162,
+      "note": "final_weight recall; ESS=28.99275215747232"
+    },
+    {
+      "system": "course",
+      "level": "weighted",
+      "metric": "ap_w_class_2",
+      "value": 0.04906880626995575,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 230,
+      "note": "final_weight AP; ESS=48.42790550821629"
+    },
+    {
+      "system": "course",
+      "level": "weighted",
+      "metric": "recall_w_class_2",
+      "value": 0.18068353633469067,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 230,
+      "note": "final_weight recall; ESS=48.42790550821629"
+    },
+    {
+      "system": "course",
+      "level": "weighted",
+      "metric": "ess_overall",
+      "value": 447.7543295674874,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "final_weight ESS (\u03a3w)\u00b2/\u03a3w\u00b2"
+    },
+    {
+      "system": "course",
+      "level": "weighted",
+      "metric": "weight_positive_share",
+      "value": 0.9999999999999999,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "sum of per-class weight shares"
+    },
+    {
+      "system": "course",
+      "level": "weighted",
+      "metric": "accuracy_w",
+      "value": 0.7923762352291578,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "weighted accuracy"
+    },
+    {
+      "system": "course-step500",
+      "level": "class",
+      "metric": "ap_class_0",
+      "value": 0.9103696396526932,
+      "ci_lo": 0.8963097570174738,
+      "ci_hi": 0.9237833249569144,
+      "support": 1656,
+      "note": "1S1L"
+    },
+    {
+      "system": "course-step500",
+      "level": "class",
+      "metric": "f1_class_0",
+      "value": 0.8857938718662952,
+      "ci_lo": 0.8741573033707866,
+      "ci_hi": 0.8960191361285998,
+      "support": 1656,
+      "note": "1S1L"
+    },
+    {
+      "system": "course-step500",
+      "level": "class",
+      "metric": "recall_class_0",
+      "value": 0.9601449275362319,
+      "ci_lo": 0.9502427184466019,
+      "ci_hi": 0.9693163804062292,
+      "support": 1656,
+      "note": "1S1L"
+    },
+    {
+      "system": "course-step500",
+      "level": "class",
+      "metric": "prevalence_class_0",
+      "value": 0.80859375,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 1656,
+      "note": "1S1L"
+    },
+    {
+      "system": "course-step500",
+      "level": "class",
+      "metric": "ap_class_1",
+      "value": 0.09407999261330209,
+      "ci_lo": 0.07783786513880916,
+      "ci_hi": 0.11506626616410766,
+      "support": 162,
+      "note": "1S2L"
+    },
+    {
+      "system": "course-step500",
+      "level": "class",
+      "metric": "f1_class_1",
+      "value": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "support": 162,
+      "note": "1S2L"
+    },
+    {
+      "system": "course-step500",
+      "level": "class",
+      "metric": "recall_class_1",
+      "value": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "support": 162,
+      "note": "1S2L"
+    },
+    {
+      "system": "course-step500",
+      "level": "class",
+      "metric": "prevalence_class_1",
+      "value": 0.0791015625,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 162,
+      "note": "1S2L"
+    },
+    {
+      "system": "course-step500",
+      "level": "class",
+      "metric": "ap_class_2",
+      "value": 0.270398367890331,
+      "ci_lo": 0.22147269799268085,
+      "ci_hi": 0.327625797911592,
+      "support": 230,
+      "note": "2S2L"
+    },
+    {
+      "system": "course-step500",
+      "level": "class",
+      "metric": "f1_class_2",
+      "value": 0.21511627906976744,
+      "ci_lo": 0.16023697886781318,
+      "ci_hi": 0.27326799402364554,
+      "support": 230,
+      "note": "2S2L"
+    },
+    {
+      "system": "course-step500",
+      "level": "class",
+      "metric": "recall_class_2",
+      "value": 0.1608695652173913,
+      "ci_lo": 0.11840768078733419,
+      "ci_hi": 0.20930786267995571,
+      "support": 230,
+      "note": "2S2L"
+    },
+    {
+      "system": "course-step500",
+      "level": "class",
+      "metric": "prevalence_class_2",
+      "value": 0.1123046875,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 230,
+      "note": "2S2L"
+    },
+    {
+      "system": "course-step500",
+      "level": "aggregate",
+      "metric": "macro_ap",
+      "value": 0.4249493333854421,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "mean OvR AP"
+    },
+    {
+      "system": "course-step500",
+      "level": "aggregate",
+      "metric": "ap_minor",
+      "value": 0.18223918025181654,
+      "ci_lo": 0.15963420347870377,
+      "ci_hi": 0.21216606379841213,
+      "support": 2048,
+      "note": "(AP_1S2L + AP_2S2L)/2, unweighted"
+    },
+    {
+      "system": "course-step500",
+      "level": "aggregate",
+      "metric": "weighted_f1",
+      "value": 0.7404059550764802,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "support-weighted F1"
+    },
+    {
+      "system": "course-step500",
+      "level": "aggregate",
+      "metric": "balanced_accuracy",
+      "value": 0.37367149758454105,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "mean per-class recall"
+    },
+    {
+      "system": "course-step500",
+      "level": "aggregate",
+      "metric": "accuracy",
+      "value": 0.79443359375,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "argmax accuracy"
+    },
+    {
+      "system": "course-step500",
+      "level": "confusion",
+      "metric": "cm_1S1L__1S1L",
+      "value": 1590,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "course-step500",
+      "level": "confusion",
+      "metric": "cm_1S1L__1S2L",
+      "value": 0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "course-step500",
+      "level": "confusion",
+      "metric": "cm_1S1L__2S2L",
+      "value": 66,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "course-step500",
+      "level": "confusion",
+      "metric": "cm_1S2L__1S1L",
+      "value": 151,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "course-step500",
+      "level": "confusion",
+      "metric": "cm_1S2L__1S2L",
+      "value": 0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "course-step500",
+      "level": "confusion",
+      "metric": "cm_1S2L__2S2L",
+      "value": 11,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "course-step500",
+      "level": "confusion",
+      "metric": "cm_2S2L__1S1L",
+      "value": 193,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "course-step500",
+      "level": "confusion",
+      "metric": "cm_2S2L__1S2L",
+      "value": 0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "course-step500",
+      "level": "confusion",
+      "metric": "cm_2S2L__2S2L",
+      "value": 37,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "course-step500",
+      "level": "weighted",
+      "metric": "ap_w_class_0",
+      "value": 0.9570715469085824,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 1656,
+      "note": "final_weight AP; ESS=407.2318366212953"
+    },
+    {
+      "system": "course-step500",
+      "level": "weighted",
+      "metric": "recall_w_class_0",
+      "value": 0.9165099367720114,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 1656,
+      "note": "final_weight recall; ESS=407.2318366212953"
+    },
+    {
+      "system": "course-step500",
+      "level": "weighted",
+      "metric": "ap_w_class_1",
+      "value": 0.02265148961284051,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 162,
+      "note": "final_weight AP; ESS=28.99275215747232"
+    },
+    {
+      "system": "course-step500",
+      "level": "weighted",
+      "metric": "recall_w_class_1",
+      "value": 0.0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 162,
+      "note": "final_weight recall; ESS=28.99275215747232"
+    },
+    {
+      "system": "course-step500",
+      "level": "weighted",
+      "metric": "ap_w_class_2",
+      "value": 0.04218723192515442,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 230,
+      "note": "final_weight AP; ESS=48.42790550821629"
+    },
+    {
+      "system": "course-step500",
+      "level": "weighted",
+      "metric": "recall_w_class_2",
+      "value": 0.11513032319593955,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 230,
+      "note": "final_weight recall; ESS=48.42790550821629"
+    },
+    {
+      "system": "course-step500",
+      "level": "weighted",
+      "metric": "ess_overall",
+      "value": 447.7543295674874,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "final_weight ESS (\u03a3w)\u00b2/\u03a3w\u00b2"
+    },
+    {
+      "system": "course-step500",
+      "level": "weighted",
+      "metric": "weight_positive_share",
+      "value": 0.9999999999999999,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "sum of per-class weight shares"
+    },
+    {
+      "system": "course-step500",
+      "level": "weighted",
+      "metric": "accuracy_w",
+      "value": 0.8702629525759431,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "weighted accuracy"
+    },
+    {
       "system": "rare3",
       "level": "class",
       "metric": "ap_class_0",
-      "value": 0.8984046923017167,
-      "ci_lo": 0.8820029556690808,
-      "ci_hi": 0.9141081302221975,
+      "value": 0.8984048385203218,
+      "ci_lo": 0.88208134151964,
+      "ci_hi": 0.9141557768106581,
       "support": 1656,
       "note": "1S1L"
     },
@@ -214,9 +744,9 @@
       "system": "rare3",
       "level": "class",
       "metric": "ap_class_1",
-      "value": 0.08664441227990016,
-      "ci_lo": 0.07265456166402566,
-      "ci_hi": 0.10312336852474814,
+      "value": 0.08664441272173265,
+      "ci_lo": 0.07327244947073515,
+      "ci_hi": 0.10444585038698019,
       "support": 162,
       "note": "1S2L"
     },
@@ -254,9 +784,9 @@
       "system": "rare3",
       "level": "class",
       "metric": "ap_class_2",
-      "value": 0.2961657227974581,
-      "ci_lo": 0.24013569077991356,
-      "ci_hi": 0.3560758420683835,
+      "value": 0.2961657218064542,
+      "ci_lo": 0.24154306769758613,
+      "ci_hi": 0.35769652294170856,
       "support": 230,
       "note": "2S2L"
     },
@@ -294,7 +824,7 @@
       "system": "rare3",
       "level": "aggregate",
       "metric": "macro_ap",
-      "value": 0.4270716091263583,
+      "value": 0.4270716576828362,
       "ci_lo": null,
       "ci_hi": null,
       "support": 2048,
@@ -304,9 +834,9 @@
       "system": "rare3",
       "level": "aggregate",
       "metric": "ap_minor",
-      "value": 0.19140506753867914,
-      "ci_lo": 0.1646364206511979,
-      "ci_hi": 0.22150896972310338,
+      "value": 0.1914050672640934,
+      "ci_lo": 0.1659926787638396,
+      "ci_hi": 0.22279682189350875,
       "support": 2048,
       "note": "(AP_1S2L + AP_2S2L)/2, unweighted"
     },
@@ -341,12 +871,542 @@
       "note": "argmax accuracy"
     },
     {
+      "system": "rare3",
+      "level": "confusion",
+      "metric": "cm_1S1L__1S1L",
+      "value": 1656,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "rare3",
+      "level": "confusion",
+      "metric": "cm_1S1L__1S2L",
+      "value": 0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "rare3",
+      "level": "confusion",
+      "metric": "cm_1S1L__2S2L",
+      "value": 0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "rare3",
+      "level": "confusion",
+      "metric": "cm_1S2L__1S1L",
+      "value": 162,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "rare3",
+      "level": "confusion",
+      "metric": "cm_1S2L__1S2L",
+      "value": 0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "rare3",
+      "level": "confusion",
+      "metric": "cm_1S2L__2S2L",
+      "value": 0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "rare3",
+      "level": "confusion",
+      "metric": "cm_2S2L__1S1L",
+      "value": 230,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "rare3",
+      "level": "confusion",
+      "metric": "cm_2S2L__1S2L",
+      "value": 0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "rare3",
+      "level": "confusion",
+      "metric": "cm_2S2L__2S2L",
+      "value": 0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "rare3",
+      "level": "weighted",
+      "metric": "ap_w_class_0",
+      "value": 0.9573326678952576,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 1656,
+      "note": "final_weight AP; ESS=407.2318366212953"
+    },
+    {
+      "system": "rare3",
+      "level": "weighted",
+      "metric": "recall_w_class_0",
+      "value": 1.0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 1656,
+      "note": "final_weight recall; ESS=407.2318366212953"
+    },
+    {
+      "system": "rare3",
+      "level": "weighted",
+      "metric": "ap_w_class_1",
+      "value": 0.021537980113685094,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 162,
+      "note": "final_weight AP; ESS=28.99275215747232"
+    },
+    {
+      "system": "rare3",
+      "level": "weighted",
+      "metric": "recall_w_class_1",
+      "value": 0.0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 162,
+      "note": "final_weight recall; ESS=28.99275215747232"
+    },
+    {
+      "system": "rare3",
+      "level": "weighted",
+      "metric": "ap_w_class_2",
+      "value": 0.058340394969866934,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 230,
+      "note": "final_weight AP; ESS=48.42790550821629"
+    },
+    {
+      "system": "rare3",
+      "level": "weighted",
+      "metric": "recall_w_class_2",
+      "value": 0.0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 230,
+      "note": "final_weight recall; ESS=48.42790550821629"
+    },
+    {
+      "system": "rare3",
+      "level": "weighted",
+      "metric": "ess_overall",
+      "value": 447.7543295674874,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "final_weight ESS (\u03a3w)\u00b2/\u03a3w\u00b2"
+    },
+    {
+      "system": "rare3",
+      "level": "weighted",
+      "metric": "weight_positive_share",
+      "value": 0.9999999999999999,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "sum of per-class weight shares"
+    },
+    {
+      "system": "rare3",
+      "level": "weighted",
+      "metric": "accuracy_w",
+      "value": 0.9454024911755471,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "weighted accuracy"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "class",
+      "metric": "ap_class_0",
+      "value": 0.7982000085959687,
+      "ci_lo": 0.7727739044936687,
+      "ci_hi": 0.8232290426539364,
+      "support": 1656,
+      "note": "1S1L"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "class",
+      "metric": "f1_class_0",
+      "value": 0.8941684665226782,
+      "ci_lo": 0.883003018175256,
+      "ci_hi": 0.9036475914505046,
+      "support": 1656,
+      "note": "1S1L"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "class",
+      "metric": "recall_class_0",
+      "value": 1.0,
+      "ci_lo": 1.0,
+      "ci_hi": 1.0,
+      "support": 1656,
+      "note": "1S1L"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "class",
+      "metric": "prevalence_class_0",
+      "value": 0.80859375,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 1656,
+      "note": "1S1L"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "class",
+      "metric": "ap_class_1",
+      "value": 0.06648364278841692,
+      "ci_lo": 0.05618195356342733,
+      "ci_hi": 0.08051992946922801,
+      "support": 162,
+      "note": "1S2L"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "class",
+      "metric": "f1_class_1",
+      "value": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "support": 162,
+      "note": "1S2L"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "class",
+      "metric": "recall_class_1",
+      "value": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "support": 162,
+      "note": "1S2L"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "class",
+      "metric": "prevalence_class_1",
+      "value": 0.0791015625,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 162,
+      "note": "1S2L"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "class",
+      "metric": "ap_class_2",
+      "value": 0.21391492416967028,
+      "ci_lo": 0.1735659018814482,
+      "ci_hi": 0.2693497478670832,
+      "support": 230,
+      "note": "2S2L"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "class",
+      "metric": "f1_class_2",
+      "value": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "support": 230,
+      "note": "2S2L"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "class",
+      "metric": "recall_class_2",
+      "value": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "support": 230,
+      "note": "2S2L"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "class",
+      "metric": "prevalence_class_2",
+      "value": 0.1123046875,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 230,
+      "note": "2S2L"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "aggregate",
+      "metric": "macro_ap",
+      "value": 0.35953285851801864,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "mean OvR AP"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "aggregate",
+      "metric": "ap_minor",
+      "value": 0.1401992834790436,
+      "ci_lo": 0.12126330002438379,
+      "ci_hi": 0.1684473069421305,
+      "support": 2048,
+      "note": "(AP_1S2L + AP_2S2L)/2, unweighted"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "aggregate",
+      "metric": "weighted_f1",
+      "value": 0.7230190334773219,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "support-weighted F1"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "aggregate",
+      "metric": "balanced_accuracy",
+      "value": 0.3333333333333333,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "mean per-class recall"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "aggregate",
+      "metric": "accuracy",
+      "value": 0.80859375,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "argmax accuracy"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "confusion",
+      "metric": "cm_1S1L__1S1L",
+      "value": 1656,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "confusion",
+      "metric": "cm_1S1L__1S2L",
+      "value": 0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "confusion",
+      "metric": "cm_1S1L__2S2L",
+      "value": 0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "confusion",
+      "metric": "cm_1S2L__1S1L",
+      "value": 162,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "confusion",
+      "metric": "cm_1S2L__1S2L",
+      "value": 0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "confusion",
+      "metric": "cm_1S2L__2S2L",
+      "value": 0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "confusion",
+      "metric": "cm_2S2L__1S1L",
+      "value": 230,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "confusion",
+      "metric": "cm_2S2L__1S2L",
+      "value": 0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "confusion",
+      "metric": "cm_2S2L__2S2L",
+      "value": 0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "weighted",
+      "metric": "ap_w_class_0",
+      "value": 0.945248703777708,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 1656,
+      "note": "final_weight AP; ESS=407.2318366212953"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "weighted",
+      "metric": "recall_w_class_0",
+      "value": 1.0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 1656,
+      "note": "final_weight recall; ESS=407.2318366212953"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "weighted",
+      "metric": "ap_w_class_1",
+      "value": 0.02018697005893938,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 162,
+      "note": "final_weight AP; ESS=28.99275215747232"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "weighted",
+      "metric": "recall_w_class_1",
+      "value": 0.0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 162,
+      "note": "final_weight recall; ESS=28.99275215747232"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "weighted",
+      "metric": "ap_w_class_2",
+      "value": 0.04732104424396093,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 230,
+      "note": "final_weight AP; ESS=48.42790550821629"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "weighted",
+      "metric": "recall_w_class_2",
+      "value": 0.0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 230,
+      "note": "final_weight recall; ESS=48.42790550821629"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "weighted",
+      "metric": "ess_overall",
+      "value": 447.7543295674874,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "final_weight ESS (\u03a3w)\u00b2/\u03a3w\u00b2"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "weighted",
+      "metric": "weight_positive_share",
+      "value": 0.9999999999999999,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "sum of per-class weight shares"
+    },
+    {
+      "system": "rare3-step500",
+      "level": "weighted",
+      "metric": "accuracy_w",
+      "value": 0.9454024911755471,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "weighted accuracy"
+    },
+    {
       "system": "tabpfn4",
       "level": "class",
       "metric": "ap_class_0",
-      "value": 0.964706934128564,
-      "ci_lo": 0.9586220856574555,
-      "ci_hi": 0.9698614877928179,
+      "value": 0.9647069349074631,
+      "ci_lo": 0.9586356299981569,
+      "ci_hi": 0.9698715239257768,
       "support": 1656,
       "note": "1S1L"
     },
@@ -384,9 +1444,9 @@
       "system": "tabpfn4",
       "level": "class",
       "metric": "ap_class_1",
-      "value": 0.1872608437188518,
-      "ci_lo": 0.14769272147707033,
-      "ci_hi": 0.23720944833246088,
+      "value": 0.18726084371885182,
+      "ci_lo": 0.1493269035829581,
+      "ci_hi": 0.2397354612883853,
       "support": 162,
       "note": "1S2L"
     },
@@ -425,8 +1485,8 @@
       "level": "class",
       "metric": "ap_class_2",
       "value": 0.5165503204605618,
-      "ci_lo": 0.4576354824014782,
-      "ci_hi": 0.5841916945469054,
+      "ci_lo": 0.45887914461708074,
+      "ci_hi": 0.5850155153441959,
       "support": 230,
       "note": "2S2L"
     },
@@ -436,7 +1496,7 @@
       "metric": "f1_class_2",
       "value": 0.05907172995780591,
       "ci_lo": 0.02352483405813687,
-      "ci_hi": 0.10126873942717145,
+      "ci_hi": 0.10126873942717143,
       "support": 230,
       "note": "2S2L"
     },
@@ -464,7 +1524,7 @@
       "system": "tabpfn4",
       "level": "aggregate",
       "metric": "macro_ap",
-      "value": 0.5561726994359925,
+      "value": 0.5561726996956255,
       "ci_lo": null,
       "ci_hi": null,
       "support": 2048,
@@ -475,8 +1535,8 @@
       "level": "aggregate",
       "metric": "ap_minor",
       "value": 0.3519055820897068,
-      "ci_lo": 0.3176551786452953,
-      "ci_hi": 0.39093250821565756,
+      "ci_lo": 0.31898771934458003,
+      "ci_hi": 0.3924456035594813,
       "support": 2048,
       "note": "(AP_1S2L + AP_2S2L)/2, unweighted"
     },
@@ -511,24 +1571,354 @@
       "note": "argmax accuracy"
     },
     {
-      "system": "rare3-course",
-      "level": "paired",
-      "metric": "ap_minor_delta",
-      "value": 0.002332598470724562,
-      "ci_lo": -0.016964881736130557,
-      "ci_hi": 0.020326382647859676,
+      "system": "tabpfn4",
+      "level": "confusion",
+      "metric": "cm_1S1L__1S1L",
+      "value": 1656,
+      "ci_lo": null,
+      "ci_hi": null,
       "support": 2048,
-      "note": "paired bootstrap, P(delta>0)=0.590"
+      "note": "confusion matrix (true \u00d7 pred)"
     },
     {
-      "system": "rare3-course",
+      "system": "tabpfn4",
+      "level": "confusion",
+      "metric": "cm_1S1L__1S2L",
+      "value": 0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "tabpfn4",
+      "level": "confusion",
+      "metric": "cm_1S1L__2S2L",
+      "value": 0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "tabpfn4",
+      "level": "confusion",
+      "metric": "cm_1S2L__1S1L",
+      "value": 162,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "tabpfn4",
+      "level": "confusion",
+      "metric": "cm_1S2L__1S2L",
+      "value": 0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "tabpfn4",
+      "level": "confusion",
+      "metric": "cm_1S2L__2S2L",
+      "value": 0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "tabpfn4",
+      "level": "confusion",
+      "metric": "cm_2S2L__1S1L",
+      "value": 223,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "tabpfn4",
+      "level": "confusion",
+      "metric": "cm_2S2L__1S2L",
+      "value": 0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "tabpfn4",
+      "level": "confusion",
+      "metric": "cm_2S2L__2S2L",
+      "value": 7,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "confusion matrix (true \u00d7 pred)"
+    },
+    {
+      "system": "tabpfn4",
+      "level": "weighted",
+      "metric": "ap_w_class_0",
+      "value": 0.9694970374792075,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 1656,
+      "note": "final_weight AP; ESS=407.2318366212953"
+    },
+    {
+      "system": "tabpfn4",
+      "level": "weighted",
+      "metric": "recall_w_class_0",
+      "value": 1.0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 1656,
+      "note": "final_weight recall; ESS=407.2318366212953"
+    },
+    {
+      "system": "tabpfn4",
+      "level": "weighted",
+      "metric": "ap_w_class_1",
+      "value": 0.03158481068528531,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 162,
+      "note": "final_weight AP; ESS=28.99275215747232"
+    },
+    {
+      "system": "tabpfn4",
+      "level": "weighted",
+      "metric": "recall_w_class_1",
+      "value": 0.0,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 162,
+      "note": "final_weight recall; ESS=28.99275215747232"
+    },
+    {
+      "system": "tabpfn4",
+      "level": "weighted",
+      "metric": "ap_w_class_2",
+      "value": 0.11310541386141958,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 230,
+      "note": "final_weight AP; ESS=48.42790550821629"
+    },
+    {
+      "system": "tabpfn4",
+      "level": "weighted",
+      "metric": "recall_w_class_2",
+      "value": 0.0026323512060430015,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 230,
+      "note": "final_weight recall; ESS=48.42790550821629"
+    },
+    {
+      "system": "tabpfn4",
+      "level": "weighted",
+      "metric": "ess_overall",
+      "value": 447.7543295674874,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "final_weight ESS (\u03a3w)\u00b2/\u03a3w\u00b2"
+    },
+    {
+      "system": "tabpfn4",
+      "level": "weighted",
+      "metric": "weight_positive_share",
+      "value": 0.9999999999999999,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "sum of per-class weight shares"
+    },
+    {
+      "system": "tabpfn4",
+      "level": "weighted",
+      "metric": "accuracy_w",
+      "value": 0.9454891958471819,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "weighted accuracy"
+    },
+    {
+      "system": "context-dummy",
+      "level": "aggregate",
+      "metric": "dummy_ap_context",
+      "value": 0.3333333333333333,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": 2048,
+      "note": "always predict context mode 1S1L (1S1L), AP over context labels"
+    },
+    {
+      "system": "context-dummy",
+      "level": "class",
+      "metric": "dummy_ap_class_0",
+      "value": 0.78125,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": null,
+      "note": "context-prevalence dummy, 1S1L"
+    },
+    {
+      "system": "context-dummy",
+      "level": "class",
+      "metric": "dummy_ap_class_1",
+      "value": 0.1015625,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": null,
+      "note": "context-prevalence dummy, 1S2L"
+    },
+    {
+      "system": "context-dummy",
+      "level": "class",
+      "metric": "dummy_ap_class_2",
+      "value": 0.1171875,
+      "ci_lo": null,
+      "ci_hi": null,
+      "support": null,
+      "note": "context-prevalence dummy, 2S2L"
+    },
+    {
+      "system": "rare3 \u2212 course",
+      "level": "observed",
+      "metric": "observed_ap_minor_delta",
+      "value": 0.00304668078266071,
+      "ci_lo": -0.01732288078111516,
+      "ci_hi": 0.020234601598192126,
+      "support": 2048,
+      "note": "observed delta (full holdout) \u2014 primary"
+    },
+    {
+      "system": "rare3 \u2212 course",
+      "level": "paired",
+      "metric": "ap_minor_delta",
+      "value": -0.01732288078111516,
+      "ci_lo": 0.020234601598192126,
+      "ci_hi": 2048,
+      "support": "row-bootstrap CI, P(\u0394>0)=0.578 (share of resamples, not a probability); conditioned on models/context",
+      "note": ""
+    },
+    {
+      "system": "rare3 \u2212 course",
+      "level": "observed",
+      "metric": "observed_macro_ap_delta",
+      "value": -0.0003728308518782253,
+      "ci_lo": -0.014104028527490983,
+      "ci_hi": 0.01125807697754145,
+      "support": 2048,
+      "note": "observed delta (full holdout) \u2014 primary"
+    },
+    {
+      "system": "rare3 \u2212 course",
       "level": "paired",
       "metric": "macro_ap_delta",
-      "value": -0.0008718449222332492,
-      "ci_lo": -0.013914932806812053,
-      "ci_hi": 0.011467184923814575,
+      "value": -0.014104028527490983,
+      "ci_lo": 0.01125807697754145,
+      "ci_hi": 2048,
+      "support": "row-bootstrap CI, P(\u0394>0)=0.424 (share of resamples, not a probability); conditioned on models/context",
+      "note": ""
+    },
+    {
+      "system": "rare3 \u2212 course",
+      "level": "observed",
+      "metric": "observed_weighted_f1_delta",
+      "value": -0.014315654806923983,
+      "ci_lo": -0.028975088193075874,
+      "ci_hi": -0.00032429076355724307,
       "support": 2048,
-      "note": "paired bootstrap, P(delta>0)=0.440"
+      "note": "observed delta (full holdout) \u2014 primary"
+    },
+    {
+      "system": "rare3 \u2212 course",
+      "level": "paired",
+      "metric": "weighted_f1_delta",
+      "value": -0.028975088193075874,
+      "ci_lo": -0.00032429076355724307,
+      "ci_hi": 2048,
+      "support": "row-bootstrap CI, P(\u0394>0)=0.024 (share of resamples, not a probability); conditioned on models/context",
+      "note": ""
+    },
+    {
+      "system": "rare3 \u2212 course",
+      "level": "observed",
+      "metric": "observed_balanced_accuracy_delta",
+      "value": -0.06525764895330116,
+      "ci_lo": -0.08670219528806603,
+      "ci_hi": -0.045561750764735384,
+      "support": 2048,
+      "note": "observed delta (full holdout) \u2014 primary"
+    },
+    {
+      "system": "rare3 \u2212 course",
+      "level": "paired",
+      "metric": "balanced_accuracy_delta",
+      "value": -0.08670219528806603,
+      "ci_lo": -0.045561750764735384,
+      "ci_hi": 2048,
+      "support": "row-bootstrap CI, P(\u0394>0)=0.000 (share of resamples, not a probability); conditioned on models/context",
+      "note": ""
+    },
+    {
+      "system": "rare3 \u2212 course",
+      "level": "group",
+      "metric": "ap_minor_delta",
+      "value": 0.003249779748219156,
+      "ci_lo": -0.011745727900922539,
+      "ci_hi": 0.01590484127450644,
+      "support": 2048,
+      "note": "group-bootstrap (Field,SubRun) sensitivity"
+    },
+    {
+      "system": "rare3 \u2212 course",
+      "level": "group",
+      "metric": "macro_ap_delta",
+      "value": -0.00018011961699942403,
+      "ci_lo": -0.010062767513954601,
+      "ci_hi": 0.009156828986201187,
+      "support": 2048,
+      "note": "group-bootstrap (Field,SubRun) sensitivity"
+    },
+    {
+      "system": "rare3 \u2212 course",
+      "level": "group",
+      "metric": "weighted_f1_delta",
+      "value": -0.014117157508839557,
+      "ci_lo": -0.030274410503754557,
+      "ci_hi": -0.0007461773020234225,
+      "support": 2048,
+      "note": "group-bootstrap (Field,SubRun) sensitivity"
+    },
+    {
+      "system": "rare3 \u2212 course",
+      "level": "group",
+      "metric": "balanced_accuracy_delta",
+      "value": -0.06462621261005765,
+      "ci_lo": -0.08173899299279062,
+      "ci_hi": -0.04612495240091259,
+      "support": 2048,
+      "note": "group-bootstrap (Field,SubRun) sensitivity"
+    },
+    {
+      "system": "rare3 \u2212 course",
+      "level": "paired",
+      "metric": "ap_minor_delta_bootstrap_mean",
+      "value": 0.0020549906791057487,
+      "ci_lo": -0.01732288078111516,
+      "ci_hi": 0.020234601598192126,
+      "support": 2048,
+      "note": "bootstrap mean (legacy); observed row is primary"
     }
   ],
   "systems": [
@@ -536,6 +1926,50 @@
     "rare3",
     "tabpfn4"
   ],
+  "runs": [
+    {
+      "run": "course@2000",
+      "system": "course",
+      "seed": 2402,
+      "step": 2000,
+      "rows": 35
+    },
+    {
+      "run": "rare3@2000",
+      "system": "rare3",
+      "seed": 2402,
+      "step": 2000,
+      "rows": 35
+    },
+    {
+      "run": "tabpfn4@2000",
+      "system": "tabpfn4",
+      "seed": 2402,
+      "step": 2000,
+      "rows": 35
+    },
+    {
+      "run": "course-step500@500",
+      "system": "course-step500",
+      "seed": 2402,
+      "step": 500,
+      "rows": 35
+    },
+    {
+      "run": "rare3-step500@500",
+      "system": "rare3-step500",
+      "seed": 2402,
+      "step": 500,
+      "rows": 35
+    }
+  ],
+  "run_ids": {
+    "course": "course@2000",
+    "rare3": "rare3@2000",
+    "tabpfn4": "tabpfn4@2000",
+    "course-step500": "course-step500@500",
+    "rare3-step500": "rare3-step500@500"
+  },
   "n_bootstrap": 1000,
   "bootstrap_seed": 2202
 }

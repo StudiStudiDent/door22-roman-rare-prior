@@ -1,3 +1,9 @@
+# requirements.lock — pinned environment for the Door 22 submission (PIN format).
+# Lines are ``name==version`` (pip-freeze style); regenerate with:
+#   .venv/bin/python -m pip freeze | sort > requirements.lock
+# Reproduce: python -m venv .venv && .venv/bin/pip install -r requirements.lock
+# (Python 3.12.16, torch 2.16.0, scikit-learn 1.10.0, pandas 3.1.2, pyarrow 27.0.0;
+#  46 pins, no new packages needed for the F1–F8 fixes — sklearn/pandas/numpy were present.)
 anyio==4.17.0
 click==8.5.1
 cloudpickle==3.1.3

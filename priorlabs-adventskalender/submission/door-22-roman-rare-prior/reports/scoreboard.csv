@@ -1,54 +1,193 @@
 system,level,metric,value,ci_lo,ci_hi,support,note
-course,class,ap_class_0,0.905617,0.890049,0.920047,1656,1S1L
+course,class,ap_class_0,0.905617,0.890129,0.920095,1656,1S1L
 course,class,f1_class_0,0.868938,0.856138,0.880464,1656,1S1L
 course,class,recall_class_0,0.908816,0.893809,0.921976,1656,1S1L
 course,class,prevalence_class_0,0.808594,,,1656,1S1L
-course,class,ap_class_1,0.082627,0.069281,0.097628,162,1S2L
+course,class,ap_class_1,0.082627,0.069938,0.098731,162,1S2L
 course,class,f1_class_1,0.0,0.0,0.0,162,1S2L
 course,class,recall_class_1,0.0,0.0,0.0,162,1S2L
 course,class,prevalence_class_1,0.079102,,,162,1S2L
-course,class,ap_class_2,0.29409,0.244874,0.350251,230,2S2L
+course,class,ap_class_2,0.29409,0.246599,0.353256,230,2S2L
 course,class,f1_class_2,0.309133,0.252572,0.366219,230,2S2L
 course,class,recall_class_2,0.286957,0.231743,0.350241,230,2S2L
 course,class,prevalence_class_2,0.112305,,,230,2S2L
 course,aggregate,macro_ap,0.427444,,,2048,mean OvR AP
-course,aggregate,ap_minor,0.188358,0.16405,0.218504,2048,"(AP_1S2L + AP_2S2L)/2, unweighted"
+course,aggregate,ap_minor,0.188358,0.165731,0.220423,2048,"(AP_1S2L + AP_2S2L)/2, unweighted"
 course,aggregate,weighted_f1,0.737335,,,2048,support-weighted F1
 course,aggregate,balanced_accuracy,0.398591,,,2048,mean per-class recall
 course,aggregate,accuracy,0.76709,,,2048,argmax accuracy
-rare3,class,ap_class_0,0.898405,0.882003,0.914108,1656,1S1L
+course,confusion,cm_1S1L__1S1L,1505.0,,,2048,confusion matrix (true × pred)
+course,confusion,cm_1S1L__1S2L,35.0,,,2048,confusion matrix (true × pred)
+course,confusion,cm_1S1L__2S2L,116.0,,,2048,confusion matrix (true × pred)
+course,confusion,cm_1S2L__1S1L,147.0,,,2048,confusion matrix (true × pred)
+course,confusion,cm_1S2L__1S2L,0.0,,,2048,confusion matrix (true × pred)
+course,confusion,cm_1S2L__2S2L,15.0,,,2048,confusion matrix (true × pred)
+course,confusion,cm_2S2L__1S1L,156.0,,,2048,confusion matrix (true × pred)
+course,confusion,cm_2S2L__1S2L,8.0,,,2048,confusion matrix (true × pred)
+course,confusion,cm_2S2L__2S2L,66.0,,,2048,confusion matrix (true × pred)
+course,weighted,ap_w_class_0,0.955729,,,1656,final_weight AP; ESS=407.2318366212953
+course,weighted,recall_w_class_0,0.831841,,,1656,final_weight recall; ESS=407.2318366212953
+course,weighted,ap_w_class_1,0.020527,,,162,final_weight AP; ESS=28.99275215747232
+course,weighted,recall_w_class_1,0.0,,,162,final_weight recall; ESS=28.99275215747232
+course,weighted,ap_w_class_2,0.049069,,,230,final_weight AP; ESS=48.42790550821629
+course,weighted,recall_w_class_2,0.180684,,,230,final_weight recall; ESS=48.42790550821629
+course,weighted,ess_overall,447.75433,,,2048,final_weight ESS (Σw)²/Σw²
+course,weighted,weight_positive_share,1.0,,,2048,sum of per-class weight shares
+course,weighted,accuracy_w,0.792376,,,2048,weighted accuracy
+course-step500,class,ap_class_0,0.91037,0.89631,0.923783,1656,1S1L
+course-step500,class,f1_class_0,0.885794,0.874157,0.896019,1656,1S1L
+course-step500,class,recall_class_0,0.960145,0.950243,0.969316,1656,1S1L
+course-step500,class,prevalence_class_0,0.808594,,,1656,1S1L
+course-step500,class,ap_class_1,0.09408,0.077838,0.115066,162,1S2L
+course-step500,class,f1_class_1,0.0,0.0,0.0,162,1S2L
+course-step500,class,recall_class_1,0.0,0.0,0.0,162,1S2L
+course-step500,class,prevalence_class_1,0.079102,,,162,1S2L
+course-step500,class,ap_class_2,0.270398,0.221473,0.327626,230,2S2L
+course-step500,class,f1_class_2,0.215116,0.160237,0.273268,230,2S2L
+course-step500,class,recall_class_2,0.16087,0.118408,0.209308,230,2S2L
+course-step500,class,prevalence_class_2,0.112305,,,230,2S2L
+course-step500,aggregate,macro_ap,0.424949,,,2048,mean OvR AP
+course-step500,aggregate,ap_minor,0.182239,0.159634,0.212166,2048,"(AP_1S2L + AP_2S2L)/2, unweighted"
+course-step500,aggregate,weighted_f1,0.740406,,,2048,support-weighted F1
+course-step500,aggregate,balanced_accuracy,0.373671,,,2048,mean per-class recall
+course-step500,aggregate,accuracy,0.794434,,,2048,argmax accuracy
+course-step500,confusion,cm_1S1L__1S1L,1590.0,,,2048,confusion matrix (true × pred)
+course-step500,confusion,cm_1S1L__1S2L,0.0,,,2048,confusion matrix (true × pred)
+course-step500,confusion,cm_1S1L__2S2L,66.0,,,2048,confusion matrix (true × pred)
+course-step500,confusion,cm_1S2L__1S1L,151.0,,,2048,confusion matrix (true × pred)
+course-step500,confusion,cm_1S2L__1S2L,0.0,,,2048,confusion matrix (true × pred)
+course-step500,confusion,cm_1S2L__2S2L,11.0,,,2048,confusion matrix (true × pred)
+course-step500,confusion,cm_2S2L__1S1L,193.0,,,2048,confusion matrix (true × pred)
+course-step500,confusion,cm_2S2L__1S2L,0.0,,,2048,confusion matrix (true × pred)
+course-step500,confusion,cm_2S2L__2S2L,37.0,,,2048,confusion matrix (true × pred)
+course-step500,weighted,ap_w_class_0,0.957072,,,1656,final_weight AP; ESS=407.2318366212953
+course-step500,weighted,recall_w_class_0,0.91651,,,1656,final_weight recall; ESS=407.2318366212953
+course-step500,weighted,ap_w_class_1,0.022651,,,162,final_weight AP; ESS=28.99275215747232
+course-step500,weighted,recall_w_class_1,0.0,,,162,final_weight recall; ESS=28.99275215747232
+course-step500,weighted,ap_w_class_2,0.042187,,,230,final_weight AP; ESS=48.42790550821629
+course-step500,weighted,recall_w_class_2,0.11513,,,230,final_weight recall; ESS=48.42790550821629
+course-step500,weighted,ess_overall,447.75433,,,2048,final_weight ESS (Σw)²/Σw²
+course-step500,weighted,weight_positive_share,1.0,,,2048,sum of per-class weight shares
+course-step500,weighted,accuracy_w,0.870263,,,2048,weighted accuracy
+rare3,class,ap_class_0,0.898405,0.882081,0.914156,1656,1S1L
 rare3,class,f1_class_0,0.894168,0.883003,0.903648,1656,1S1L
 rare3,class,recall_class_0,1.0,1.0,1.0,1656,1S1L
 rare3,class,prevalence_class_0,0.808594,,,1656,1S1L
-rare3,class,ap_class_1,0.086644,0.072655,0.103123,162,1S2L
+rare3,class,ap_class_1,0.086644,0.073272,0.104446,162,1S2L
 rare3,class,f1_class_1,0.0,0.0,0.0,162,1S2L
 rare3,class,recall_class_1,0.0,0.0,0.0,162,1S2L
 rare3,class,prevalence_class_1,0.079102,,,162,1S2L
-rare3,class,ap_class_2,0.296166,0.240136,0.356076,230,2S2L
+rare3,class,ap_class_2,0.296166,0.241543,0.357697,230,2S2L
 rare3,class,f1_class_2,0.0,0.0,0.0,230,2S2L
 rare3,class,recall_class_2,0.0,0.0,0.0,230,2S2L
 rare3,class,prevalence_class_2,0.112305,,,230,2S2L
 rare3,aggregate,macro_ap,0.427072,,,2048,mean OvR AP
-rare3,aggregate,ap_minor,0.191405,0.164636,0.221509,2048,"(AP_1S2L + AP_2S2L)/2, unweighted"
+rare3,aggregate,ap_minor,0.191405,0.165993,0.222797,2048,"(AP_1S2L + AP_2S2L)/2, unweighted"
 rare3,aggregate,weighted_f1,0.723019,,,2048,support-weighted F1
 rare3,aggregate,balanced_accuracy,0.333333,,,2048,mean per-class recall
 rare3,aggregate,accuracy,0.808594,,,2048,argmax accuracy
-tabpfn4,class,ap_class_0,0.964707,0.958622,0.969861,1656,1S1L
+rare3,confusion,cm_1S1L__1S1L,1656.0,,,2048,confusion matrix (true × pred)
+rare3,confusion,cm_1S1L__1S2L,0.0,,,2048,confusion matrix (true × pred)
+rare3,confusion,cm_1S1L__2S2L,0.0,,,2048,confusion matrix (true × pred)
+rare3,confusion,cm_1S2L__1S1L,162.0,,,2048,confusion matrix (true × pred)
+rare3,confusion,cm_1S2L__1S2L,0.0,,,2048,confusion matrix (true × pred)
+rare3,confusion,cm_1S2L__2S2L,0.0,,,2048,confusion matrix (true × pred)
+rare3,confusion,cm_2S2L__1S1L,230.0,,,2048,confusion matrix (true × pred)
+rare3,confusion,cm_2S2L__1S2L,0.0,,,2048,confusion matrix (true × pred)
+rare3,confusion,cm_2S2L__2S2L,0.0,,,2048,confusion matrix (true × pred)
+rare3,weighted,ap_w_class_0,0.957333,,,1656,final_weight AP; ESS=407.2318366212953
+rare3,weighted,recall_w_class_0,1.0,,,1656,final_weight recall; ESS=407.2318366212953
+rare3,weighted,ap_w_class_1,0.021538,,,162,final_weight AP; ESS=28.99275215747232
+rare3,weighted,recall_w_class_1,0.0,,,162,final_weight recall; ESS=28.99275215747232
+rare3,weighted,ap_w_class_2,0.05834,,,230,final_weight AP; ESS=48.42790550821629
+rare3,weighted,recall_w_class_2,0.0,,,230,final_weight recall; ESS=48.42790550821629
+rare3,weighted,ess_overall,447.75433,,,2048,final_weight ESS (Σw)²/Σw²
+rare3,weighted,weight_positive_share,1.0,,,2048,sum of per-class weight shares
+rare3,weighted,accuracy_w,0.945402,,,2048,weighted accuracy
+rare3-step500,class,ap_class_0,0.7982,0.772774,0.823229,1656,1S1L
+rare3-step500,class,f1_class_0,0.894168,0.883003,0.903648,1656,1S1L
+rare3-step500,class,recall_class_0,1.0,1.0,1.0,1656,1S1L
+rare3-step500,class,prevalence_class_0,0.808594,,,1656,1S1L
+rare3-step500,class,ap_class_1,0.066484,0.056182,0.08052,162,1S2L
+rare3-step500,class,f1_class_1,0.0,0.0,0.0,162,1S2L
+rare3-step500,class,recall_class_1,0.0,0.0,0.0,162,1S2L
+rare3-step500,class,prevalence_class_1,0.079102,,,162,1S2L
+rare3-step500,class,ap_class_2,0.213915,0.173566,0.26935,230,2S2L
+rare3-step500,class,f1_class_2,0.0,0.0,0.0,230,2S2L
+rare3-step500,class,recall_class_2,0.0,0.0,0.0,230,2S2L
+rare3-step500,class,prevalence_class_2,0.112305,,,230,2S2L
+rare3-step500,aggregate,macro_ap,0.359533,,,2048,mean OvR AP
+rare3-step500,aggregate,ap_minor,0.140199,0.121263,0.168447,2048,"(AP_1S2L + AP_2S2L)/2, unweighted"
+rare3-step500,aggregate,weighted_f1,0.723019,,,2048,support-weighted F1
+rare3-step500,aggregate,balanced_accuracy,0.333333,,,2048,mean per-class recall
+rare3-step500,aggregate,accuracy,0.808594,,,2048,argmax accuracy
+rare3-step500,confusion,cm_1S1L__1S1L,1656.0,,,2048,confusion matrix (true × pred)
+rare3-step500,confusion,cm_1S1L__1S2L,0.0,,,2048,confusion matrix (true × pred)
+rare3-step500,confusion,cm_1S1L__2S2L,0.0,,,2048,confusion matrix (true × pred)
+rare3-step500,confusion,cm_1S2L__1S1L,162.0,,,2048,confusion matrix (true × pred)
+rare3-step500,confusion,cm_1S2L__1S2L,0.0,,,2048,confusion matrix (true × pred)
+rare3-step500,confusion,cm_1S2L__2S2L,0.0,,,2048,confusion matrix (true × pred)
+rare3-step500,confusion,cm_2S2L__1S1L,230.0,,,2048,confusion matrix (true × pred)
+rare3-step500,confusion,cm_2S2L__1S2L,0.0,,,2048,confusion matrix (true × pred)
+rare3-step500,confusion,cm_2S2L__2S2L,0.0,,,2048,confusion matrix (true × pred)
+rare3-step500,weighted,ap_w_class_0,0.945249,,,1656,final_weight AP; ESS=407.2318366212953
+rare3-step500,weighted,recall_w_class_0,1.0,,,1656,final_weight recall; ESS=407.2318366212953
+rare3-step500,weighted,ap_w_class_1,0.020187,,,162,final_weight AP; ESS=28.99275215747232
+rare3-step500,weighted,recall_w_class_1,0.0,,,162,final_weight recall; ESS=28.99275215747232
+rare3-step500,weighted,ap_w_class_2,0.047321,,,230,final_weight AP; ESS=48.42790550821629
+rare3-step500,weighted,recall_w_class_2,0.0,,,230,final_weight recall; ESS=48.42790550821629
+rare3-step500,weighted,ess_overall,447.75433,,,2048,final_weight ESS (Σw)²/Σw²
+rare3-step500,weighted,weight_positive_share,1.0,,,2048,sum of per-class weight shares
+rare3-step500,weighted,accuracy_w,0.945402,,,2048,weighted accuracy
+tabpfn4,class,ap_class_0,0.964707,0.958636,0.969872,1656,1S1L
 tabpfn4,class,f1_class_0,0.895862,0.884825,0.905785,1656,1S1L
 tabpfn4,class,recall_class_0,1.0,1.0,1.0,1656,1S1L
 tabpfn4,class,prevalence_class_0,0.808594,,,1656,1S1L
-tabpfn4,class,ap_class_1,0.187261,0.147693,0.237209,162,1S2L
+tabpfn4,class,ap_class_1,0.187261,0.149327,0.239735,162,1S2L
 tabpfn4,class,f1_class_1,0.0,0.0,0.0,162,1S2L
 tabpfn4,class,recall_class_1,0.0,0.0,0.0,162,1S2L
 tabpfn4,class,prevalence_class_1,0.079102,,,162,1S2L
-tabpfn4,class,ap_class_2,0.51655,0.457635,0.584192,230,2S2L
+tabpfn4,class,ap_class_2,0.51655,0.458879,0.585016,230,2S2L
 tabpfn4,class,f1_class_2,0.059072,0.023525,0.101269,230,2S2L
 tabpfn4,class,recall_class_2,0.030435,0.011902,0.053335,230,2S2L
 tabpfn4,class,prevalence_class_2,0.112305,,,230,2S2L
 tabpfn4,aggregate,macro_ap,0.556173,,,2048,mean OvR AP
-tabpfn4,aggregate,ap_minor,0.351906,0.317655,0.390933,2048,"(AP_1S2L + AP_2S2L)/2, unweighted"
+tabpfn4,aggregate,ap_minor,0.351906,0.318988,0.392446,2048,"(AP_1S2L + AP_2S2L)/2, unweighted"
 tabpfn4,aggregate,weighted_f1,0.731022,,,2048,support-weighted F1
 tabpfn4,aggregate,balanced_accuracy,0.343478,,,2048,mean per-class recall
 tabpfn4,aggregate,accuracy,0.812012,,,2048,argmax accuracy
-rare3-course,paired,ap_minor_delta,0.002333,-0.016965,0.020326,2048,"paired bootstrap, P(delta>0)=0.590"
-rare3-course,paired,macro_ap_delta,-0.000872,-0.013915,0.011467,2048,"paired bootstrap, P(delta>0)=0.440"
+tabpfn4,confusion,cm_1S1L__1S1L,1656.0,,,2048,confusion matrix (true × pred)
+tabpfn4,confusion,cm_1S1L__1S2L,0.0,,,2048,confusion matrix (true × pred)
+tabpfn4,confusion,cm_1S1L__2S2L,0.0,,,2048,confusion matrix (true × pred)
+tabpfn4,confusion,cm_1S2L__1S1L,162.0,,,2048,confusion matrix (true × pred)
+tabpfn4,confusion,cm_1S2L__1S2L,0.0,,,2048,confusion matrix (true × pred)
+tabpfn4,confusion,cm_1S2L__2S2L,0.0,,,2048,confusion matrix (true × pred)
+tabpfn4,confusion,cm_2S2L__1S1L,223.0,,,2048,confusion matrix (true × pred)
+tabpfn4,confusion,cm_2S2L__1S2L,0.0,,,2048,confusion matrix (true × pred)
+tabpfn4,confusion,cm_2S2L__2S2L,7.0,,,2048,confusion matrix (true × pred)
+tabpfn4,weighted,ap_w_class_0,0.969497,,,1656,final_weight AP; ESS=407.2318366212953
+tabpfn4,weighted,recall_w_class_0,1.0,,,1656,final_weight recall; ESS=407.2318366212953
+tabpfn4,weighted,ap_w_class_1,0.031585,,,162,final_weight AP; ESS=28.99275215747232
+tabpfn4,weighted,recall_w_class_1,0.0,,,162,final_weight recall; ESS=28.99275215747232
+tabpfn4,weighted,ap_w_class_2,0.113105,,,230,final_weight AP; ESS=48.42790550821629
+tabpfn4,weighted,recall_w_class_2,0.002632,,,230,final_weight recall; ESS=48.42790550821629
+tabpfn4,weighted,ess_overall,447.75433,,,2048,final_weight ESS (Σw)²/Σw²
+tabpfn4,weighted,weight_positive_share,1.0,,,2048,sum of per-class weight shares
+tabpfn4,weighted,accuracy_w,0.945489,,,2048,weighted accuracy
+context-dummy,aggregate,dummy_ap_context,0.333333,,,2048,"always predict context mode 1S1L (1S1L), AP over context labels"
+context-dummy,class,dummy_ap_class_0,0.78125,,,,"context-prevalence dummy, 1S1L"
+context-dummy,class,dummy_ap_class_1,0.101562,,,,"context-prevalence dummy, 1S2L"
+context-dummy,class,dummy_ap_class_2,0.117188,,,,"context-prevalence dummy, 2S2L"
+rare3 − course,observed,observed_ap_minor_delta,0.003047,-0.017323,0.020235,2048,observed delta (full holdout) — primary
+rare3 − course,paired,ap_minor_delta,-0.017323,0.020235,2048.0,"row-bootstrap CI, P(Δ>0)=0.578 (share of resamples, not a probability); conditioned on models/context",
+rare3 − course,observed,observed_macro_ap_delta,-0.000373,-0.014104,0.011258,2048,observed delta (full holdout) — primary
+rare3 − course,paired,macro_ap_delta,-0.014104,0.011258,2048.0,"row-bootstrap CI, P(Δ>0)=0.424 (share of resamples, not a probability); conditioned on models/context",
+rare3 − course,observed,observed_weighted_f1_delta,-0.014316,-0.028975,-0.000324,2048,observed delta (full holdout) — primary
+rare3 − course,paired,weighted_f1_delta,-0.028975,-0.000324,2048.0,"row-bootstrap CI, P(Δ>0)=0.024 (share of resamples, not a probability); conditioned on models/context",
+rare3 − course,observed,observed_balanced_accuracy_delta,-0.065258,-0.086702,-0.045562,2048,observed delta (full holdout) — primary
+rare3 − course,paired,balanced_accuracy_delta,-0.086702,-0.045562,2048.0,"row-bootstrap CI, P(Δ>0)=0.000 (share of resamples, not a probability); conditioned on models/context",
+rare3 − course,group,ap_minor_delta,0.00325,-0.011746,0.015905,2048,"group-bootstrap (Field,SubRun) sensitivity"
+rare3 − course,group,macro_ap_delta,-0.00018,-0.010063,0.009157,2048,"group-bootstrap (Field,SubRun) sensitivity"
+rare3 − course,group,weighted_f1_delta,-0.014117,-0.030274,-0.000746,2048,"group-bootstrap (Field,SubRun) sensitivity"
+rare3 − course,group,balanced_accuracy_delta,-0.064626,-0.081739,-0.046125,2048,"group-bootstrap (Field,SubRun) sensitivity"
+rare3 − course,paired,ap_minor_delta_bootstrap_mean,0.002055,-0.017323,0.020235,2048,bootstrap mean (legacy); observed row is primary

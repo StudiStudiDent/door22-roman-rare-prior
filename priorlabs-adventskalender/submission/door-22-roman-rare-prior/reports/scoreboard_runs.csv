@@ -1,0 +1,6 @@
+run,system,seed,step,rows
+course@2000,course,2402,2000,35
+rare3@2000,rare3,2402,2000,35
+tabpfn4@2000,tabpfn4,2402,2000,35
+course-step500@500,course-step500,2402,500,35
+rare3-step500@500,rare3-step500,2402,500,35

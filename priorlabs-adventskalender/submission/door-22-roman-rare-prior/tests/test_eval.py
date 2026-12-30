@@ -170,6 +170,64 @@ def test_paired_delta_zero_for_identical(toy):
     assert abs(d["ap_minor_delta"]["delta"]) < 1e-9
 
 
+def test_ap_ties_group_like_sklearn():
+    """F1: identical scores group (the voice review's top finding).
+
+    sklearn's ``average_precision_score`` on tied scores with labels [1,0]
+    yields 0.5 (both ranks at precision 1/2, recall saturating) — the
+    hand-rolled single-rank version used to report 1.0. ``_ap`` must match.
+    """
+    from src.evaluate import _ap
+    y = np.array([1, 0, 0, 1, 0])
+    s = np.array([0.9, 0.9, 0.4, 0.4, 0.1])
+    ref = average_precision_score(y, s)
+    assert abs(_ap(y.astype(float), s) - ref) < 1e-9, f"{_ap(y.astype(float), s)} vs {ref}"
+
+
+def test_observed_delta_is_mean_of_pair_differences():
+    """F4: the observed delta is the plain mean of paired differences.
+
+    ``_observed_delta`` reports the full-holdout point estimate as the
+    PRIMARY number; the bootstrap CI / ``p_gt_0`` (share of resamples, not a
+    probability) ride along as ``ci``. ``observed`` must equal ``mean(a - b)``.
+    """
+    from src.evaluate import _observed_delta
+    rng = np.random.default_rng(4)
+    y = rng.integers(0, 3, 200)
+    pa = np.abs(rng.normal(size=(200, 3)))
+    pa /= pa.sum(1, keepdims=True)
+    pb = np.abs(rng.normal(size=(200, 3)))
+    pb /= pb.sum(1, keepdims=True)
+    o = _observed_delta(y, pa, pb, group_ids=None, seed=BOOTSTRAP_SEED)
+    assert abs(o["observed"]["ap_minor"]["observed"]
+               - (o["ci"]["ap_minor"]["observed"])) < 1e-9
+    assert o["observed"]["ap_minor"]["ci_lo"] <= o["observed"]["ap_minor"]["observed"] \
+        <= o["observed"]["ap_minor"]["ci_hi"]
+    assert set(o["observed"]) >= {"ap_minor", "macro_ap", "weighted_f1", "balanced_accuracy"}
+
+
+def test_season_holdout_counts_and_support_gate():
+    """F7: season = (Field, SubRun); per-season counts + per-class support;
+    scores reported only where every class reaches ``min_support``, else n/a."""
+    from src.evaluate import _season_holdout
+    hold = pd.DataFrame({
+        "Field": [1, 1, 1, 1, 1, 1, 2, 2, 2, 2],
+        "SubRun": [10, 10, 10, 10, 10, 10, 11, 11, 11, 11],
+        "label": [0, 0, 1, 1, 2, 2, 0, 1, 2, 2],
+        "final_weight": [1.0] * 10,
+    })
+    s = _season_holdout(hold, min_support=5)
+    assert s["n_seasons"] == 2
+    assert s["counts"]["1|10"]["n"] == 6
+    assert s["counts"]["1|10"]["classes"] == {0: 2, 1: 2, 2: 2}
+    assert s["scores_available"] is False          # support 2 < 5 -> scores off
+    assert s["scores"] == {}
+    s2 = _season_holdout(hold, min_support=2)
+    assert s2["scores_available"] is True
+    assert "1|10" in s2["scores"] and "ap" in s2["scores"]["1|10"]
+    assert set(s2["scores"]["1|10"]["ap"]) == {0, 1, 2}
+
+
 # --------------------------------------------------------------------------
 # REST prob remapping
 # --------------------------------------------------------------------------
@@ -188,8 +246,64 @@ def test_rows_from_probs_identity_classes():
 
 
 def test_rows_from_probs_no_classes():
-    out = _rows_from_probs([[0.5, 0.5]], None)
-    np.testing.assert_allclose(out, [[0.5, 0.5]])
+    """Absent class provenance -> fail-closed (voice review F3, no silent remap)."""
+    from src.evaluate import RowsError
+    with pytest.raises(RowsError):
+        _rows_from_probs([[0.5, 0.5, 0.0]], None)
+
+
+def test_rows_from_probs_non_numeric_classes():
+    """String labels (e.g. 'S1L') are not a numeric permutation -> fail-closed."""
+    from src.evaluate import RowsError
+    with pytest.raises(RowsError, match="non-numeric"):
+        _rows_from_probs([[0.5, 0.5, 0.0]], ["S1L", "S2L", "R"])
+
+
+def test_rows_from_probs_missing_class():
+    """Provenance {0,1} (a class missing) -> fail-closed, not a silent remap."""
+    from src.evaluate import RowsError
+    with pytest.raises(RowsError, match="permutation"):
+        _rows_from_probs([[0.5, 0.5, 0.0]], [0, 1])
+
+
+def test_rows_from_probs_shape_violation():
+    from src.evaluate import RowsError
+    with pytest.raises(RowsError, match="shape"):
+        _rows_from_probs([[0.5, 0.5, 0.0, 0.0]], [0, 1, 2])
+
+
+def test_rows_from_probs_not_normalised():
+    from src.evaluate import RowsError
+    with pytest.raises(RowsError, match="normalised"):
+        _rows_from_probs([[0.5, 0.4, 0.1], [0.2, 0.2, 0.2]], [0, 1, 2])
+
+
+def test_weighted_view_matches_sklearn():
+    """F2: weighted AP/recall are sklearn's ``sample_weight`` semantics.
+
+    ``_weighted_ap`` delegates to ``average_precision_score(..., sample_weight=w)``
+    — the voice review's 588,16 artefact came from cumulative hits without a
+    precision denominator, weighted against unsorted recall masks.
+    """
+    from src.evaluate import _weighted_ap
+    rng = np.random.default_rng(7)
+    y = rng.integers(0, 3, 300)
+    logits = rng.normal(size=(300, 3)) + np.eye(3)[y] * 1.5
+    probs = np.exp(logits - logits.max(1, keepdims=True))
+    probs /= probs.sum(1, keepdims=True)
+    w = rng.uniform(0.25, 3.0, 300)
+    for c in range(3):
+        y_bin = (y == c).astype(int)
+        ref = average_precision_score(y_bin, probs[:, c], sample_weight=w)
+        assert abs(_weighted_ap(y_bin, probs[:, c], w) - ref) < 1e-9, f"class {c}"
+    # Zero weights: all weight on one class -> AP equals that row's AP.
+    w0 = np.zeros(300)
+    w0[0] = 1.0
+    y_bin = (y == 1).astype(int)
+    y_bin[0] = 1
+    ref = average_precision_score(y_bin, probs[:, c], sample_weight=w0)
+    assert abs(_weighted_ap(y_bin, probs[:, c], w0) - ref) < 1e-9
+
 
 
 # --------------------------------------------------------------------------
@@ -259,6 +373,7 @@ def test_cli_no_rest_end_to_end(tmp_path):
 
     man = json.loads((out / "eval_manifest.json").read_text())
     assert man["systems"] == ["course", "rare3", "tabpfn4"]
+    assert man["step_ablation"] == [500]
     assert man["holdout"]["rows"] == 2048
     assert man["context"]["rows"] == 128
     assert man["features"] == FEATURES
@@ -273,23 +388,34 @@ def test_cli_no_rest_end_to_end(tmp_path):
     csv = pd.read_csv(out / "scoreboard.csv")
     rows = build_scoreboard_rows(_res_from_manifest(man, out))
     assert len(rows) == len(csv)
+    assert (out / "scoreboard_runs.csv").exists()      # F6 multi-run mirror
+    man2 = json.loads((out / "eval_manifest.json").read_text())
+    assert man2.get("step_ablation") == [500]
 
     preds = pd.read_parquet(out / "predictions.parquet")
     assert list(preds.columns) == ["dataset", "split", "mode", "seed", "step",
                                    "row_id", "p0", "p1", "p2"]
     assert set(preds["mode"]) == {"course", "rare3"}
-    assert len(preds) == 2 * 2048
+    assert len(preds) == 4 * 2048  # course/rare3 × step 2000/500 (F6)
 
 
 def _res_from_manifest(man: dict, out: Path) -> dict:
     """Minimal res-dict from the manifest for scoreboard-row tests."""
     hold = pd.read_parquet(man["holdout"]["path"])
     systems = tuple(man.get("systems") or ("course", "rare3", "tabpfn4"))
+    results = {}
+    for k, v in man["results"].items():
+        r = dict(v)
+        # JSON keys round-trip through str; the scoreboard rows expect int keys
+        # (``_mc``-Style coercion lives there, but the dummy AP map is read raw).
+        if "_context_dummy" == k and "ap" in r:
+            r["ap"] = {int(c): val for c, val in r["ap"].items()}
+        results[k] = r
     return {"hold": hold, "ctx": pd.read_parquet(man["context"]["path"]),
             "y": hold["label"].to_numpy(dtype=int), "weights": hold["final_weight"].to_numpy(),
             "row_ids": hold["event_id"].to_numpy(),
-            "results": {k: dict(v) for k, v in man["results"].items()},
-            "systems": systems}
+            "results": results, "systems": systems,
+            "step_ablation": tuple(man.get("step_ablation") or ())}
 
 
 @pytest.mark.skipif(not (CKPT / "course" / "seed-2402" / "step-2000.pt").exists(),
@@ -320,9 +446,21 @@ def test_missing_checkpoint_is_missing(tmp_path):
     assert man["results"]["course"]["status"] == "missing"
     assert "checkpoint not found" in man["results"]["course"]["reason"]
     csv = pd.read_csv(out / "scoreboard.csv")
-    assert (csv["system"] == "course").all()
-    assert (csv["metric"] == "status").all()
+    sys_rows = csv[csv["system"] == "course"]
+    assert len(sys_rows) == 1            # exactly one status row for the missing system
+    assert (sys_rows["metric"] == "status").all()
+    # ``--no-rest``: the REST system is requested but skipped, so the status
+    # stays "skipped" (tabpfn4 never enters ``systems``-only runs' status map).
     assert man["rest_status"]["status"] == "skipped"
+    # F6: step-500 ablation row still produced for the missing system.
+    assert "course-step500" in man["results"]
+    assert man["results"]["course-step500"]["status"] == "missing"
+    assert man["step_ablation"] == [500]
+    assert man["runs"] and {"run", "system", "seed", "step", "rows"} <= set(man["runs"][0])
+    runs_csv = pd.read_csv(out / "scoreboard_runs.csv")
+    # ``run``-Spalte trägt ``system@step`` (F6-Multi-Run); der Systemname ist der Prefix.
+    assert "course-step500@500" in set(runs_csv["run"])
+    assert set(runs_csv["system"]) == {"course", "course-step500"}
 
 
 def test_missing_rest_token_is_missing(tmp_path, monkeypatch):
@@ -382,6 +520,24 @@ def test_scoreboard_rows_all_systems_and_aggregates():
     for system in ("course", "rare3"):
         agg = [r["metric"] for r in rows if r["system"] == system and r["level"] == "aggregate"]
         assert set(agg) == {"macro_ap", "ap_minor", "weighted_f1", "balanced_accuracy", "accuracy"}
+
+
+def test_scoreboard_confusion_and_dummy_rows():
+    """F5: confusion matrices (cm_...) and the context-prevalence dummy
+    (dummy_ap_...) are part of the scoreboard, not only the manifest."""
+    res = evaluate(systems=("course", "rare3"), with_rest=False)
+    rows = build_scoreboard_rows(res)
+    cm = [r for r in rows if r["level"] == "confusion"]
+    assert cm, "no confusion rows"
+    assert {r["metric"] for r in cm} == {f"cm_{CLASS_NAMES[a]}__{CLASS_NAMES[b]}" for a in CLASS_NAMES for b in CLASS_NAMES}
+    course_cm = [r for r in cm if r["system"] == "course"]
+    assert sum(r["value"] for r in course_cm) == len(res["y"])
+    dummy = [r for r in rows if r["system"] == "context-dummy"]
+    assert {r["metric"] for r in dummy} == {"dummy_ap_context", "dummy_ap_class_0",
+                                            "dummy_ap_class_1", "dummy_ap_class_2"}
+    macro = [r["value"] for r in dummy if r["metric"] == "dummy_ap_context"][0]
+    per = [r["value"] for r in dummy if r["metric"].startswith("dummy_ap_class")]
+    assert abs(macro - float(np.nanmean(per))) < 1e-9
 
 
 def test_flat_csv_rounds_values():
