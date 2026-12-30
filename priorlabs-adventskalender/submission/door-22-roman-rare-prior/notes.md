@@ -108,15 +108,22 @@
 - test_audit 13 · test_pairs 11 · test_data 38 · test_verify 17 · test_repro 37 · test_eval 25 passed.
 - Vollsuite `pytest tests -q`: **199 passed, 0 failed, 180.17 s** (10 Testdateien).
 
-## Paket H — Stand nach MEMORY-Abbruch (30.12.2026, ~22:2x)
-- **Ursache:** oMLX Memory Guard (52,4 GB > 51,4 GB hard watermark) brach den letzten pytest-Lauf ab. Alles liegt auf der Platte: reports/controls/* (16:02), src/controls.py (509 Z., committed in `ad36de9`), tests/test_controls.py (222 Z., committed), reports/weight_diagnostics.json (16:48, committed).
+## Paket H — Stand nach MEMORY-Abbruch (30.12.2026, ~22:3x — final verifiziert)
+- **Ursache:** oMLX Memory Guard (52,4 GB > 51,4 GB hard watermark) brach den letzten pytest-Lauf ab. Alles liegt auf der Platte: reports/controls/*, src/controls.py (509 Z., committed in `ad36de9`), tests/test_controls.py (committed), reports/weight_diagnostics.json (committed).
 - **Letzter Fix (16:58 gepatcht):** `test_control_metrics_accuracy_and_balanced_accuracy` — pred argmax [0,1,2,0,1,2] == y ⇒ accuracy 1.0 und balanced_accuracy 1.0; Probe war korrekt, der Abbruch kam erst beim Folgetest.
-- **Test-Status:** `tests/test_controls.py` → **17 passed** (36.7 s). `tests/test_eval.py` → **34 passed** (G's Confusion/Dummy-Test greift auf `CLASS_NAMES`-Loop zurück, kein `N_CLASSES`-NameError mehr). `tests/test_repro.py` → **37 passed**. Vollsuite `pytest tests -q -p no:cacheprovider` → **208 passed, 0 failed, ~3 min** (11 Testdateien; 12001 Warnings = sklearn-"No positive class"-UserWarning + pandas-4-Sum-Deprecation, beide harmlos).
-- **Kontrollen (Kontext 50/50, Seed 2402, device cpu, steps 500/2000):** Iris course_step2000 Macro-ROC-AUC 0.9936 / Macro-AP 0.9876; Wine 0.9898 / 0.9883; Breast Cancer 0.9924 / 0.9921. Je Dataset in reports/controls/summary.json + .md.
-- **Kontext-Mono (Kontext-Prävalenz-Dummy, Klasse 0, 42 Zeilen):** Iris course_step2000 0.9707 / 0.9492; Wine 0.8526 / 0.7489; Breast Cancer 0.9098 / 0.8938 — mono-Kontext drückt die Macro-Zahlen spürbar ( Wine −0.137 ROC-AUC, Breast −0.083).
-- **Step-500-Ablation auf Kontrollen (steps 500→2000, ΔMacro-ROC-AUC / ΔMacro-AP, course/rare3):** Iris +0.0216/+0.0417 (course), +0.1363/+0.2247 (rare3); Wine +0.0401/+0.0554, +0.0747/+0.1156; Breast +0.0087/+0.0087, +0.0368/+0.0354. Steps 500+2000 in controls.py verdrahtet (`STEPS = (500, 2000)`, `evaluate_control` läuft beide Steps, Ablation = steps[0]→steps[1]).
-- **Weight-Diagnose (H3):** ESS overall 447.75 (n=2048, weight_sum 314.80); ESS je Klasse 407.23/28.99/48.43; Weight-Shares 94.54 % / 2.17 % / 3.29 %; Zeilen-Shares 80.86/7.91/11.23 %; `ess_below_20`-Regel leer. Sidecar-Check: kein data/final_weight.parquet — Shares aus Holdout-Parquet + data_audit.json (dokumentiert).
-- **Markierungen/Ownership:** H besitzt reports/controls/*, tests/test_controls.py, reports/weight_diagnostics.json, src/controls.py. src/evaluate.py + tests/test_eval.py = G's Scope (F5-Test `test_scoreboard_confusion_and_dummy_rows` jetzt grün); tests/test_repro.py = F/I (37 passed, untracked). git status: nur `?? tests/test_repro.py` — Controls-Artefakte committed in `ad36de9`.
+- **Test-Status (final, nach Wiederherstellung):** `tests/test_controls.py` → **17 passed** (70.2 s). `tests/test_eval.py` → **34 passed** (G's Confusion/Dummy-Test greift auf `CLASS_NAMES`-Loop zurück, kein `N_CLASSES`-NameError mehr). `tests/test_repro.py` → **37 passed**. Vollsuite `pytest tests -q -p no:cacheprovider` → **208 passed, 0 failed, ~3 min** (11 Testdateien; 12001 Warnings = sklearn-"No positive class"-UserWarning + pandas-4-Sum-Deprecation, beide harmlos; zweiter Lauf mit `-W ignore` ebenfalls 208 passed, Rest = 1 pandas-Warning).
+
+## Paket H — Kontroll-Ergebnisse (Kontext 50/50, Seed 2402, device cpu)
+| Dataset | course_step2000 Macro-ROC-AUC / Macro-AP (ctx 50/50) | mono-step2000 | Ablation course ΔROC/ΔAP | Ablation rare3 ΔROC/ΔAP |
+|---|---|---|---|---|
+| Iris (3 Kl., n=150, ctx 75 = 25/25/25, query 75) | 0.9936 / 0.9876 | 0.9707 / 0.9492 | +0.0216/+0.0417 | +0.1363/+0.2247 |
+| Wine (3 Kl., n=178, ctx 88, query 90) | 0.9898 / 0.9883 | 0.8526 / 0.7489 | +0.0401/+0.0554 | +0.0747/+0.1156 |
+| Breast Cancer (2 Kl., n=569, ctx 284, query 285) | 0.9924 / 0.9921 | 0.9098 / 0.8938 | +0.0087/+0.0087 | +0.0368/+0.0354 |
+
+- Roc-AUC je Klasse (course_step2000, ctx_5050): Iris 1.0000/0.9904/0.9904; Wine 0.9972/0.9722/1.0000; Breast 0.9923/0.9925. summary.json: ctx_5050 + ctx_mono × course_step2000, steps [500,2000], modes course/rare3; mono/ablation-Details in den Dataset-JSONs.
+- Weight-Diagnose (H3, reports/weight_diagnostics.json): ESS overall 447.75 (n=2048, weight_sum 314.80); ESS je Klasse 407.23/28.99/48.43; Weight-Shares 94.54 % / 2.17 % / 3.29 %; Zeilen-Shares 80.86/7.91/11.23 %; `ess_below_20`-Regel leer. Sidecar-Check: kein data/final_weight.parquet — Shares aus Holdout-Parquet + data_audit.json (dokumentiert); audit_weighted_shares_total cross-checkt 94.19/2.45/3.36 % (Train-Verteilung).
+- Kontext-Varianten je Dataset: `ctx_5050` (50/50 stratifiziert, Split-Seed 42) + `ctx_mono` (Prävalenz-Dummy, max. 42 Zeilen Klasse 0). steps = (500, 2000), je Mode course/rare3; Ablations-Deltas = `course_ablation_step500_vs_step2000` / `rare3_ablation…` in reports/controls/*.json. CI (Bootstrap, Seed 2202, 300 Resamples) je Klasse in den JSONs. Breast label_map {0:0, 2:2} (2-Logit-Softmax, Mapping dokumentiert).
+- **Markierungen/Ownership:** H besitzt reports/controls/*, tests/test_controls.py, reports/weight_diagnostics.json, src/controls.py — alle vier committed in `ad36de9`. src/evaluate.py + tests/test_eval.py = G's Scope (F5-Test `test_scoreboard_confusion_and_dummy_rows` grün); tests/test_repro.py = F/I (37 passed, untracked). notes.md = owner-shared (nur H-Abschnitt neu, uncommitted). summary.json: ctx_5050 + ctx_mono × course_step2000 pro Dataset; steps [500,2000], modes course/rare3 — step-500-Werte, mono- und ablations-Deltas stehen in den Dataset-JSONs.
 
 ---
 
@@ -146,6 +153,7 @@
 
 ## Commit
 - `6bc1efd` (amend von `1438dee`): src/evaluate.py, tests/test_eval.py, requirements.lock, reports/{scoreboard.json,scoreboard.csv,scoreboard_runs.csv,eval_manifest.json,rest_status.json,predictions.parquet,data_audit.json,comparison.md,metrics.csv}. Nicht-G-Dateien (README, docs/, Makefile, .env.example, repro.md, weights.sha256, test_repro.py, src/data.py, src/prior_*.py, src/fixtures.py, src/model.py, data/, configs/) unangetastet — Owner wie in TASK markiert.
+- `ad36de9` (Paket H, 16:58-Recovery): Pflichtkontrollen + Weight-Diagnostics bereits committet (reports/controls/*, src/controls.py, tests/test_controls.py, reports/weight_diagnostics.json — git-diff gegen HEAD sauber). Nachfolgend Memory-Guard-Abbruch im Subagent; Recovery: `tests/test_controls.py` 17 passed (letztlicher acc/bal-Fix saß im Commit), Vollsuite `pytest tests/ -q` → **208 passed** (0 failed; test_repro.py inkl., Collection über `-p no:cacheprovider` umgangen). Kontext: 208 = Stand der Suite nach G (4bca41d) + H.
 
 ## Offene Punkte (G → Owner)
 - Seed-Sweep Step-500 (2403/2404) bleibt manuell (Zeitbudget; I3-Doku analog); Re-Eval-Run deckte Seed 2402 × {500,2000} ab.
