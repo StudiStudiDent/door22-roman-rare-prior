@@ -6,7 +6,7 @@
   "completed_updates": 1,
   "epochs": 1,
   "steps_per_epoch": 1,
-  "total_wall_s": 0.7,
+  "total_wall_s": 0.791,
   "finite_loss": true,
   "labels_seen": [
     0.0,
@@ -48,6 +48,6 @@
   },
   "num_parameters": 3712131,
   "checkpoints": [
-    "/private/var/folders/1p/rgsjjg5549l1xftq1qq5xn240000gn/T/pytest-of-julius/pytest-402/test_evaluate_uses_given_check0/course/seed-2402/step-1.pt"
+    "/private/var/folders/1p/rgsjjg5549l1xftq1qq5xn240000gn/T/pytest-of-julius/pytest-404/test_evaluate_uses_given_check0/course/seed-2402/step-1.pt"
   ]
 }
