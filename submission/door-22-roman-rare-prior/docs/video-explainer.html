@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Door 22 · Roman Rare-Class Prior — Explainer (85 s)</title>
+<title>Door 22 · Roman Rare-Class Prior, Explainer (85 s)</title>
 <style>
 :root{
   --bg:#0b0e1a; --panel:#121730; --panel2:#0f1428; --line:#2a3358;
@@ -105,7 +105,7 @@ td.zero{color:var(--dim)}
 .slot.s0{border-color:#f57c00;color:#ffb74d}
 .slot.s1{border-color:#f57c00;color:#ffb74d}
 .slot.s2{border-color:#f57c00;color:#ffb74d}
-/* CI plot (scene 3) — linear axis: x = 210 + delta*21000 */
+/* CI plot (scene 3), linear axis: x = 210 + delta*21000 */
 .ciplot{margin-top:6px}
 @media (max-width:760px){
   .scene{padding:20px 4.5vw 30px}
@@ -147,7 +147,7 @@ td.zero{color:var(--dim)}
 <section class="scene" id="s1" data-t0="0" data-t1="20" data-label="Scene 1 · Roman target &amp; the three bars">
   <div class="kicker">RMDC26 · simulated Roman Galactic Bulge Survey</div>
   <h1>One frequent class, two rarer simulator classes</h1>
-  <p class="sub">Simulated metadata — not observed light curves. Three features: heliocentric time <code>tE_helio</code>, parallax <code>piE</code>, extinction <code>extinction_F146</code>. Frozen holdout of 2,048 rows; question: does a pretraining prior that makes rarer classes common help the model rank them?</p>
+  <p class="sub">Simulated metadata, not observed light curves. Three features: heliocentric time <code>tE_helio</code>, parallax <code>piE</code>, extinction <code>extinction_F146</code>. Frozen holdout of 2,048 rows; question: does a pretraining prior that makes rarer classes common help the model rank them?</p>
   <div class="grid g3">
     <div class="panel">
       <h3>Holdout class prevalence (2,048 rows)</h3>
@@ -171,11 +171,11 @@ td.zero{color:var(--dim)}
 
 <!-- ============ SCENE 2 · 20–50 s ============ -->
 <section class="scene" id="s2" data-t0="20" data-t1="50" data-label="Scene 2 · Course cuts vs. rare3 40/5/5">
-  <div class="kicker">The intervention — class geometry, not just prevalence</div>
+  <div class="kicker">The intervention, class geometry, not just prevalence</div>
   <h2>Cuts change the geometry: same <em>x</em>, same latent score, same RNG draws</h2>
   <div class="grid g2">
     <div class="panel">
-      <h3>Course — quantile cuts, roughly balanced thirds</h3>
+      <h3>Course, quantile cuts, roughly balanced thirds</h3>
       <div class="cutrow">
         <span class="cutlab">typical</span>
         <svg viewBox="0 0 100 20" preserveAspectRatio="none"><rect x="0" y="0" width="34" height="20" rx="2" fill="#3d8bfd"/><rect x="34" y="0" width="33" height="20" rx="2" fill="#f57c00"/><rect x="67" y="0" width="33" height="20" rx="2" fill="#8e6bd8"/></svg>
@@ -186,10 +186,10 @@ td.zero{color:var(--dim)}
         <svg viewBox="0 0 100 20" preserveAspectRatio="none"><rect x="0" y="0" width="22" height="20" rx="2" fill="#3d8bfd"/><rect x="22" y="0" width="14" height="20" rx="2" fill="#f57c00"/><rect x="36" y="0" width="64" height="20" rx="2" fill="#8e6bd8"/></svg>
         <span class="cutnote">interval position varies per table</span>
       </div>
-      <p class="caption">Sorted quantiles <code>q ~ U(0.15, 0.85)</code>, <code>cuts = (q · 50).long()</code>. Balanced prevalence happens to be the typical draw — not a pinned rule.</p>
+      <p class="caption">Sorted quantiles <code>q ~ U(0.15, 0.85)</code>, <code>cuts = (q · 50).long()</code>. Balanced prevalence happens to be the typical draw, not a pinned rule.</p>
     </div>
     <div class="panel">
-      <h3>Rare3 — fixed 40/5/5 for every 3-class table</h3>
+      <h3>Rare3, fixed 40/5/5 for every 3-class table</h3>
       <div class="cutrow">
         <span class="cutlab">pinned</span>
         <svg viewBox="0 0 100 20" preserveAspectRatio="none"><rect x="0" y="0" width="80" height="20" rx="2" fill="#3d8bfd"/><rect x="80" y="0" width="10" height="20" rx="2" fill="#f57c00"/><rect x="90" y="0" width="10" height="20" rx="2" fill="#8e6bd8"/></svg>
@@ -200,13 +200,13 @@ td.zero{color:var(--dim)}
         <div class="slots"><span class="slot s0">(40, 45)</span><span class="slot s1">(5, 45)</span><span class="slot s2">(5, 10)</span></div>
         <span class="cutnote">wide interval left, middle, or right</span>
       </div>
-      <p class="caption">Unsorted first draw <code>u ~ U(0,1)</code>, <code>major_slot = floor(3·u)</code>. All 599 sampled 3-class tables land on 40/5/5 (<code>rare3_all_5_5_40 = true</code>). Binary tables: course cuts, unchanged. Verified over <b style="color:var(--ink)">1,200 paired tables</b> (601 binary + 599 three-class, seed 2402) — paired invariants hold.</p>
+      <p class="caption">Unsorted first draw <code>u ~ U(0,1)</code>, <code>major_slot = floor(3·u)</code>. All 599 sampled 3-class tables land on 40/5/5 (<code>rare3_all_5_5_40 = true</code>). Binary tables: course cuts, unchanged. Verified over <b style="color:var(--ink)">1,200 paired tables</b> (601 binary + 599 three-class, seed 2402), paired invariants hold.</p>
     </div>
   </div>
   <div class="chips" style="margin-top:18px">
-    <span class="chip">in-context, no fine-tuning — fixed <b>128-row</b> context</span>
+    <span class="chip">in-context, no fine-tuning, fixed <b>128-row</b> context</span>
     <span class="chip">minor rows: <b>13</b> × 1S2L · <b>15</b> × 2S2L</span>
-    <span class="chip">replay — measured on an <b>Apple M5 Pro (MPS)</b></span>
+    <span class="chip">replay, measured on an <b>Apple M5 Pro (MPS)</b></span>
     <span class="chip">course <b>235.9 s</b></span>
     <span class="chip">rare3 <b>347.2 s</b></span>
     <span class="chip">80 × 25 × batch 50 = <b>2,000 updates</b></span>
@@ -216,7 +216,7 @@ td.zero{color:var(--dim)}
 <!-- ============ SCENE 3 · 50–85 s ============ -->
 <section class="scene" id="s3" data-t0="50" data-t1="85" data-label="Scene 3 · Result &amp; closing">
   <div class="kicker">Frozen pair · seed 2402 · step 2000 · no demonstrated gain</div>
-  <h2>The interval crosses zero — and the argmax picture</h2>
+  <h2>The interval crosses zero, and the argmax picture</h2>
   <div class="grid g2">
     <div class="panel">
       <h3>AP-minor = (AP<sub>1S2L</sub> + AP<sub>2S2L</sub>)/2, unweighted</h3>
@@ -228,7 +228,7 @@ td.zero{color:var(--dim)}
           <tr><td>tabpfn4 <span style="color:var(--dim)">(REST, v4_default)</span></td><td>0.3519</td><td>0.5562</td><td class="zero">0.0</td><td>0.0304</td></tr>
         </tbody>
       </table>
-      <p class="caption">tabpfn4: <b>reference, not target</b> — AP measures ranking; no threshold tuned on the holdout.</p>
+      <p class="caption">tabpfn4: <b>reference, not target</b>, AP measures ranking; no threshold tuned on the holdout.</p>
       <div class="ciplot">
         <svg viewBox="0 0 420 74" style="width:100%;height:auto">
           <text x="0" y="12" fill="#9aa5c5" font-size="11">Δ (rare3 − course), AP-minor</text>
@@ -241,18 +241,18 @@ td.zero{color:var(--dim)}
           <circle cx="205" cy="44" r="6" fill="#69f0ae"/>
           <text x="205" y="28" fill="#e8ecf8" font-size="11" text-anchor="middle">+0.0030</text>
         </svg>
-        <p class="caption" style="margin-top:2px">Observed Δ, bootstrap percentile CI <b>[−0.017, +0.020]</b> · P(Δ&gt;0) = <b>0.578</b> — share of positive resamples, not a probability (n = 1,000, seed 2,202).</p>
+        <p class="caption" style="margin-top:2px">Observed Δ, bootstrap percentile CI <b>[−0.017, +0.020]</b> · P(Δ&gt;0) = <b>0.578</b>, share of positive resamples, not a probability (n = 1,000, seed 2,202).</p>
       </div>
     </div>
     <div class="panel">
-      <h3>Closing — what the prior changed, what it does not model</h3>
-      <p style="font-size:13.5px;line-height:1.5;color:var(--mut)">The pretraining weights learn a rule from labeled examples; the pre-drawn context adds fixed in-context rows (13 / 15 minor rows) at test time — no fine-tuning. The prior models <b style="color:var(--ink)">class scarcity</b> — not anomaly shapes, not observing gaps. One pair, one split: a <b style="color:var(--green)">demonstrated non-gain</b>, not a refutation. All three systems score 0.0 recall on 1S2L at the reported checkpoint; rare3's higher accuracy (0.809) is the majority rate, not a rare-class win.</p>
+      <h3>Closing, what the prior changed, what it does not model</h3>
+      <p style="font-size:13.5px;line-height:1.5;color:var(--mut)">The pretraining weights learn a rule from labeled examples; the pre-drawn context adds fixed in-context rows (13 / 15 minor rows) at test time, no fine-tuning. The prior models <b style="color:var(--ink)">class scarcity</b>, not anomaly shapes, not observing gaps. One pair, one split: a <b style="color:var(--green)">demonstrated non-gain</b>, not a refutation. All three systems score 0.0 recall on 1S2L at the reported checkpoint; rare3's higher accuracy (0.809) is the majority rate, not a rare-class win.</p>
       <ul class="paths">
-        <li>Start here — <code>README.md</code> · Repro — <code>reports/repro.md</code> · Hashes — <code>reports/weights.sha256</code> · Licenses — <code>LICENSES.md</code></li>
+        <li>Start here, <code>README.md</code> · Repro, <code>reports/repro.md</code> · Hashes, <code>reports/weights.sha256</code> · Licenses, <code>LICENSES.md</code></li>
       </ul>
       <div class="chips">
         <span class="chip">seed <b>2402</b> · 2,048 rows · 3 features</span>
-        <span class="chip">Apple M5 Pro, <b>MPS</b> — laptop, not a cluster</span>
+        <span class="chip">Apple M5 Pro, <b>MPS</b>, laptop, not a cluster</span>
       </div>
     </div>
   </div>
@@ -344,7 +344,7 @@ td.zero{color:var(--dim)}
   });
   track.addEventListener("click", function(e){
     var r = track.getBoundingClientRect();
-    t = Math.max(0, Math.min(TOTAL, (e.clientX - r.left) / r.width * TOTAL));
+    t = Math.max(0, Math.min(TOTAL (e.clientX - r.left) / r.width * TOTAL));
     if (t < TOTAL && !playing){ playing = true; playBtn.textContent = "Pause"; }
     render();
   });
