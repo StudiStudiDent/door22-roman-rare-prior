@@ -6,7 +6,9 @@ The pinned-parquet test skips when the cache file is absent.
 
 from __future__ import annotations
 
+import hashlib
 import json
+import sys
 import tempfile
 from pathlib import Path
 
@@ -19,7 +21,10 @@ from src.data import (
     CONTEXT_MIN_PER_CLASS,
     CONTEXT_SEED,
     CONTEXT_SIZE,
+    EXPECT_SHA256,
+    EXPECT_SIZE,
     FEATURES,
+    FILE_NAME,
     GROUP_COLS,
     HOLDOUT_MIN_PER_CLASS,
     HOLDOUT_SEED,
@@ -38,6 +43,7 @@ from src.data import (
     default_meta_path,
     dedupe_feature_tuples,
     feature_filter,
+    fetch_meta_parquet,
     file_hash,
     gate_group_split,
     group_id_map,
@@ -51,6 +57,7 @@ from src.data import (
     sha256_file,
     sidecar_summary,
     split_groups,
+    verify_meta,
     weighted_shares,
 )
 
@@ -501,3 +508,124 @@ def test_build_all_carries_new_audit_blocks(built):
     assert "sort_order" in a and "exclusion_gate" in a
     assert a["dedupe"]["cross_pool"]["pool_rows"] > 0
     assert a["exclusion_gate"]["pass"] is True
+
+
+# --------------------------------------------------------------------------
+# Pinned-meta fetch leg (fetch_meta_parquet: HF hub, then revision URL)
+# --------------------------------------------------------------------------
+
+
+class _FakeHub:
+    """huggingface_hub stand-in: either delivers a local file or fails."""
+
+    def __init__(self, payload: bytes, fail: bool = False):
+        self.payload = payload
+        self.fail = fail
+        self.calls: list[dict] = []
+
+    def hf_hub_download(self, *, repo_id, repo_type, filename, revision,
+                        cache_dir):
+        self.calls.append({"repo_id": repo_id, "repo_type": repo_type,
+                           "filename": filename, "revision": revision,
+                           "cache_dir": cache_dir})
+        if self.fail:
+            raise RuntimeError("hub unreachable")
+        local = Path(cache_dir) / "blob" / filename
+        local.parent.mkdir(parents=True, exist_ok=True)
+        local.write_bytes(self.payload)
+        return local
+
+
+class _FakeResponse:
+    def __init__(self, payload: bytes):
+        self.payload = payload
+        self.pos = 0
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def read(self, n: int) -> bytes:
+        chunk = self.payload[self.pos:self.pos + n]
+        self.pos += len(chunk)
+        return chunk
+
+
+def test_fetch_meta_parquet_via_hub_leg(tmp_path, monkeypatch):
+    """Hub hit: pinned args pass through, bytes land at the target path."""
+    import src.data as d
+    payload = b"PAR1" + b"\x00" * 8
+    hub = _FakeHub(payload)
+    monkeypatch.setitem(sys.modules, "huggingface_hub", hub)
+    p = fetch_meta_parquet(tmp_path / "meta.parquet", quiet=True)
+    assert p.read_bytes() == payload
+    assert hub.calls == [{"repo_id": d.REPO_ID, "repo_type": "dataset",
+                          "filename": d.FILE_NAME, "revision": d.REVISION,
+                          "cache_dir": str(tmp_path / "cache")}]
+
+
+def test_fetch_meta_parquet_url_fallback_leg(tmp_path, monkeypatch):
+    """Hub miss: the revision-URL leg writes the same bytes (urllib mocked)."""
+    import urllib.request
+    import src.data as d
+    payload = b"PAR1" + b"\x01" * 40
+    hub = _FakeHub(payload, fail=True)
+    seen: list = []
+
+    def fake_urlopen(req, timeout=None):
+        seen.append({"url": req.full_url,
+                     "ua": req.headers.get("User-Agent")})
+        return _FakeResponse(payload)
+
+    monkeypatch.setitem(sys.modules, "huggingface_hub", hub)
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    p = tmp_path / "meta.parquet"
+    out = fetch_meta_parquet(p, quiet=True)
+    assert out == p and out.read_bytes() == payload
+    assert out.with_suffix(".parquet.part").exists() is False
+    assert len(seen) == 1
+    assert seen[0]["url"] == d.META_REVISION_URL
+    assert seen[0]["url"].startswith("https://huggingface.co/datasets/")
+    assert d.REVISION in seen[0]["url"]
+
+
+def _fetch_and_verify(tmp_path, blob, monkeypatch):
+    """Drive verify_meta with the hub-fallback leg stubbed; return info dict."""
+    import urllib.request
+    p = tmp_path / "meta.parquet"
+    hub = _FakeHub(blob, fail=True)
+    monkeypatch.setitem(sys.modules, "huggingface_hub", hub)
+    monkeypatch.setattr(urllib.request, "urlopen",
+                        lambda req, timeout=None: _FakeResponse(blob))
+    monkeypatch.setattr("src.data.EXPECT_SIZE", len(blob))
+    monkeypatch.setattr("src.data.EXPECT_SHA256",
+                        hashlib.sha256(blob).hexdigest())
+    return verify_meta(p, verify_hash=True)
+
+
+def test_verify_meta_refetches_absent_file(tmp_path, monkeypatch):
+    """Absent pinned file: verify_meta triggers the fetch leg, then checks."""
+    blob = b"PAR1" + b"\x02" * 8
+    info = _fetch_and_verify(tmp_path, blob, monkeypatch)
+    assert info["path"] == str(tmp_path / "meta.parquet")
+    assert info["size_ok"] and info["sha256_ok"]
+
+
+def test_verify_meta_hash_mismatch_raises(tmp_path, monkeypatch):
+    """Fetch leg lands, hash disagrees: DataContractError, not a silent pass."""
+    blob = b"PAR1" + b"\x03" * 8
+    hub = _FakeHub(blob)
+    monkeypatch.setitem(sys.modules, "huggingface_hub", hub)
+    monkeypatch.setattr("src.data.EXPECT_SIZE", len(blob))
+    monkeypatch.setattr("src.data.EXPECT_SHA256", "f" * 64)
+    with pytest.raises(DataContractError, match="meta hash/size mismatch"):
+        verify_meta(tmp_path / "meta.parquet")
+
+
+def test_default_meta_path_is_revision_pinned(tmp_path):
+    p = default_meta_path(tmp_path)
+    assert p.parts[-2] == REVISION
+    assert p.parts[-1] == FILE_NAME
+    assert p.parts[-4] == "datasets--RGES-PIT--MachineLearning"
