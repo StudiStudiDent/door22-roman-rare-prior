@@ -1,5 +1,7 @@
 # Video script — Door 22 · Roman Rare-Class Prior (60–90 s)
 
+> **Status (31.12.2026): kein Take.** Delivered as the self-contained HTML explainer [`docs/video-explainer.html`](video-explainer.html) — a scene-timed, playable 85-s presentation (three scenes, same timestamps as below, same numbers). This script remains the narrative source; no screen recording exists. The portal "Video" field therefore links the HTML file (see `docs/submission-copy.md`); the `[VIDEO_LINK]`-style placeholders are resolved, none remain.
+
 Three scenes per plan §6 (0–20 / 20–50 / 50–85 s). **English voice-over, German stage directions** (Regie gern zweisprachig). All numbers from `reports/scoreboard.json`, `reports/eval_manifest.json`, `reports/train/*.manifest.json`, `reports/data_audit.json` — nothing invented.
 
 **Overall framing (Voice-Review ADJUST, Punkt 1):** the claim is *"kein nachgewiesener Gewinn"* — a demonstrated non-gain on one frozen pair. Never "the prior was refuted", never "negative results" as a verdict; the non-gain **is** the result.
@@ -84,4 +86,4 @@ Three scenes per plan §6 (0–20 / 20–50 / 50–85 s). **English voice-over, 
 | 3 — Result & closing | 50–85 s | 35 s |
 | **Total** | | **85 s** (innerhalb 60–90 s) |
 
-**Regie:** Sprechtext pro Szene ~1.7 Wörter/s — bei 85 s Gesamtbudget passen. Aufnahmereihenfolge: Konsole/Replay zuerst (Device-Banner muss echt sein), dann Tabelten, dann Intro. Video-Link-Platzhalter fürs Portal: Owner setzt den finalen Link in `docs/submission-copy.md`.
+**Regie:** Sprechtext pro Szene ~1.7 Wörter/s — bei 85 s Gesamtbudget passen. Delivered: `docs/video-explainer.html` (kein Take, HTML-Explainer mit denselben Timestamps) — Aufnahmereihenfolge nur für einen späteren Take relevant: Konsole/Replay zuerst (Device-Banner muss echt sein), dann Tabellen, dann Intro. Portal-Video-Feld zeigt auf `docs/video-explainer.html`.

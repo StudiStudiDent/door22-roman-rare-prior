@@ -28,6 +28,8 @@ body{
 }
 #topbar .brand{font-weight:650;letter-spacing:.3px;white-space:nowrap}
 #topbar .brand span{color:var(--dim);font-weight:450}
+#topbar button{white-space:nowrap}
+#topbar #replayBtn{display:none}
 #sceneLabel{color:var(--mut);min-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
 .track{flex:1;min-width:120px;height:6px;background:#1c2444;border-radius:3px;cursor:pointer;position:relative}
 .track .fill{height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--violet))}
@@ -38,18 +40,15 @@ button{
   border-radius:8px;padding:5px 12px;cursor:pointer;
 }
 button:hover{border-color:var(--blue)}
-#stage{position:fixed;inset:52px 0 44px 0;overflow:hidden}
-#stage.big{position:static;inset:auto;overflow:visible}
-#stage.big .scene{position:relative;inset:auto;display:flex;opacity:1;justify-content:flex-start}
-body.static #topbar,body.static #foot{position:static}
-body.static #topbar{border-bottom:1px solid var(--line)}
-body.static #foot{border-top:1px solid var(--line)}
+#stage{position:fixed;left:0;right:0;top:var(--topbar-h,52px);bottom:var(--foot-h,44px);overflow:hidden}
 /* ---------- scenes ---------- */
 .scene{
-  position:absolute;inset:0;display:none;flex-direction:column;justify-content:flex-start;
+  position:absolute;inset:0;display:none;flex-direction:column;
   padding:26px 7vw 40px;opacity:0;overflow-y:auto;overflow-x:hidden;
 }
-.scene.center{justify-content:center}
+.scene>*:first-child{margin-top:auto}
+.scene>*:last-child{margin-bottom:auto}
+.scene:has(.chips){padding-top:34px}
 .scene::-webkit-scrollbar{width:9px}
 .scene::-webkit-scrollbar-thumb{background:#2a3358;border-radius:5px}
 .scene::-webkit-scrollbar-track{background:transparent}
@@ -106,16 +105,21 @@ td.zero{color:var(--dim)}
 .slot.s0{border-color:#f57c00;color:#ffb74d}
 .slot.s1{border-color:#f57c00;color:#ffb74d}
 .slot.s2{border-color:#f57c00;color:#ffb74d}
-/* CI plot (scene 3) */
+/* CI plot (scene 3) — linear axis: x = 210 + delta*21000 */
 .ciplot{margin-top:6px}
+@media (max-width:760px){
+  .scene{padding:20px 4.5vw 30px}
+  .g2,.g3{gap:14px}
+  .panel{padding:14px 16px}
+}
 /* closing list */
-.paths{list-style:none;margin-top:10px;font-size:13.5px;color:var(--mut);line-height:1.9}
+.paths{list-style:none;margin-top:8px;font-size:12.5px;color:var(--mut);line-height:1.8}
 .paths code{color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:12.5px}
 /* footer */
 #foot{
   position:fixed;bottom:0;left:0;right:0;z-index:50;
-  display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;
-  padding:8px 18px;font-size:12px;color:var(--dim);
+  display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;
+  padding:5px 18px;font-size:12px;color:var(--dim);
   border-top:1px solid var(--line);background:rgba(11,14,26,.82);backdrop-filter:blur(6px);
 }
 #foot .src{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -205,7 +209,7 @@ td.zero{color:var(--dim)}
     <span class="chip">replay — measured on an <b>Apple M5 Pro (MPS)</b></span>
     <span class="chip">course <b>235.9 s</b></span>
     <span class="chip">rare3 <b>347.2 s</b></span>
-    <span class="chip">80 × 25 × batch 50 = 2,000 updates</span>
+    <span class="chip">80 × 25 × batch 50 = <b>2,000 updates</b></span>
   </div>
 </section>
 
@@ -221,33 +225,30 @@ td.zero{color:var(--dim)}
         <tbody>
           <tr><td>course (baseline)</td><td>0.1884</td><td>0.4274</td><td class="zero">0.0</td><td>0.287</td></tr>
           <tr class="hl"><td>rare3 (40/5/5)</td><td>0.1914</td><td>0.4271</td><td class="zero">0.0</td><td class="zero">0.0</td></tr>
-          <tr><td>tabpfn4 <span style="color:var(--dim)">(REST, v4_default)</span></td><td>0.3519</td><td>0.5562</td><td class="zero">0.0</td><td>0.030</td></tr>
+          <tr><td>tabpfn4 <span style="color:var(--dim)">(REST, v4_default)</span></td><td>0.3519</td><td>0.5562</td><td class="zero">0.0</td><td>0.0304</td></tr>
         </tbody>
       </table>
-      <p class="caption">tabpfn4: <b>reference, not target</b>. AP measures ranking — no threshold was tuned on the holdout.</p>
+      <p class="caption">tabpfn4: <b>reference, not target</b> — AP measures ranking; no threshold tuned on the holdout.</p>
       <div class="ciplot">
         <svg viewBox="0 0 420 74" style="width:100%;height:auto">
           <text x="0" y="12" fill="#9aa5c5" font-size="11">Δ (rare3 − course), AP-minor</text>
           <line x1="10" y1="44" x2="410" y2="44" stroke="#2a3358" stroke-width="1.5"/>
           <line x1="210" y1="30" x2="210" y2="58" stroke="#5c6790" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="132" y="70" fill="#6b7699" font-size="10">−0.017</text>
           <text x="210" y="70" fill="#6b7699" font-size="10" text-anchor="middle">0</text>
-          <text x="14" y="70" fill="#6b7699" font-size="10">−0.02</text>
-          <text x="406" y="70" fill="#6b7699" font-size="10" text-anchor="end">+0.03</text>
-          <line x1="106" y1="44" x2="303" y2="44" stroke="#b39ddb" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
-          <circle cx="195" cy="44" r="6" fill="#69f0ae"/>
-          <text x="195" y="28" fill="#e8ecf8" font-size="11" text-anchor="middle">+0.0030</text>
+          <text x="300" y="70" fill="#6b7699" font-size="10" text-anchor="end">+0.020</text>
+          <line x1="132" y1="44" x2="300" y2="44" stroke="#b39ddb" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+          <circle cx="205" cy="44" r="6" fill="#69f0ae"/>
+          <text x="205" y="28" fill="#e8ecf8" font-size="11" text-anchor="middle">+0.0030</text>
         </svg>
-        <p class="caption" style="margin-top:2px">95 % paired percentile CI <b>[−0.017, +0.020]</b> · P(Δ&gt;0) = <b>0.578</b> (share of positive resamples, n=1,000, seed 2,202).</p>
+        <p class="caption" style="margin-top:2px">Observed Δ, bootstrap percentile CI <b>[−0.017, +0.020]</b> · P(Δ&gt;0) = <b>0.578</b> — share of positive resamples, not a probability (n = 1,000, seed 2,202).</p>
       </div>
     </div>
     <div class="panel">
       <h3>Closing — what the prior changed, what it does not model</h3>
-      <p style="font-size:14.5px;line-height:1.6;color:var(--mut)">The pretraining weights learn a rule from labeled examples; the pre-drawn context adds fixed in-context rows (13 / 15 minor rows) at test time — no fine-tuning. The prior models <b style="color:var(--ink)">class scarcity</b> — not anomaly shapes, not observing gaps. One pair, one split: a <b style="color:var(--green)">demonstrated non-gain</b>, not a refutation. All three systems score exactly 0.0 recall on 1S2L at the reported checkpoint; rare3's higher accuracy (0.809) is the majority rate, not a rare-class win.</p>
+      <p style="font-size:13.5px;line-height:1.5;color:var(--mut)">The pretraining weights learn a rule from labeled examples; the pre-drawn context adds fixed in-context rows (13 / 15 minor rows) at test time — no fine-tuning. The prior models <b style="color:var(--ink)">class scarcity</b> — not anomaly shapes, not observing gaps. One pair, one split: a <b style="color:var(--green)">demonstrated non-gain</b>, not a refutation. All three systems score 0.0 recall on 1S2L at the reported checkpoint; rare3's higher accuracy (0.809) is the majority rate, not a rare-class win.</p>
       <ul class="paths">
-        <li>Start here — <code>README.md</code></li>
-        <li>Repro walkthrough — <code>reports/repro.md</code></li>
-        <li>Checkpoint hashes — <code>reports/weights.sha256</code></li>
-        <li>Licenses &amp; credits — <code>LICENSES.md</code></li>
+        <li>Start here — <code>README.md</code> · Repro — <code>reports/repro.md</code> · Hashes — <code>reports/weights.sha256</code> · Licenses — <code>LICENSES.md</code></li>
       </ul>
       <div class="chips">
         <span class="chip">seed <b>2402</b> · 2,048 rows · 3 features</span>
@@ -260,13 +261,22 @@ td.zero{color:var(--dim)}
 </div>
 
 <div id="foot">
-  <span class="src">Sources: reports/scoreboard.json · reports/eval_manifest.json · reports/train/*.manifest.json · reports/data_audit.json — nothing invented.</span>
+  <span class="src">Sources: reports/scoreboard.json · eval_manifest.json · train/*.manifest.json · data_audit.json</span>
   <span class="tag">85 s total · scenes 0–20 / 20–50 / 50–85 s · self-contained HTML, no CDN</span>
 </div>
 
 <script>
 (function(){
   "use strict";
+  /* keep the stage inset in step with the real topbar/foot heights (they wrap at narrow widths) */
+  var topbar = document.getElementById("topbar"), foot = document.getElementById("foot");
+  function metrics(){
+    document.documentElement.style.setProperty("--topbar-h", topbar.offsetHeight + "px");
+    document.documentElement.style.setProperty("--foot-h", foot.offsetHeight + "px");
+  }
+  metrics();
+  window.addEventListener("resize", metrics);
+
   var TOTAL = 85;
   var scenes = Array.prototype.slice.call(document.querySelectorAll(".scene"));
   var cur = -1, t = 0, playing = true, last = null;
@@ -328,6 +338,9 @@ td.zero{color:var(--dim)}
     if (e.code === "Space"){ e.preventDefault(); playBtn.click(); }
     else if (e.code === "ArrowRight"){ t = Math.min(TOTAL, t + 5); render(); }
     else if (e.code === "ArrowLeft"){ t = Math.max(0, t - 5); render(); }
+    else if (e.code === "Home"){ t = 0; render(); }
+    else if (e.code === "End"){ t = TOTAL - 0.01; playing = true; playBtn.textContent = "Pause"; render(); }
+    else if (e.key === "r" || e.key === "R"){ document.getElementById("replayBtn").click(); }
   });
   track.addEventListener("click", function(e){
     var r = track.getBoundingClientRect();
