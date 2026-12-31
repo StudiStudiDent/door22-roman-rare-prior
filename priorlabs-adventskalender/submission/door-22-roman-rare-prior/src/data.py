@@ -18,6 +18,7 @@ import argparse
 import hashlib
 import json
 import os
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -144,11 +145,48 @@ def default_meta_path(workspace: str | Path | None = None) -> Path:
             / "snapshots" / REVISION / FILE_NAME)
 
 
+META_REVISION_URL = (f"https://huggingface.co/datasets/{REPO_ID}"
+                     f"/resolve/{REVISION}/{FILE_NAME}")
+
+
+def fetch_meta_parquet(path: str | Path, *, quiet: bool = False) -> Path:
+    """Download the pinned meta parquet to ``path`` (HF hub, then revision URL).
+
+    ``huggingface_hub``-free fallback via urllib: revision-pinned, so the file
+    never drifts. The hash/size check happens in ``verify_meta`` right after.
+    """
+    import urllib.request
+
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(p.suffix + ".part")
+    try:
+        from huggingface_hub import hf_hub_download
+        local = hf_hub_download(
+            repo_id=REPO_ID, repo_type="dataset", filename=FILE_NAME,
+            revision=REVISION, cache_dir=str(p.parent / "cache"),
+        )
+        os.replace(local, p)
+    except Exception:
+        req = urllib.request.Request(
+            META_REVISION_URL, headers={"User-Agent": "door-22"})
+        with urllib.request.urlopen(req, timeout=300) as r, open(tmp, "wb") as f:
+            while True:
+                b = r.read(1 << 22)
+                if not b:
+                    break
+                f.write(b)
+        os.replace(tmp, p)
+    if not quiet:
+        print(f"fetch: meta parquet -> {p}", file=sys.stderr)
+    return p
+
+
 def verify_meta(path: str | Path, verify_hash: bool = True) -> dict[str, Any]:
     """Check size (and SHA-256 when asked) of the pinned meta file."""
     p = Path(path)
     if not p.exists():
-        raise DataContractError(f"meta file missing: {p}")
+        fetch_meta_parquet(p)
     size = p.stat().st_size
     info: dict[str, Any] = {"path": str(p), "size": size,
                             "size_ok": size == EXPECT_SIZE}
