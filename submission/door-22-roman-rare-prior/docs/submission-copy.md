@@ -1,6 +1,6 @@
 # Portal submission copy — Door 22 · Roman Rare-Class Prior
 
-Ready-to-paste text for the submission portal (English). All numbers from `reports/scoreboard.json`, `reports/eval_manifest.json`, `reports/train/*.manifest.json`, `reports/data_audit.json` — nothing invented. Explainer video: [`docs/video-explainer.html`](video-explainer.html) (HTML, opens from the repo); release: [`door-22-v1.0.0`](https://github.com/StudiStudiDent/priorlabs-adventskalender/releases/tag/door-22-v1.0.0).
+Ready-to-paste text for the submission portal (English). All numbers from `reports/scoreboard.json`, `reports/eval_manifest.json`, `reports/train/*.manifest.json`, `reports/data_audit.json` — nothing invented. Explainer video: [`docs/video-explainer.html`](video-explainer.html) (HTML, opens from the repo); release: [`door-22-v1.0.0`](https://github.com/StudiStudiDent/door22-roman-rare-prior/releases/tag/door-22-v1.0.0).
 
 ---
 
@@ -49,4 +49,4 @@ Checkpoint hashes: `reports/weights.sha256` (14/14 verified). Data: one pinned f
 - **nanoTabPFN:** [automl/nanoTabPFN](https://github.com/automl/nanoTabPFN), pinned at SHA `6071eec58a1a3225854480125001d5a62e279f6d`, **Apache-2.0** (LICENSE text verified at the pinned SHA; GitHub `license` field = `apache-2.0`). Reference: arXiv [2511.03634](https://arxiv.org/abs/2511.03634).
 - **Checkpoints:** own work, trained in this repository; SHA-256 in `reports/weights.sha256`, sidecars as source of truth.
 - **TabPFN-4 REST:** [api.priorlabs.ai](https://api.priorlabs.ai) (200 OK), model path `v4_default`, quickstart [docs.priorlabs.ai/api/rest-quickstart](https://docs.priorlabs.ai/api/rest-quickstart) (200 OK).
-- **Video:** [`docs/video-explainer.html`](https://github.com/StudiStudiDent/priorlabs-adventskalender/blob/main/submission/door-22-roman-rare-prior/docs/video-explainer.html) (HTML explainer, opens from the repo; script: `docs/video-script.md`).
+- **Video:** [`docs/video-explainer.html`](https://github.com/StudiStudiDent/door22-roman-rare-prior/blob/main/submission/door-22-roman-rare-prior/docs/video-explainer.html) (HTML explainer, opens from the repo; script: `docs/video-script.md`).

@@ -36,7 +36,7 @@ Event-Seite: <https://platform.priorlabs.ai/advent>
 ## Struktur
 
 ```
-priorlabs-adventskalender/
+door22-roman-rare-prior/          (Repo-Root)
 ├── README.md            ← diese Datei
 ├── submission/          ← unsere Einreichung(en)
 └── research/            ← Brainstorming, Recherche, Tür-Texte

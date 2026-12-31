@@ -22,7 +22,7 @@ sidecars or test labels (plan §4 "REST-Referenz"). The client is transport
 injectable (``httpx2.MockTransport``) so ``tests/test_eval.py`` exercises the
 full contract without network access.
 
-Token: ``TABPFN_TOKEN`` env var, else ``priorlabs-adventskalender/.env``
+Token: ``TABPFN_TOKEN`` env var, else ``door22-roman-rare-prior/.env``
 two levels up from the submission (gitignored; never logged).
 """
 
@@ -40,8 +40,9 @@ BASE_URL = "https://api.priorlabs.ai"
 DEFAULT_TIMEOUT = httpx2.Timeout(120.0)
 POLL_TIMEOUT = httpx2.Timeout(600.0)
 
-#: Default env file: <repo>/priorlabs-adventskalender/.env (repo root = parents[2]
-#: of ``src/tabpfn4_rest.py``'s submission dir).
+#: Default env file: <repo>/door22-roman-rare-prior/.env (repo root = parents[2]
+#: of ``src/tabpfn4_rest.py``'s submission dir) — or ``<repo>/.env`` (the root
+#: .env sits one level above ``submission/``; parents[3] is that root).
 ENV_CANDIDATES = (
     Path(__file__).resolve().parent.parent.parent.parent / ".env",
     Path(".env"),

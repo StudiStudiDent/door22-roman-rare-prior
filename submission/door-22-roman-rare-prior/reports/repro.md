@@ -1,6 +1,6 @@
 # Door 22 · Roman Rare-Class Prior — Reproducibility & Submission Buffer (Package F)
 
-**Spec:** `research/plan-d22-gpt-sol.md` §5, line F. **Arbeitsordner:** `priorlabs-adventskalender/submission/door-22-roman-rare-prior/`.
+**Spec:** `research/plan-d22-gpt-sol.md` §5, line F. **Arbeitsordner:** `door22-roman-rare-prior/submission/door-22-roman-rare-prior/`.
 
 ---
 
@@ -67,7 +67,7 @@ Threads: measured `torch.get_num_threads()` = 6 (torch default on this machine, 
 ## 2. Clean-venv setup (Quickstart)
 
 ```bash
-cd priorlabs-adventskalender/submission/door-22-roman-rare-prior
+cd door22-roman-rare-prior/submission/door-22-roman-rare-prior
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.lock
@@ -153,7 +153,7 @@ make eval-rest
 
 Or inline: `TABPFN_TOKEN=*** python -m src.evaluate --systems course,rare3,tabpfn4`
 
-The REST client (`src/tabpfn4_rest.py`) resolves the token from env var `TABPFN_TOKEN`, else `<repo>/priorlabs-adventskalender/.env`, else `./.env`. Without a token, `tabpfn4` falls back to `status:"missing"` with a reason (no crash).
+The REST client (`src/tabpfn4_rest.py`) resolves the token from env var `TABPFN_TOKEN`, else `<repo>/door22-roman-rare-prior/.env`, else `./.env`. Without a token, `tabpfn4` falls back to `status:"missing"` with a reason (no crash).
 
 **Measured (rest_status.json, 2026-12-30):** wall 1.714 s total (prepare+upload+fit+predict); `model_path: v4_default`, `model_id: /app/tabpfn_models/tabpfn-v4-20261116.safetensors`, `package_version: 10.3.0`. On the F re-run (`make eval-rest`, 2026-12-30): REST total 1.8 s, a fresh `fitted_train_set_id` (server-side fit, expected to differ between runs); metrics/rows unchanged.
 
@@ -175,7 +175,7 @@ The REST client (`src/tabpfn4_rest.py`) resolves the token from env var `TABPFN_
 
 ## 7. Open Items (Owner + cross-package)
 
-- **Public repo/weights/video links:** live — repo [github.com/StudiStudiDent/priorlabs-adventskalender](https://github.com/StudiStudiDent/priorlabs-adventskalender), release `door-22-v1.0.0` (tag on main), weights hashes `reports/weights.sha256`, video explainer `docs/video-explainer.html`. Re-check in a logged-out browser after portal save; check weights/links resolve.
+- **Public repo/weights/video links:** live — repo [github.com/StudiStudiDent/door22-roman-rare-prior](https://github.com/StudiStudiDent/door22-roman-rare-prior), release `door-22-v1.0.0` (tag on main), weights hashes `reports/weights.sha256`, video explainer `docs/video-explainer.html`. Re-check in a logged-out browser after portal save; check weights/links resolve.
 - **TABPFN_TOKEN / REST quota:** Owner approval by 8.1.
 - **Score delta:** negative results confirmed (AP_minor delta `+0.0023`, CI `[−0.0170, +0.0203]`, P(Δ>0)=0.59). Published as-is.
 - **Portability of `make data` (voice §5, item 2):** `src/data.py` resolves the meta cache from the *cwd* (`default_meta_path`, relative `cache/hf/…`), and `fetch_meta.py` carries an absolute user path (`/Users/julius/…`) — the scratch fetch is not portable. Portable path: run `make data` from the submission dir with the pinned meta already verified, or `python -m src.data --meta <path>`; I's relativity fix (task-2) replaces the fetch. F verified: `make data` runs from any cwd as long as `--meta` (or `D22_WORKSPACE`-style cache under cwd) is given. **Marked pending on I** for the fetch leg.
@@ -187,9 +187,9 @@ The REST client (`src/tabpfn4_rest.py`) resolves the token from env var `TABPFN_
 
 | Artifact | URL | Status |
 |----------|-----|--------|
-| Repo (submission) | [github.com/StudiStudiDent/priorlabs-adventskalender](https://github.com/StudiStudiDent/priorlabs-adventskalender) | live |
-| Weights release | [releases/tag/door-22-v1.0.0](https://github.com/StudiStudiDent/priorlabs-adventskalender/releases/tag/door-22-v1.0.0) (tag on main; hashes: `reports/weights.sha256`, 14 checkpoints) | live |
-| Video (60–90 s) | [docs/video-explainer.html](https://github.com/StudiStudiDent/priorlabs-adventskalender/blob/main/submission/door-22-roman-rare-prior/docs/video-explainer.html) (HTML explainer, opens from the repo; script: `docs/video-script.md`) | live |
+| Repo (submission) | [github.com/StudiStudiDent/door22-roman-rare-prior](https://github.com/StudiStudiDent/door22-roman-rare-prior) | live |
+| Weights release | [releases/tag/door-22-v1.0.0](https://github.com/StudiStudiDent/door22-roman-rare-prior/releases/tag/door-22-v1.0.0) (tag on main; hashes: `reports/weights.sha256`, 14 checkpoints) | live |
+| Video (60–90 s) | [docs/video-explainer.html](https://github.com/StudiStudiDent/door22-roman-rare-prior/blob/main/submission/door-22-roman-rare-prior/docs/video-explainer.html) (HTML explainer, opens from the repo; script: `docs/video-script.md`) | live |
 
 Verify each in a **logged-out browser** (incognito) after the Owner saves. Reload the Door-22 entry and confirm the links resolve.
 
