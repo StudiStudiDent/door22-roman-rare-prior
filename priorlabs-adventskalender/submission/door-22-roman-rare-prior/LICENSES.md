@@ -60,7 +60,7 @@ Pinned in `requirements.lock` (46 lines; installed from the lock). Notable: torc
 
 | Asset | Status |
 |---|---|
-| `reports/prior_pair.png` | Own work (Package C, matplotlib, commit `3cfd042`). Title text: "One change: rank cuts for num_classes == 3 — course quantile cuts vs rare3 40/5/5". Referenced from `README.md`; copy under `docs/assets/` planned (owner/F decision, not yet made). |
+| `reports/prior_pair.png` | Own work (Package C, matplotlib, commit `3cfd042`). Title text: "One change: rank cuts for num_classes == 3 — course quantile cuts vs rare3 40/5/5". Referenced from `README.md`; shipped inline in the portal copy (no separate copy under `docs/assets/`). |
 | Video | Own recording (owner). Explainer video (HTML, `docs/video-explainer.html`) ships with the release `door-22-v1.0.0`; portal copy links to it (script: `docs/video-script.md`). |
 | Repo links in the portal | Release tag [`door-22-v1.0.0`](https://github.com/StudiStudiDent/priorlabs-adventskalender/releases/tag/door-22-v1.0.0) (target: main, private repo), weights hashes in `reports/weights.sha256`, video explainer at `docs/video-explainer.html`. Verify signed-out on 11.01. per plan §7. |
 

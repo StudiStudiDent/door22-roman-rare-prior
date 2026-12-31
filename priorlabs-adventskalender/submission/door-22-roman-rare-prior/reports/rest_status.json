@@ -17,18 +17,18 @@
     "2": "2S2L"
   },
   "status": "ok",
-  "wall_s": 1.616,
+  "wall_s": 2.128,
   "timings": {
-    "test_set_transform_queue_wait_s": 0.086,
-    "test_set_transform_s": 0.042,
+    "test_set_transform_queue_wait_s": 0.148,
+    "test_set_transform_s": 0.131,
     "predict_queue_wait_s": 0.0,
-    "predict_s": 0.167
+    "predict_s": 0.172
   },
   "input_hash": "4081c3006a334c91e4002e2fc7280cd622343f6ffd0d08aaa0fbadf9b7e9c3cf",
   "calls": [
     {
       "call": "prepare_train_set_upload",
-      "latency_s": 0.118,
+      "latency_s": 0.134,
       "status": 200,
       "bytes": {
         "x_train": 5424,
@@ -37,57 +37,57 @@
     },
     {
       "call": "upload_x_train",
-      "latency_s": 0.175,
+      "latency_s": 0.169,
       "status": 200,
       "bytes": 5424
     },
     {
       "call": "upload_y_train",
-      "latency_s": 0.077,
+      "latency_s": 0.18,
       "status": 200,
       "bytes": 1218
     },
     {
       "call": "fit",
-      "latency_s": 0.547,
+      "latency_s": 0.783,
       "status": 200,
       "polls": "get_fit_status",
       "result_status": "completed",
       "fit_timings": {
-        "elapsed_s": 0.248,
-        "queue_wait_s": 0.125,
-        "train_set_transform_s": 0.123,
+        "elapsed_s": 0.481,
+        "queue_wait_s": 0.271,
+        "train_set_transform_s": 0.21,
         "fit_s": 0.0
       }
     },
     {
       "call": "prepare_test_set_upload",
-      "latency_s": 0.128,
+      "latency_s": 0.115,
       "status": 200,
       "bytes": 45525
     },
     {
       "call": "upload_x_test",
-      "latency_s": 0.093,
+      "latency_s": 0.105,
       "status": 200,
       "bytes": 45525
     },
     {
       "call": "predict",
-      "latency_s": 0.479,
+      "latency_s": 0.642,
       "status": 200,
       "polls": "get_predict_result",
       "result_status": null,
       "predict_timings": {
-        "test_set_transform_queue_wait_s": 0.086,
-        "test_set_transform_s": 0.042,
+        "test_set_transform_queue_wait_s": 0.148,
+        "test_set_transform_s": 0.131,
         "predict_queue_wait_s": 0.0,
-        "predict_s": 0.167
+        "predict_s": 0.172
       }
     }
   ],
-  "fitted_train_set_id": "01a2c8d1-3685-79f3-b7d6-d5293ef93df9",
-  "fitted_test_set_id": "01a2c8d1-3956-73b1-bfc1-595ca743bd2e",
+  "fitted_train_set_id": "01a2cb36-457f-7be1-9e6d-206ceb1f126e",
+  "fitted_test_set_id": "01a2cb36-492b-7432-932f-79fd93c218fd",
   "billing_model_version": "v4",
   "model_id": "/app/tabpfn_models/tabpfn-v4-20261116.safetensors",
   "package_version": "10.3.0",

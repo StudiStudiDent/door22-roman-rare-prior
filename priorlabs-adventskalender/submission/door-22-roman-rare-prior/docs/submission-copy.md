@@ -26,7 +26,7 @@ On the frozen holdout (2,048 rows; labels 1S1L/1S2L/2S2L; features `tE_helio`, `
 
 ## Setup & reproduction paragraph
 
-Python 3.12.16, torch 2.16.0, schedulefree 1.4.1, scikit-learn 1.10.0 (`requirements.lock`). Device: Apple M5 Pro (18 cores), MPS. 80 × 25 × batch 50 = 2,000 updates per run. Measured wall times: course 235.9 s; `rare3` 347.2 / 357.7 / 344.5 s (seeds 2402/2403/2404); smoke (25 steps, both modes) ≈ 13.4 s; `make eval` ≈ 4 s; REST reference ≈ 2.9 s. Reproduce with:
+Python 3.12.16, torch 2.16.0, schedulefree 1.4.1, scikit-learn 1.10.0 (`requirements.lock`). Device: Apple M5 Pro (18 cores), MPS. 80 × 25 × batch 50 = 2,000 updates per run. Measured wall times: course 235.9 s; `rare3` 347.2 / 357.7 / 344.5 s (seeds 2402/2403/2404); smoke (25 steps, both modes) ≈ 13.4 s; `make eval` ≈ 4 s; REST reference ≈ 2.1 s. Reproduce with:
 
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate

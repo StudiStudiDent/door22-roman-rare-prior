@@ -16,7 +16,7 @@ Observed delta (rare3 − course, full holdout): AP_minor +0.003047 — primary 
 
 Paired bootstrap mean (legacy view): AP_minor +0.0021 [-0.0173, +0.0202], P(Δ>0)=0.578. Macro-AP -0.0011 [-0.0141, +0.0113].
 
-REST: ok · 1.616 s · rows {"context": 128, "holdout": 2048} · model /app/tabpfn_models/tabpfn-v4-20261116.safetensors · settings_hash 635b4c87b2d1c177bd547cfd53e51381cc48c6db66e6cf206b3b7fe09263b56c
+REST: ok · 2.128 s · rows {"context": 128, "holdout": 2048} · model /app/tabpfn_models/tabpfn-v4-20261116.safetensors · settings_hash 635b4c87b2d1c177bd547cfd53e51381cc48c6db66e6cf206b3b7fe09263b56c
 
 ## Pairing (rare3 − course, Seed-Paare 2402–2404; beobachtete Deltas, keine Populations-CI — Voice §1)
 

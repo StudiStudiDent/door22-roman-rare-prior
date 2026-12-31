@@ -6,7 +6,7 @@
 
 ![Prior pair — course quantile cuts vs. rare3 40/5/5 rank cuts on the same synthetic table](reports/prior_pair.png)
 
-*One change: rank cuts for `num_classes == 3` — course quantile cuts (left, roughly balanced thirds) vs. `rare3` 40/5/5 (right, one large class and two of ~5 rows). Same `x`, same latent score, same RNG draws.* — source: `reports/prior_pair.png` (Package C artifact; copy under `docs/assets/` planned).
+*One change: rank cuts for `num_classes == 3` — course quantile cuts (left, roughly balanced thirds) vs. `rare3` 40/5/5 (right, one large class and two of ~5 rows). Same `x`, same latent score, same RNG draws.* — source: `reports/prior_pair.png` (Package C artifact, shipped inline; no separate copy under `docs/assets/`).
 
 ## Results
 
@@ -18,7 +18,7 @@ Holdout: 2,048 RMDC26 rows, 3 features (`tE_helio`, `piE`, `extinction_F146`), l
 | `rare3` (40/5/5) | 0.8984 | 0.0866 | 0.2962 | 0.1914 | 0.4271 | 0.3333 | 0.8086 |
 | `tabpfn4` (REST, `v4_default`)¹ | 0.9647 | 0.1873 | 0.5166 | 0.3519 | 0.5562 | 0.3435 | 0.8120 |
 
-¹ Published `make eval-rest` state (`reports/rest_status.json`): `status: ok`, wall ≈ 2.9 s total (runs measured 1.7–2.9 s), model `v4_default`. Without a token the REST client falls back to `n/a` with a reason — no silent substitution.
+¹ Published `make eval-rest` state (`reports/rest_status.json`): `status: ok`, wall ≈ 2.1 s total (runs measured 1.6–2.1 s), model `v4_default`. Without a token the REST client falls back to `n/a` with a reason — no silent substitution.
 
 **Paired delta (`rare3 − course`, seed-2402 pair, seed 2402, step 2000):**
 
@@ -78,7 +78,7 @@ make weights-check  # re-hash every checkpoint against reports/weights.sha256
 | `rare3` full runs, seeds 2402 / 2403 / 2404 | **347.2 s / 357.7 s / 344.5 s** |
 | Course full runs, seeds 2403 / 2404 | 377.6 s / 382.6 s |
 | `make eval` (local scoreboard, no REST) | **~4 s** total (course/rare3 ~0.8 s each, `reports/eval_manifest.json` `eval_wall_s`) |
-| REST reference (`make eval-rest`, incl. upload/fit/predict) | ≈ **2.9 s** (`status: ok`; server wall time varies between runs, ~1.7–2.9 s observed) |
+| REST reference (`make eval-rest`, incl. upload/fit/predict) | ≈ **2.1 s** (`status: ok`; server wall time varies between runs, ~1.6–2.1 s observed) |
 
 Checkpoint hashes for the release set in `reports/weights.sha256` (14/14 verified, sidecars are source of truth). Repro walkthrough: `reports/repro.md`.
 
