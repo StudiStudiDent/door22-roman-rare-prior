@@ -38,9 +38,9 @@ Every external source this build touches, with its license, the pin/revision use
 
 | | |
 |---|---|
-| What | All `.pt` checkpoints under `checkpoints/` (13 files: course/rare3 × seeds 2402–2404 × steps 25/500/2000 subset) — trained in this repository, no external weights, no downloaded model files. |
+| What | All `.pt` checkpoints under `checkpoints/` (14 files: course/rare3 × seeds 2402–2404 × steps 25/500/2000 subset) — trained in this repository, no external weights, no downloaded model files. |
 | License | Own work (© 2026, this submission). Released as release assets per plan §5 line F (owner publishes; hashes gate integrity, not a third-party license). |
-| Integrity | SHA-256 per checkpoint in `reports/weights.sha256` (derived summary; per-file sidecars `.pt.sha256` are the source of truth, written by `src.train.save_checkpoint`). `make weights-check` re-hashes all 13 entries — ✓ 13/13 OK, exit 0 (`reports/repro.md` §3c). The evaluator re-hashes bytes at load time (`_load_nano_system`), so a stale/torn checkpoint cannot silently evaluate. |
+| Integrity | SHA-256 per checkpoint in `reports/weights.sha256` (derived summary; per-file sidecars `.pt.sha256` are the source of truth, written by `src.train.save_checkpoint`). `make weights-check` re-hashes all 14 entries — ✓ 14/14 OK, exit 0 (`reports/repro.md` §3c). The evaluator re-hashes bytes at load time (`_load_nano_system`), so a stale/torn checkpoint cannot silently evaluate. |
 | Credit line | Checkpoints: own work, SHA-256 in `reports/weights.sha256`. |
 
 ## 5. TabPFN-4 REST reference — api.priorlabs.ai

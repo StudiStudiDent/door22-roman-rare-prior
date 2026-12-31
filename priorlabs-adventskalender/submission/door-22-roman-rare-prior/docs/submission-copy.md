@@ -20,7 +20,7 @@ Two nanoTabPFN models, trained from random weights on a laptop, differing in exa
 
 ## Result paragraph
 
-On the frozen holdout (2,048 rows; labels 1S1L/1S2L/2S2L; features `tE_helio`, `piE`, `extinction_F146`), the seed-2402 pair gives AP-minor (mean OvR AP over the two minor classes) of **0.1884 (course)** vs. **0.1914 (rare3)** — observed Δ **+0.0030467**, bootstrap mean +0.0020550, 95 % percentile CI **[−0.017, +0.020]**, P(Δ>0) = 0.578 (share of positive resamples, not a probability). Macro-AP: −0.000373 observed, CI [−0.0141, +0.0113]. All three systems score **exactly 0.0 recall on 1S2L** at the reported checkpoint; `rare3` also loses `course`'s 2S2L recall (0.287 → 0.0), and its higher accuracy (0.809) is the majority rate. TabPFN-4 (`v4_default`, REST) reaches AP-minor **0.3519** — reference, not target. One pair carries the delta; `rare3` full runs exist at seeds 2402/2403/2404, and the step-500/2000 ablation plus three real-dataset controls (Iris, Wine, Breast Cancer, `reports/controls/`) are running or published alongside.
+On the frozen holdout (2,048 rows; labels 1S1L/1S2L/2S2L; features `tE_helio`, `piE`, `extinction_F146`), the seed-2402 pair gives AP-minor (mean OvR AP over the two minor classes) of **0.1884 (course)** vs. **0.1914 (rare3)** — observed Δ **+0.0030467**, bootstrap mean +0.0020550, 95 % percentile CI **[−0.017, +0.020]**, P(Δ>0) = 0.578 (share of positive resamples, not a probability). Macro-AP: −0.000373 observed, CI [−0.0141, +0.0113]. All three systems score **exactly 0.0 recall on 1S2L** at the reported checkpoint; `rare3` also loses `course`'s 2S2L recall (0.287 → 0.0), and its higher accuracy (0.809) is the majority rate. TabPFN-4 (`v4_default`, REST) reaches AP-minor **0.3519** — reference, not target. One pair carries the delta; `rare3` full runs exist at seeds 2402/2403/2404, and the step-500/2000 ablation plus three real-dataset controls (Iris, Wine, Breast Cancer, `reports/controls/`) are published alongside (`reports/pairs.json`): the seed-2402 pair is the mildest case — the aggregate over the three pairs is mean −0.0106, average CI [−0.0288, +0.0074], and seed 2404 flips sign (course beats rare3 there).
 
 ---
 
@@ -38,7 +38,7 @@ make eval         # local scoreboard from checkpoints (no key)
 make eval-rest    # optional TabPFN-4 reference (TABPFN_TOKEN)
 ```
 
-Checkpoint hashes: `reports/weights.sha256` (13/13 verified). Data: one pinned file, `RMDC26_ML_Data_meta.parquet`, revision `a338d5bab441b5caf551d2fea9469aadfdc81ec1`, SHA-256 `aab43c64…d78ba` (149,194,446 B), no `_obs` scan. Full walkthrough: `reports/repro.md`.
+Checkpoint hashes: `reports/weights.sha256` (14/14 verified). Data: one pinned file, `RMDC26_ML_Data_meta.parquet`, revision `a338d5bab441b5caf551d2fea9469aadfdc81ec1`, SHA-256 `aab43c64…d78ba` (149,194,446 B), no `_obs` scan. Full walkthrough: `reports/repro.md`.
 
 ---
 
