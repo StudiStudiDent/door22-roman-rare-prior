@@ -1,0 +1,17 @@
+# Door 17 — Reachy Mini × TabPFN (MuJoCo) — pinned deps (Paket N)
+# Stand: .venv/bin/pip freeze (Python 3.12.16, macOS 27.3.1)
+# Setup: python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
+reachy-mini==1.16.0
+reachy_mini_motor_controller==1.6.0
+reachy_mini_rust_kinematics==1.0.3
+mujoco==3.3.0
+tabpfn==10.5.0
+torch==2.16.0
+pandas==3.1.2
+pyarrow==27.0.0
+httpx2==2.18.4
+numpy==2.6.0
+ImageIO==2.39.0
+pillow==13.0.0
+matplotlib==3.11.2
+pytest==9.2.0

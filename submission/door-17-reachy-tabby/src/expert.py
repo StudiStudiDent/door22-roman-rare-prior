@@ -118,7 +118,13 @@ def pose_to_head_joints(pose: np.ndarray) -> np.ndarray:
     # Head-Yaw in qpos[0] (body_yaw), aber Head-Yaw = rpy[2] → wir setzen body_yaw
     # separate; head_joints[0] ist auch yaw_body (sim.py: QPOS_YAW_BODY=0).
     # Für die Approximation: head_joints = [yaw, roll, pitch, 0, 0, 0, 0]
-    return np.array([yaw, roll, pitch, 0.0, 0.0, 0.0, 0.0], dtype=float)
+    # X/Y-Kopplung: x/y (mm) werden als Head-Yaw-Anteil gemappt (±15 mm → ±0.3 rad)
+    # — body_yaw-Proxy-Muster aus dem Backend (ctrl[:7][0] = yaw_target);
+    # x/y steuern so die sichtbare seitliche Neigung (Neigen-l/r).
+    x_mm = xyz_mm[0]
+    y_mm = xyz_mm[1]
+    yaw_x = (x_mm / 15.0) * np.radians(20.0) + (y_mm / 15.0) * np.radians(10.0)
+    return np.array([yaw + yaw_x, roll, pitch, 0.0, 0.0, 0.0, 0.0], dtype=float)
 
 
 def make_episode(seed: int, move_idx: int, steps: int = 60) -> dict:
@@ -161,8 +167,10 @@ def make_episode(seed: int, move_idx: int, steps: int = 60) -> dict:
         head_joints = pose_to_head_joints(head_pose_6)
         # Antennen-Ziel + leichter Jitter (deterministisch via env._rng)
         ant_target = ant2_2 + env._rng.normal(0.0, 0.01, size=2)
-        # Body-Yaw-Ziel (head_joints[0] = yaw_body, aber wir setzen ctrl[:7][0] ebenfalls)
-        head_joints[0] = body_yaw_target
+        # Head-Yaw-Ziel: rpy[2]-Yaw + x/y-Kopplung (Pose) — body_yaw_target ist
+        # KEIN Head-Yaw-Ersatz (vorher: head_joints[0]=body_yaw_target → Head-Yaw
+        # verloren, Neigen-l/r/Pause identisch; yaw_x s. pose_to_head_joints).
+        head_joints[0] = head_pose_6[5] * np.pi / 180.0 + (head_pose_6[0] / 15.0) * np.radians(20.0) + (head_pose_6[1] / 15.0) * np.radians(10.0)
 
         # Step: set_targets + mj_step (decimation×), return observe()
         obs = env.step(head_joints, ant_target)

@@ -16,7 +16,10 @@ eigenes ``reports/repro_<ts>/``-Verzeichnis:
 
 ``--no-live``: nur Probe + Manifest + sha256 (Rate-Limit/Budget-schonend).
 
-CLI: ``.venv/bin/python scripts/repro.py [--reports reports] [--no-live]``.
+``--dry-run``: die fünf Schritte nur drucken (Command-Reihenfolge prüfen),
+ohne Subprocess auszuführen — Syntax-/Plan-Check ohne Netz und ohne Token.
+
+CLI: ``.venv/bin/python scripts/repro.py [--reports reports] [--no-live] [--dry-run]``.
 Exit non-zero bei Step-Failure.
 """
 
@@ -88,6 +91,16 @@ def run_repro(reports_dir: Path, no_live: bool = False) -> Path:
 
     steps: dict[str, str] = {}
 
+    # 0) venv-Setup-Check: pinned deps (requirements.txt) in der laufenden venv
+    req = ROOT / "requirements.txt"
+    if req.exists():
+        proc = subprocess.run([py, "-m", "pip", "check"], cwd=ROOT,
+                              capture_output=True, text=True)
+        steps["venv"] = (f"requirements.txt ({len(req.read_text().splitlines())} "
+                         f"Zeilen, pip check exit {proc.returncode})")
+    else:
+        steps["venv"] = "requirements.txt fehlt"
+
     # 1) Probe-Run: src/predict.py --probe → predict_probe.json
     _run([py, "src/predict.py", "--probe", "--reports", str(out_dir)],
          cwd=ROOT, out_path=out_dir / "probe.log")
@@ -134,16 +147,44 @@ def run_repro(reports_dir: Path, no_live: bool = False) -> Path:
     return out_dir
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser(description="Door 17 — Repro (Probe + Live-Run + sha256)")
+def main(argv: list[str] | None = None) -> int:
+    """CLI: ``scripts/repro.py [--reports DIR] [--no-live] [--dry-run]``.
+
+    ``--dry-run``: die sechs Schritte (venv → probe → live → eval → manifest →
+    sha256) nur drucken, ohne Subprocess — Exit 0 bei gültiger Reihenfolge.
+    """
+    ap = argparse.ArgumentParser(
+        description="Door 17 — Paket N: Repro-End-to-End "
+                    "(venv-check → probe → run_live → eval --live → manifest → sha256)")
     ap.add_argument("--reports", type=Path, default=ROOT / "reports",
                     help="Reports-Verzeichnis (default: reports/)")
     ap.add_argument("--no-live", action="store_true",
                     help="Live-Run überspringen (nur Probe + Manifest + sha256)")
-    args = ap.parse_args()
+    ap.add_argument("--dry-run", action="store_true",
+                    help="Schritte drucken, ohne sie auszuführen (Syntax-Check)")
+    args = ap.parse_args(argv)
+    py = str(ROOT / ".venv" / "bin" / "python")
+    out_dir = args.reports / "repro_<ts>"
+    plan: list[tuple[str, object]] = [
+        ("venv", f".venv/bin/pip install -r requirements.txt "
+                 f"({(ROOT / 'requirements.txt').name if (ROOT / 'requirements.txt').exists() else 'FEHLT'})"
+                 f" → pip check"),
+        ("probe", f"{py} src/predict.py --probe --reports {out_dir}"),
+        ("manifest", f"cp data/manifest.json {out_dir}/manifest.json"),
+        ("sha256", f"hash_reports → {out_dir}/sha256.txt"),
+    ]
+    if not args.no_live:
+        plan.insert(1, ("live", f"{py} src/run_live.py --reports {out_dir}"))
+        plan.insert(2, ("eval", f"{py} src/eval.py --live --reports {out_dir}"))
+    for name, line in plan:
+        print(f"[dry-run] {name}: {line}")
+    if args.dry_run:
+        print(f"[dry-run] out: {out_dir}")
+        return 0
     out = run_repro(args.reports, no_live=args.no_live)
     print(f"repro dir: {out}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

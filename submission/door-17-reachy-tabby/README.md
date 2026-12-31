@@ -17,10 +17,11 @@ src/
   eval.py           # Closed-Loop-Eval: Mock/Live → eval_live.json
   run_live.py       # Multi-Episode-Run: 6 Episoden → Kachel-GIF
   render.py         # Frames → GIF/MP4 + Overlay (Banner, Confidence-Balken)
-tests/              # pytest (98 Tests, Offline; Live-Tests via DOOR17_LIVE=1)
+tests/              # pytest (130 Tests, Offline; Live-Tests via DOOR17_LIVE=1)
 data/               # expert.parquet (360 Zeilen) + manifest.json
 reports/            # JSON-Reports + GIF-Evidenz (live_all.gif, live_frames/)
-scripts/            # repro.py (Probe+Multi-Run+Eval+sha256), verify.sh
+scripts/            # repro.py, verify.sh, evidence.py (Repro-End-to-End, Paket N)
+requirements.txt    # Pin-Stand der .venv (reachy-mini, mujoco, tabpfn, torch, …)
 ```
 
 ---
@@ -43,7 +44,7 @@ Abhängigkeiten: `torch` (MPS ok), `mujoco` ≥3.3.0, `reachy-mini` 1.16.0 (MJCF
 .venv/bin/python -m pytest tests/ -q
 ```
 
-Erwartet: **98 passed, 2 skipped** (Live-Tests: `tests/test_run_live.py`-Gated-Tests via `DOOR17_LIVE=1`).
+Erwartet: **130 passed, 2 skipped** (Live-Tests: `tests/test_run_live.py`-Gated-Tests via `DOOR17_LIVE=1`).
 
 ### 3. `predict.py --probe` (REST-Probe, T1-Token)
 
@@ -89,20 +90,49 @@ bash scripts/verify.sh
 
 `pytest tests/ -q` (grün = OK), `git status --short .` (Dirtiness-Snapshot), `echo OK`.
 
-### 7. `repro.py` (Repro-Run, kompletter Verifikations-Pfad)
+### 7. Repro — Kommando-Sequenz (End-to-End, Paket N)
+
+Frischer Clone-Workflow (Judge-Konform): `requirements.txt` pinnt den venv-Stand
+(14 Pakete, Python 3.12); `scripts/repro.py` bündelt den kompletten Verifikations-Pfad
+nach `reports/repro_<ts>/`.
 
 ```bash
-.venv/bin/python scripts/repro.py [--reports reports] [--no-live]
+# 0) Clone + venv (Pins aus requirements.txt)
+git clone <repo> && cd submission/door-17-reachy-tabby
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+
+# 1) Tests (Offline; 130 passed, 2 skipped)
+.venv/bin/python -m pytest tests/ -q
+
+# 2) Probe (REST-Round-Trip, T1-Token via .env)
+.venv/bin/python src/predict.py --probe
+
+# 3) Multi-Episode-Run (6 Moves × ControlLoop)
+.venv/bin/python src/run_live.py
+
+# 4) Closed-Loop-Eval (Accuracy vs. Ground-Truth)
+.venv/bin/python src/eval.py --live
+
+# 5) Verifikation
+bash scripts/verify.sh
+
+# 6) Repro-End-to-End: 2–5 in reports/repro_<ts>/ (venv-check + probe + live
+#    + eval + manifest + sha256); --dry-run druckt die Sequenz ohne Ausführung
+.venv/bin/python scripts/repro.py
+.venv/bin/python scripts/repro.py --dry-run
 ```
 
-Baut `reports/repro_<ts>/` mit:
-1. Probe-Run (`src/predict.py --probe`) → `predict_probe.json`
-2. Multi-Episode-Run (`src/run_live.py`) → `live_all.gif`, `live_frames/`, `loop_meta.json`
-3. Closed-Loop-Eval (`src/eval.py --live`) → `eval_live.json`
-4. Manifest-Kopie (`data/manifest.json`)
-5. sha256-Liste (`sha256.txt` über alle Dateien)
+`scripts/repro.py` (ohne Flags) baut `reports/repro_<ts>/` mit:
+1. venv-Check (`requirements.txt` vorhanden → `pip check`)
+2. Probe-Run (`src/predict.py --probe`) → `predict_probe.json`
+3. Multi-Episode-Run (`src/run_live.py`) → `live_all.gif`, `live_frames/`, `loop_meta.json`
+4. Closed-Loop-Eval (`src/eval.py --live`) → `eval_live.json`
+5. Manifest-Kopie (`data/manifest.json`)
+6. sha256-Liste (`sha256.txt` über alle Dateien)
 
 `--no-live`: nur Probe + Manifest + sha256 (Rate-Limit/Budget-schonend).
+`--dry-run`: Schritte nur drucken (Command-Reihenfolge prüfen, ohne Netz/Token).
 
 ---
 
