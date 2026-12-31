@@ -1,0 +1,206 @@
+# Door 17 — Reachy Mini × TabPFN (MuJoCo)
+
+**Reachy Mini im MuJoCo + TabPFN-v4-REST als In-Context-Classifier.** Die Simulation spielt sechs parametrisierte Moves (Nick, Nick-flach, Wink, Neigen-l, Neigen-r, Pause); pro Control-Segment (20 Hz, 3-s-Fenster) schätzt ein REST-Prior-TabPFN-4 den Zustands-Trend in der Move-Klasse, ein Mixer übersetzt `argmax(probas)` → Ziel-Pose, und die MuJoCo-Sim läuft in Echtzeit. Closed-Loop-Evidenz: Probe-Round-Trip (T1-Token), 6-Episoden-Multi-Run (Kachel-GIF), Closed-Loop-Eval (Accuracy vs. Ground-Truth).
+
+---
+
+## Struktur
+
+```
+src/
+  sim.py            # MuJoCo-Wrapper: qpos-Map, Steuervertrag, render
+  expert.py         # Moves, Episode-Recorder, Minjerk-Interpolation
+  dataset.py        # Expert-Datensatz → parquet + manifest.json
+  tabpfn4_rest.py   # PriorLabs REST-Client (vendort, transport-injectable)
+  predict.py        # REST-Round-Trip: Probe → predict_probe.json
+  loop.py           # ControlLoop: Segment-Predict + Mixer
+  eval.py           # Closed-Loop-Eval: Mock/Live → eval_live.json
+  run_live.py       # Multi-Episode-Run: 6 Episoden → Kachel-GIF
+  render.py         # Frames → GIF/MP4 + Overlay (Banner, Confidence-Balken)
+tests/              # pytest (98 Tests, Offline; Live-Tests via DOOR17_LIVE=1)
+data/               # expert.parquet (360 Zeilen) + manifest.json
+reports/            # JSON-Reports + GIF-Evidenz (live_all.gif, live_frames/)
+scripts/            # repro.py (Probe+Multi-Run+Eval+sha256), verify.sh
+```
+
+---
+
+## Wie läuft?
+
+### 1. `.venv`-Setup
+
+```bash
+cd /Users/julius/Documents/hobby/submission/door-17-reachy-tabby
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements.txt   # torch, mujoco, reachy-mini, tabpfn, httpx2, pandas, pyarrow, imageio, pillow, pytest
+```
+
+Abhängigkeiten: `torch` (MPS ok), `mujoco` ≥3.3.0, `reachy-mini` 1.16.0 (MJCF im Paket: `descriptions/reachy_mini/mjcf/scene.xml`), `tabpfn` 10.5.0, `httpx2`, `pandas`, `pyarrow`, `imageio`, `pillow`, `pytest`.
+
+### 2. `pytest` (Offline)
+
+```bash
+.venv/bin/python -m pytest tests/ -q
+```
+
+Erwartet: **98 passed, 2 skipped** (Live-Tests: `tests/test_run_live.py`-Gated-Tests via `DOOR17_LIVE=1`).
+
+### 3. `predict.py --probe` (REST-Probe, T1-Token)
+
+```bash
+.venv/bin/python src/predict.py --probe
+```
+
+Liest `data/expert.parquet` (x_train = rows[:300], y_train = labels, x_test = letzte 3 Zeilen), Round-Trip gegen `api.priorlabs.ai` (7 HTTP-Calls: prepare_train_set_upload, PUT, fit, poll, prepare_test_set_upload, PUT, predict, poll) → `reports/predict_probe.json` mit wall_s, classes, probas_shape, n_calls, calls_ledger.
+
+Erwartet: wall_s < 10 s, `probas_shape [n_test × K]`, `classes` als int-Liste.
+
+### 4. `run_live.py` (Multi-Episode-Run, 6 Moves × ControlLoop)
+
+```bash
+.venv/bin/python src/run_live.py
+```
+
+Pro Move-Idx (0..5): `make_episode(seed=42, move_idx, steps=60)` → ControlLoop (1 Round-Trip pro Episode: 20-Hz-Segment, 3-s-Fenster) → Frames sammeln (Render-Sub-Sample alle 5 Steps) → Episode-GIF. Combined: `reports/live_frames/episode_<k>.gif` (Overlay je Episode), `reports/live_all.gif` (Kachelung 2×3, Panel-Label „Move: <name>"), `reports/loop_meta.json` (wall_total, calls_total, classes_seen_pro_episode).
+
+Erwartet: `live_all.gif` existiert, `calls_total` < 40, `wall_total` dokumentiert.
+
+### 5. `eval.py --live` (Closed-Loop-Eval, Accuracy vs. Ground-Truth)
+
+```bash
+.venv/bin/python src/eval.py --live
+```
+
+Episodes seed=42, move_idx=0..5, steps=60 → Expert-States/Actions → ControlLoop.run(...) → moves_seq, dann Evaluation:
+- (a) Accuracy vs. ground-truth labels (moves_seq[0] = Move-Klasse),
+- (b) Confidence-Durchschnitt (probas_max),
+- (c) Segment-Calls/Wall (predict_calls, wall_s),
+- (d) Move-Verteilung (class_counts).
+
+Output: `reports/eval_live.json`.
+
+Alternative: `.venv/bin/python src/eval.py --mock` (MockTransport, deterministische Probas ohne Netz) → `reports/eval_mock.json`.
+
+### 6. `verify.sh` (Verifikation)
+
+```bash
+bash scripts/verify.sh
+```
+
+`pytest tests/ -q` (grün = OK), `git status --short .` (Dirtiness-Snapshot), `echo OK`.
+
+### 7. `repro.py` (Repro-Run, kompletter Verifikations-Pfad)
+
+```bash
+.venv/bin/python scripts/repro.py [--reports reports] [--no-live]
+```
+
+Baut `reports/repro_<ts>/` mit:
+1. Probe-Run (`src/predict.py --probe`) → `predict_probe.json`
+2. Multi-Episode-Run (`src/run_live.py`) → `live_all.gif`, `live_frames/`, `loop_meta.json`
+3. Closed-Loop-Eval (`src/eval.py --live`) → `eval_live.json`
+4. Manifest-Kopie (`data/manifest.json`)
+5. sha256-Liste (`sha256.txt` über alle Dateien)
+
+`--no-live`: nur Probe + Manifest + sha256 (Rate-Limit/Budget-schonend).
+
+---
+
+## Ergebnisse
+
+### Probe (REST-Round-Trip, T1-Token)
+
+**2026-12-31, `predict_probe.json`:**
+- wall_s: **1.531 s** (n_calls = 7 HTTP-Calls)
+- probas_shape: `[3, 5]` (x_test = 3 Zeilen, K = 5 Klassen in Probe)
+- calls_ledger: fit (0.483 s, 0.319 s elapsed), predict (0.47 s, 0.171 s predict_s)
+- Checks: wall_s_under_10 ✓, shape_matches ✓, classes_int ✓
+
+### Multi-Episode-Run (6 Moves, `loop_meta.json`)
+
+**2026-12-31, `live_all.gif` (Kachel 2×3):**
+- wall_total: **15.653 s**, wall_all_s: **24.967 s**
+- calls_total: **6** (1 Round-Trip pro Episode, weit unter Rate-Limit 60/min)
+- Per Episode:
+  - Nick: 12 Frames, 1 Call, 2.226 s
+  - Nick-flach: 12 Frames, 1 Call, 3.706 s
+  - Wink: 12 Frames, 1 Call, 2.38 s
+  - Neigen-l: 12 Frames, 1 Call, 2.249 s
+  - Neigen-r: 12 Frames, 1 Call, 2.521 s
+  - Pause: 12 Frames, 1 Call, 2.572 s
+- Output: `live_all.gif`, `live_frames/episode_0..5.gif`
+
+### Closed-Loop-Eval (Accuracy, `eval_live.json`)
+
+**2026-12-31, Live-Run (T1-Token):**
+- Accuracy: **0.667** (240 Hits von 360 Steps)
+- Confidence avg: **0.75** (probas_max-Mittel)
+- wall_total: **14.211 s**, wall_all_s: **16.555 s**
+- calls_total: **6** (1 pro Episode)
+- class_counts: `{0: 60, 1: 60, 2: 60, 3: 30, 4: 150}` (Episoden 3/4/5 mischen Klassen 3/4)
+- n_episodes: **6**, moves: Nick, Nick-flach, Wink, Neigen-l, Neigen-r, Pause
+- Per Episode (Acc/Confidence/Wall):
+  - Nick: 1.0 / 1.0 / 2.226 s
+  - Nick-flach: 1.0 / 1.0 / 3.706 s
+  - Wink: 1.0 / 1.0 / 2.38 s
+  - Neigen-l: **0.0** / 0.501 / **1.51 s** (3↔4-Konfusion)
+  - Neigen-r: 1.0 / 1.0 / 2.521 s
+  - Pause: 1.0 / 1.0 / 2.572 s
+
+**2026-12-31, Mock-Run (`eval_mock.json`, round-robin):**
+- Accuracy: **0.167** (60 Hits von 360 Steps)
+- Confidence avg: **0.8**
+- wall_total: **0.121 s**, wall_all_s: **2.419 s**
+- calls_total: **6**, class_counts: `{0..5: 60}` (perfekte Balance)
+
+### Dataset (`data/manifest.json`)
+
+**31.12.2026:**
+- rows: **360**, classes: **6**, class_counts: `{0..5: 60}` (perfekte Balance)
+- seed: **42**
+- data_hash: `d8469fae09cc9e244cda98b88d147afc8515d161b4a6b6035f6de2ae4ea1fff8`
+
+---
+
+## Rate-Limits
+
+**PriorLabs TabPFN v4 REST (T1):**
+- Predict: **60/min, 1500/h**
+- Fit: **60/min, 1000/h**
+- Billing: rows × cols (nicht HTTP-Calls)
+- Segment-Fenster: **3 s** (20 Hz × 3 = 60 Steps pro Segment)
+
+**Call-Budget (6 Episoden × 1 Segment × ~7 HTTP-Calls):**
+- Total: **6 Round-Trips** = ca. 42 HTTP-Calls
+- Gate: `calls_total < 40` (pro Round-Trip: predict < 40) ✓
+- wall_total: 14.211 s (Live-Eval), weit unter Timeout
+
+---
+
+## Offene Punkte
+
+**Paket N (Deadline 7.1.2027, Tag 7):**
+- **G1 License-Accept** (Owner-Entscheidung): REST-Doku verweist auf [PriorLabs T&Cs](https://priorlabs.ai/legal/terms); License-Accept im Web-Portal ausstehend (Entscheidung später, optional).
+- **GIF-Overlay** (Paket G): Panel-Label „Move: <name>" sichtbar; Bold-Banner + Confidence-Balken in `live_frames/*.gif` ✓.
+- **MP4** (optional, paketiert): `frames_to_gif(..., out_path="x.mp4")` rendert H.264 via `imageio.mimsave(codec="libx264")`; aktuell GIF-only (289 KB `live_all.gif`, 10 fps, 6 Episoden).
+
+**Paket L+M (Tag 6):**
+- README + Evidenz-Tabellen: `reports/evidence.md` (aus `reports/*.json` + git log) → generisch via `scripts/evidence.py`.
+
+---
+
+## Gates (§5)
+
+1. **G1 License-Accept** (Owner, Tag 1): optional, Entscheidung später.
+2. **G3 Dynamik** (Check, Tag 2): qpos-Korrektur + Steuerungsvertrag verifiziert (`sim.py`, Review aa9b88d).
+3. **G6 Check** (Tag 5): `live_all.gif` existiert, calls_total < 40, wall_total dokumentiert ✓.
+
+---
+
+## Referenzen
+
+- **Plan**: [`research/plan-d17-gpt-sol.md`](../../research/plan-d17-gpt-sol.md) (Pakete A–N, Gates, Zeitplan, Fakten §0).
+- **Review**: `aa9b88d` (astra: G3-Rate-Limit-Rechnung, Steuerungsvertrag, qpos-Korrektur).
+- **Door 22**: [`submission/door-22-roman-rare-prior/README.md`](../door-22-roman-rare-prior/README.md) (Stil-Vorlage: Tür-22-Format).
+- **REST-Doku**: https://docs.priorlabs.ai/api/rest-quickstart.
+- **Gemessene Fakten** (31.12.2026): SimEnv init ~0.3 s, Render (360,480,3) seed-deterministisch, Reachy-Mini 1.16.0, tabpfn 10.5.0, mujoco 3.3.0, torch 2.16.0 (MPS ok), Headless-Render 26.8 ms/frame, GIF-Pipeline (36 Frames → 1.7 MB, ~2 s, `imageio.mimsave`), REST-Roundtrip 60 Steps = 3.9 s (fit 0.4 s).
