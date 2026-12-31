@@ -38,6 +38,9 @@ Event-Seite: <https://platform.priorlabs.ai/advent>
 ```
 door22-roman-rare-prior/          (Repo-Root)
 ├── README.md            ← diese Datei
-├── submission/          ← unsere Einreichung(en)
-└── research/            ← Brainstorming, Recherche, Tür-Texte
+├── tag22-nanoTabPFN.md ← Tür-Notiz (Challenge-Details, Recherche)
+├── research/            ← Brainstorming, Recherche, Tür-Texte, Volltexte
+└── submission/          ← unsere Einreichung(en)
+    ├── door-22-roman-rare-prior/  ← Current submission (Code, Reports, Tests)
+    └── door-15-tabpfn-rel/        ← Olist data (door 15, gitignored)
 ```
