@@ -61,15 +61,21 @@ def run_predict(x_train: pd.DataFrame, y_train: pd.Series, x_test: pd.DataFrame,
     }
 
 
-def _probe(data_path: Path, reports_dir: Path) -> dict:
-    """``--probe``: expert.parquet → REST-Predict → reports/predict_probe.json."""
+def _probe(data_path: Path, reports_dir: Path,
+           client: TabPfnV4Client | None = None) -> dict:
+    """``--probe``: expert.parquet → REST-Predict → reports/predict_probe.json.
+
+    ``client``: optional injizierter Client (Tests: MockTransport; Default:
+    ``TabPfnV4Client()`` — Token via ``load_token``).
+    """
     df = pd.read_parquet(data_path)
     cols = [f"f{i}" for i in range(10)]
     x_train = df.iloc[:300][cols].reset_index(drop=True)
     y_train = df.iloc[:300]["y"].reset_index(drop=True)
     x_test = df.iloc[-3:][cols].reset_index(drop=True)
 
-    client = TabPfnV4Client()
+    if client is None:
+        client = TabPfnV4Client()
     t0 = pd.Timestamp.now()
     out = client.predict(x_train, y_train, x_test, task="classification")
     ts = t0.isoformat()

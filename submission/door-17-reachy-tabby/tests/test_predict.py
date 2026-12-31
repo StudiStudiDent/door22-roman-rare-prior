@@ -58,7 +58,7 @@ class FakeApi:
             assert body["fitted_train_set_id"] == "ft-1"
             return _json({"test_set_upload_id": "tsu-2", "x_test_info": _signed()})
         if str(request.url).startswith("https://upload.example"):
-            self.uploads[path] = request.content
+            self.uploads[request.url.path] = request.content
             return httpx2.Response(200, text="ok", request=request)
         if path == "/tabpfn/fit":
             assert body["task_config"]["task"] == "classification"
@@ -84,7 +84,14 @@ class FakeApi:
             payload = {"status": "completed" if done else "pending",
                        "fitted_test_set_id": "ft-2"}
             if done:
-                payload["prediction"] = [[0.9, 0.05, 0.05], [0.1, 0.8, 0.1]]
+                # n_test = Zeilen des hochgeladenen x_test (3. Upload:
+                # x_train, y_train, x_test) — sonst [2 × K] statt [3 × K].
+                x_test_bytes = self.uploads.get("/put", None)
+                n_test = 3
+                if x_test_bytes:
+                    n_test = len(pd.read_parquet(__import__("io").BytesIO(x_test_bytes)))
+                payload["prediction"] = [[0.9, 0.05, 0.05], [0.1, 0.8, 0.1]] + \
+                    [[0.1, 0.1, 0.8]] * (n_test - 2)
                 payload["metadata"] = {"classes": [0, 1, 2],
                                        "billing_model_version": "v4.1",
                                        "tabpfn_config": {"model_path": "v4_default"}}
@@ -138,7 +145,8 @@ def test_run_predict_round_trip():
     client = _client(fake)
     out = run_predict(X_TRAIN, Y_TRAIN, X_TEST, client=client)
     assert out["classes"] == [0, 1, 2]
-    assert out["probabilities"] == [[0.9, 0.05, 0.05], [0.1, 0.8, 0.1]]
+    assert out["probabilities"] == [[0.9, 0.05, 0.05], [0.1, 0.8, 0.1],
+                                    [0.1, 0.1, 0.8]]
     assert out["rows"] == {"x_train": 4, "y_train": 4, "x_test": 3}
     assert len(out["calls"]) == 7
     assert out["wall_s"] >= 0.0
@@ -161,7 +169,13 @@ def test_run_predict_task_classification():
 
 
 def test_probe_creates_report(tmp_path: Path):
-    """_probe: x_train=rows[:300], x_test=last 3 → reports/predict_probe.json."""
+    """_probe: x_train=rows[:300], x_test=last 3 → reports/predict_probe.json.
+
+    Mock-Client (FakeApi) statt Live-Client — sonst hitting der REST-API
+    (Token-Budget/Rate-Limit; Daily-Limit 429 macht den Test flaky).
+    """
+    fake = FakeApi()
+    client = _client(fake)
     # Build a small expert.parquet in tmp_path (varying features, not constant)
     data_dir = tmp_path / "data"
     data_dir.mkdir()
@@ -185,7 +199,7 @@ def test_probe_creates_report(tmp_path: Path):
     df.to_parquet(data_dir / "expert.parquet", index=False)
 
     reports_dir = tmp_path / "reports"
-    out = _probe(data_dir / "expert.parquet", reports_dir)
+    out = _probe(data_dir / "expert.parquet", reports_dir, client=client)
     assert "wall_s" in out
     assert "classes" in out
     assert "probas_shape" in out
