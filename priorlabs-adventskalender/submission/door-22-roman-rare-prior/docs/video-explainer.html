@@ -39,11 +39,20 @@ button{
 }
 button:hover{border-color:var(--blue)}
 #stage{position:fixed;inset:52px 0 44px 0;overflow:hidden}
+#stage.big{position:static;inset:auto;overflow:visible}
+#stage.big .scene{position:relative;inset:auto;display:flex;opacity:1;justify-content:flex-start}
+body.static #topbar,body.static #foot{position:static}
+body.static #topbar{border-bottom:1px solid var(--line)}
+body.static #foot{border-top:1px solid var(--line)}
 /* ---------- scenes ---------- */
 .scene{
-  position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;
-  padding:26px 7vw 40px;opacity:0;
+  position:absolute;inset:0;display:none;flex-direction:column;justify-content:flex-start;
+  padding:26px 7vw 40px;opacity:0;overflow-y:auto;overflow-x:hidden;
 }
+.scene.center{justify-content:center}
+.scene::-webkit-scrollbar{width:9px}
+.scene::-webkit-scrollbar-thumb{background:#2a3358;border-radius:5px}
+.scene::-webkit-scrollbar-track{background:transparent}
 .scene.on{display:flex;animation:fadein .45s ease forwards}
 @keyframes fadein{to{opacity:1}}
 .scene.out{animation:fadeout .3s ease forwards}
@@ -57,7 +66,7 @@ h2{font-size:clamp(22px,2.8vw,36px);font-weight:700;line-height:1.15;margin-bott
 .grid{display:grid;gap:20px;margin-top:22px;align-items:start}
 .g2{grid-template-columns:1fr 1fr}
 .g3{grid-template-columns:1.1fr .9fr}
-@media (max-width:900px){.g2,.g3{grid-template-columns:1fr}}
+@media (max-width:1080px){.g2,.g3{grid-template-columns:1fr}}
 /* ---------- panels ---------- */
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
 .panel h3{font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);margin-bottom:12px;font-weight:600}
@@ -105,7 +114,7 @@ td.zero{color:var(--dim)}
 /* footer */
 #foot{
   position:fixed;bottom:0;left:0;right:0;z-index:50;
-  display:flex;justify-content:space-between;gap:16px;align-items:center;
+  display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;
   padding:8px 18px;font-size:12px;color:var(--dim);
   border-top:1px solid var(--line);background:rgba(11,14,26,.82);backdrop-filter:blur(6px);
 }
