@@ -1,0 +1,6 @@
+# Review-P0: Root-`.gitignore` frisst ``*.gif`` / ``*.mp4`` — Reports/GIFs müssen
+# nach draußen (git), damit der Judge das Asset sieht. Negation (spätestes Muster
+# gewinnt) hebt gif/mp4 unter ``reports/`` wieder auf. ``git check-ignore`` verifiziert.
+!reports/*.gif
+!reports/*.mp4
+!reports/live_frames/*

@@ -1,0 +1,92 @@
+{
+  "wall_total": 15.653,
+  "wall_all_s": 24.967,
+  "calls_total": 6,
+  "classes_seen_pro_episode": {
+    "0": [
+      0
+    ],
+    "1": [
+      1
+    ],
+    "2": [
+      2
+    ],
+    "3": [
+      3,
+      4
+    ],
+    "4": [
+      3,
+      4
+    ],
+    "5": [
+      3,
+      4
+    ]
+  },
+  "wall_s_pro_episode": {
+    "0": 2.226,
+    "1": 3.706,
+    "2": 2.38,
+    "3": 2.249,
+    "4": 2.521,
+    "5": 2.572
+  },
+  "episodes": [
+    {
+      "idx": 0,
+      "move": "Nick",
+      "n_frames": 12,
+      "predict_calls": 1,
+      "wall_s": 2.226,
+      "gif": "live_frames/episode_0.gif"
+    },
+    {
+      "idx": 1,
+      "move": "Nick-flach",
+      "n_frames": 12,
+      "predict_calls": 1,
+      "wall_s": 3.706,
+      "gif": "live_frames/episode_1.gif"
+    },
+    {
+      "idx": 2,
+      "move": "Wink",
+      "n_frames": 12,
+      "predict_calls": 1,
+      "wall_s": 2.38,
+      "gif": "live_frames/episode_2.gif"
+    },
+    {
+      "idx": 3,
+      "move": "Neigen-l",
+      "n_frames": 12,
+      "predict_calls": 1,
+      "wall_s": 2.249,
+      "gif": "live_frames/episode_3.gif"
+    },
+    {
+      "idx": 4,
+      "move": "Neigen-r",
+      "n_frames": 12,
+      "predict_calls": 1,
+      "wall_s": 2.521,
+      "gif": "live_frames/episode_4.gif"
+    },
+    {
+      "idx": 5,
+      "move": "Pause",
+      "n_frames": 12,
+      "predict_calls": 1,
+      "wall_s": 2.572,
+      "gif": "live_frames/episode_5.gif"
+    }
+  ],
+  "combined_gif": "live_all.gif",
+  "fps": 10,
+  "seed": 42,
+  "steps_per_episode": 60,
+  "segment_hz": 20,
+  "seg_seconds": 3
+}
