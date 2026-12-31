@@ -1,0 +1,14 @@
+{
+  "rows": 360,
+  "classes": 6,
+  "class_counts": {
+    "0": 60,
+    "1": 60,
+    "2": 60,
+    "3": 60,
+    "4": 60,
+    "5": 60
+  },
+  "seed": 42,
+  "data_hash": "d8469fae09cc9e244cda98b88d147afc8515d161b4a6b6035f6de2ae4ea1fff8"
+}
