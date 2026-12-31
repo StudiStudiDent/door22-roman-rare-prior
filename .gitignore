@@ -11,3 +11,4 @@ priorlabs-adventskalender/submission/door-22-roman-rare-prior/cache/
 .pytest_cache/
 reports/_test_fixtures/
 checkpoints-smoke/
+priorlabs-adventskalender/submission/door-22-roman-rare-prior/reports/train/*reprotest*
