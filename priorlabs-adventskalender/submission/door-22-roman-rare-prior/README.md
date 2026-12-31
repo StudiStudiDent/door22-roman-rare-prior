@@ -94,7 +94,7 @@ Single pinned file: `RMDC26_ML_Data_meta.parquet` from Hugging Face `RGES-PIT/Ma
 
 ## Video
 
-**Video link:** `[VIDEO_LINK]` — owner records from the script below and fills the portal slot (plan §7, 11.–12.01.). Script (60–90 s, three scenes, with timestamps and console/replay cues): [`docs/video-script.md`](docs/video-script.md).
+**Explainer video (HTML, opens from the repo):** [`docs/video-explainer.html`](docs/video-explainer.html) — the finished 60–90 s explainer (three scenes, same numbers as below); source script with timestamps and console/replay cues: [`docs/video-script.md`](docs/video-script.md).
 
 ## Where the jury finds what
 
@@ -110,7 +110,10 @@ Single pinned file: `RMDC26_ML_Data_meta.parquet` from Hugging Face `RGES-PIT/Ma
 | Repro walkthrough | `reports/repro.md`, `Makefile`, `.env.example` |
 | Licenses & credits | `LICENSES.md` |
 | Video script / portal copy | `docs/video-script.md`, `docs/submission-copy.md` |
+| Explainer video (HTML) | `docs/video-explainer.html` |
+| Release `door-22-v1.0.0` (tagged on main, weights hashes) | [github.com/StudiStudiDent/priorlabs-adventskalender/releases/tag/door-22-v1.0.0](https://github.com/StudiStudiDent/priorlabs-adventskalender/releases/tag/door-22-v1.0.0) |
+| Submission repo | [github.com/StudiStudiDent/priorlabs-adventskalender](https://github.com/StudiStudiDent/priorlabs-adventskalender) |
 
 ## Credits
 
-RMDC26 data (CC0-1.0, RGES-PIT) · course code & cookbook (Prior Labs, pinned SHAs) · nanoTabPFN (automl, Apache-2.0) · checkpoints (own work, hashed). Full verification status, per-link HTTP checks and open items: `LICENSES.md`.
+RMDC26 data (CC0-1.0, RGES-PIT) · course code & cookbook (Prior Labs, pinned SHAs) · nanoTabPFN (automl, Apache-2.0) · checkpoints (own work, hashed). Repo: [github.com/StudiStudiDent/priorlabs-adventskalender](https://github.com/StudiStudiDent/priorlabs-adventskalender) · Release `door-22-v1.0.0`: [releases/tag/door-22-v1.0.0](https://github.com/StudiStudiDent/priorlabs-adventskalender/releases/tag/door-22-v1.0.0) · Explainer video: [`docs/video-explainer.html`](docs/video-explainer.html). Full verification status, per-link HTTP checks and open items: `LICENSES.md`.

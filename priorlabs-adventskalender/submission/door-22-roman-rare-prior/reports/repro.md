@@ -175,7 +175,7 @@ The REST client (`src/tabpfn4_rest.py`) resolves the token from env var `TABPFN_
 
 ## 7. Open Items (Owner + cross-package)
 
-- **Public repo/weights/video links:** not yet created (Owner). Placeholder rows below; check in a logged-out browser after save.
+- **Public repo/weights/video links:** live — repo [github.com/StudiStudiDent/priorlabs-adventskalender](https://github.com/StudiStudiDent/priorlabs-adventskalender), release `door-22-v1.0.0` (tag on main), weights hashes `reports/weights.sha256`, video explainer `docs/video-explainer.html`. Re-check in a logged-out browser after portal save; check weights/links resolve.
 - **TABPFN_TOKEN / REST quota:** Owner approval by 8.1.
 - **Score delta:** negative results confirmed (AP_minor delta `+0.0023`, CI `[−0.0170, +0.0203]`, P(Δ>0)=0.59). Published as-is.
 - **Portability of `make data` (voice §5, item 2):** `src/data.py` resolves the meta cache from the *cwd* (`default_meta_path`, relative `cache/hf/…`), and `fetch_meta.py` carries an absolute user path (`/Users/julius/…`) — the scratch fetch is not portable. Portable path: run `make data` from the submission dir with the pinned meta already verified, or `python -m src.data --meta <path>`; I's relativity fix (task-2) replaces the fetch. F verified: `make data` runs from any cwd as long as `--meta` (or `D22_WORKSPACE`-style cache under cwd) is given. **Marked pending on I** for the fetch leg.
@@ -183,13 +183,13 @@ The REST client (`src/tabpfn4_rest.py`) resolves the token from env var `TABPFN_
 - **Eval manifest ↔ input digests (voice §5, item 5):** the eval manifest binds system results but not yet input parquet / prediction digests. Marked pending on G (evaluate.py owner).
 - **AP tie-fix / weighted-view recompute (voice §4):** G re-computes the AP-tie numbers; F's re-abgleich above ran against the current (pre-fix) implementation — re-run `make eval` after G's fix and diff again; the diff procedure is documented in §3b.
 
-### Placeholder: public links
+### Public links (live since 2026-12-31)
 
 | Artifact | URL | Status |
 |----------|-----|--------|
-| Repo (submission) | _(Owner)_ | pending |
-| Weights release | _(Owner)_ | pending |
-| Video (60–90 s) | _(Owner)_ | pending |
+| Repo (submission) | [github.com/StudiStudiDent/priorlabs-adventskalender](https://github.com/StudiStudiDent/priorlabs-adventskalender) | live |
+| Weights release | [releases/tag/door-22-v1.0.0](https://github.com/StudiStudiDent/priorlabs-adventskalender/releases/tag/door-22-v1.0.0) (tag on main; hashes: `reports/weights.sha256`, 14 checkpoints) | live |
+| Video (60–90 s) | [docs/video-explainer.html](https://github.com/StudiStudiDent/priorlabs-adventskalender/blob/main/submission/door-22-roman-rare-prior/docs/video-explainer.html) (HTML explainer, opens from the repo; script: `docs/video-script.md`) | live |
 
 Verify each in a **logged-out browser** (incognito) after the Owner saves. Reload the Door-22 entry and confirm the links resolve.
 
