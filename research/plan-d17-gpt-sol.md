@@ -9,6 +9,8 @@
 ## 0. Verifizierter Faktenstand (31.12.2026, gemessen — nicht aus Memory)
 
 ### 0.1 MuJoCo / reachy-mini (venv: `door-17-reachy-tabby/.venv`, Python 3.12.16)
+- ⚠ **Root-`.gitignore` fressbart Assets:** `*.gif`/`*.mp4` (git check-ignore bestätigt, Review-P0) → `reports/reachy_tabby.gif` braucht `!reports/*.gif`-Negation oder `.gitignore`-Fix in `submission/door-17-reachy-tabby/`.
+- **Paket B fertig (`14a40ea`, 29 Tests):** `SimEnv` (init 0.3 s, 100 Steps ≈ 2 ms, `(360,480,3)`-Render, Seed-Determinismus); **qpos-Korrektur: Antennen = `qpos[35:37]`, `body_yaw = qpos[0]`**; Antennen-Steuerung `ctrl[7:9] = −target` (Getriebe, ~½-Δ nach 10 Ticks); Head-Pose via `get_mj_present_head_pose()` (nicht `get_current_head_pose()` — stale ohne `run()`); `mj_forward` in `__init__` nötig.
 - reachy-mini 1.16.0, tabpfn 10.5.0, mujoco 3.3.0, torch 2.16.0 (MPS ok), numpy, pandas, pyarrow, httpx2, imageio, matplotlib installiert.
 - **`MujocoBackend(headless=True)`**: init ~0,3–0,6 s. `scene.xml`: **nu=9, nq=37, timestep 0,002 s, decimation=10** (= 100-Hz-Control-Loop des Daemons). 9 Aktoren: `yaw_body`, `stewart_1..6` (Head/Kopf, `ctrl[:7]`), `right_antenna`, `left_antenna` (`ctrl[7:9]`).
 - **`run()` ist ein ENDLOSER Sim-Loop** (`while not should_stop`, Step → `time.sleep(ts − took)`), kein Einzel-Step. **Richtiges Muster:** Backend einmal initten, dann direkt `b.data.ctrl[:7] = ziel; mujoco.mj_step(b.model, b.data)` in der eigenen Schleife. `b.current_head_joint_positions` ist eine **Eigenschaft** (kein Call) — wird nur vom Daemon-Loop gepflegt; für eigene Steps: `b.data.qpos[:7]` (Head-Joints) bzw. `b.get_present_head_joint_positions()`.
@@ -34,10 +36,11 @@
 **Warum Reachy Mini statt Menagerie-Baseline:** Grand Prize = Reachy Mini Wireless; Tür-Text fordert Humanoid/Arme; der Daemon liefert fertige High-Level-API (`goto_target`, `set_target`, Head-Pose, Antennen) → weniger Sim-Zimmertrocken, mehr Show.
 
 **Architektur-Entscheidung (Kurzfassung, Details §2):**
+0. **Steuerungsvertrag (Review-P0):** TabPFN liefert `probas [n_test × K]` → **Mixer-Vertrag**: `argmax(probas)` = Move-Klasse; Probas-Max = Confidence; Mixer = „Move-Ziel + Tempo" (minjerk-Rampe). Episode = ein durchlaufender Segmentstrom; Determinismus: Seed → Frame-Index + Ziel-Pose je Frame.
 1. **Sim = MuJoCo direkt** (`MujocoBackend(headless=True)` + eigener `mj_step`-Loop @ 100 Hz), **kein Daemon-Client** (`reachy-mini-daemon --sim`) — beide laufen auf demselben Rechner; der direkte Weg ist deterministischer, testbar (Mock-Sim) und rendert offline in dieselbe Pipeline. Daemon nur als Fallback, falls `reachy-mini`-Eigenbau-Details haken (unwahrscheinlich, da bereits verifiziert).
 2. **Backend = REST** (`TabPfnV4Client`, Tür 22 vendort), weil lokales tabpfn-10.5 am License-Gate scheitert. **Vendoring nach `door-17-reachy-tabby/src/tabpfn4_rest.py`** (Kopie, keine Pfad-Importe über Submission-Grenzen hinweg — Tür-17-Repo muss standalone klonen/load).
 3. **Expert-Policy = parametrisierte `goto_target`-Moves** (minjerk-Interpolation, head-pose + antennas + body_yaw), **nicht** ein gelabeltes Dataset: Labels = Move-Klasse (int argmax-Skala, bewiesen im Prototyp). TabPFN-Klassifikation 5–8 Klassen → Probas → Mixer.
-4. **Control-Frequenz:** Expert-Data bei 20 Hz (Segments à 50 ms, wie duckpfn's 50-Hz-Feel), Sim-Render/Playback bei 100 Hz interpoliert. TabPFN-REST-Latenz ~4 s/Sample **nicht im 100-Hz-Loop**: Loop = 1 predict pro *Segment* (1 s Fenster), nicht pro Frame — ein „real work in the loop" wird sichtbar, die Latenz wird ehrlich gerendert (Overlay zeigt `predict #k, wall_s`).
+4. **Control-Frequenz:** Expert-Data bei 20 Hz (Segments à 50 ms, wie duckpfn's 50-Hz-Feel), Sim-Render/Playback bei 100 Hz interpoliert. TabPFN-REST-Latenz ~4 s/Sample **nicht im 100-Hz-Loop**: Loop = 1 predict pro *Segment* (**3-s-Fenster, Review-P0-G3: 1500/h-Limit → 1200/h bei 3 s**), nicht pro Frame — ein „real work in the loop" wird sichtbar, die Latenz wird ehrlich gerendert (Overlay zeigt `predict #k, wall_s`).
 
 ## 2. Architektur im Detail
 
@@ -154,7 +157,7 @@ submission/door-17-reachy-tabby/
 |---|---|---|---|---|
 | **G1 License-Accept** | lokales tabpfn 10.5 (v3.5) braucht Browser-Accept; T1/T2 `accepted=false` | Owner akzeptiert License auf ux.priorlabs.ai **oder** REST reicht | **REST primary** (bereits bewiesen) — Gate wird optional | Owner |
 | **G2 Daemon-Fallback** | `MujocoBackend`-Eigenbau hakt an Detail (z. B. `HeadKinematics`) | `pytest test_sim.py` grün | `reachy-mini-daemon --sim --headless` + `ReachyMini()`-SDK | Qwen |
-| **G3 Rate-Limit T1** | 60/min, 1.500/h; billed = Z×S | ≤ 20 Rest-Calls für 7 Tage bei 20-Hz-Segmenten (~1 Call/s Segment → 20/Min ≈ 1.200/h **enger als Limit!**) | Segment-Fenster 2 s (→30/min) oderBatch je Episode (1 Call/Episode); T2 ab 1.1. | Qwen |
+| **G3 Rate-Limit T1** | 60/min, 1.500/h; billed = Z×S (Review-P0: „1 s Fenster" = 3600 Calls/h → **rechnerisch über Limit**; Fit/Upload haben eigene Limits: fit 60/min+1000/h, upload 120/min+3000/h) | Segment-Fenster **2 s** (→ 1800/h < 1500? nein: 2 s = 1800/h → **3 s Fenster = 1200/h safe**); Fit/Upload nur pro Episode (Batch) | T2 ab 1.1.2027 (Reset, monatlich) | Qwen |
 | **G4 Render-Framerate** | 26,8 ms/Frame (360×480) → 100 Hz-Playback = Echtzeit knapp | Frames ≥50 bei ≤512×384 | Render-Downscale 320×240 oder Preview bei 50 Hz; MP4 via imageio-ffmpeg | Qwen |
 | **G5 T1-Budget** | Restkontingent ungewiss | `get_settings` + Probe | Segment-Fenster größer; T2 ab 1.1.2027 (Reset) | Owner/Qwen |
 | **G6 Deadline** | 7 Tage, kritischer Pfad 6 Pakete | C→G bis 5.1. | GIF früh (G mit Frame-Count-Smoke am Tag 3), Rest nach | gpt-sol |
