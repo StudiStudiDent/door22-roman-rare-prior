@@ -18,7 +18,7 @@ Holdout: 2,048 RMDC26 rows, 3 features (`tE_helio`, `piE`, `extinction_F146`), l
 | `rare3` (40/5/5) | 0.8984 | 0.0866 | 0.2962 | 0.1914 | 0.4271 | 0.3333 | 0.8086 |
 | `tabpfn4` (REST, `v4_default`)¹ | 0.9647 | 0.1873 | 0.5166 | 0.3519 | 0.5562 | 0.3435 | 0.8120 |
 
-¹ Published `make eval-rest` state (`reports/rest_status.json`): `status: ok`, wall ≈ 2.1 s total (runs measured 1.6–2.1 s), model `v4_default`. Without a token the REST client falls back to `n/a` with a reason — no silent substitution.
+¹ Published `make eval-rest` state (`reports/rest_status.json`): REST line verified at package_version **10.3.0** / model `v4_default`, status **ok** (wall ≈ 2.1 s total, runs measured 1.6–2.1 s). Without a token the REST client falls back to `n/a` with a reason — no silent substitution.
 
 **Paired delta (`rare3 − course`, seed-2402 pair, seed 2402, step 2000):**
 
