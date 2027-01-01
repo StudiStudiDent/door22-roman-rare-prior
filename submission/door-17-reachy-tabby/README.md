@@ -225,6 +225,8 @@ bash scripts/verify.sh
 2. **G3 Dynamik** (Check, Tag 2): qpos-Korrektur + Steuerungsvertrag verifiziert (`sim.py`, Review aa9b88d).
 3. **G6 Check** (Tag 5): `live_all.gif` existiert, calls_total < 40, wall_total dokumentiert ✓.
 
+**Vollstandiger Gate-Check G1–G7** (Status je Gate + Beleg + offene Items): `reports/gate_check.md`.
+
 ---
 
 ## Referenzen

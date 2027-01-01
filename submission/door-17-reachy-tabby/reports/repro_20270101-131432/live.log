@@ -1,0 +1,48 @@
+{
+  "wall_total": 13.886,
+  "wall_all_s": 20.948,
+  "calls_total": 6,
+  "classes_seen_pro_episode": {
+    "0": [
+      0
+    ],
+    "1": [
+      1
+    ],
+    "2": [
+      2
+    ],
+    "3": [
+      3
+    ],
+    "4": [
+      4
+    ],
+    "5": [
+      1,
+      3
+    ]
+  },
+  "wall_s_pro_episode": {
+    "0": 2.133,
+    "1": 2.954,
+    "2": 2.052,
+    "3": 1.93,
+    "4": 2.947,
+    "5": 1.868
+  },
+  "combined_gif": "live_all.gif",
+  "fps": 10,
+  "seed": 42,
+  "steps_per_episode": 60,
+  "segment_hz": 20,
+  "seg_seconds": 3
+}
+episode 0: Nick — 12 frames, 1 calls, 2.133 s
+episode 1: Nick-flach — 12 frames, 1 calls, 2.954 s
+episode 2: Wink — 12 frames, 1 calls, 2.052 s
+episode 3: Neigen-l — 12 frames, 1 calls, 1.93 s
+episode 4: Neigen-r — 12 frames, 1 calls, 2.947 s
+episode 5: Pause — 12 frames, 1 calls, 1.868 s
+all: /Users/julius/Documents/hobby/submission/door-17-reachy-tabby/reports/repro_20270101-131432/live_all.gif | meta: /Users/julius/Documents/hobby/submission/door-17-reachy-tabby/reports/repro_20270101-131432/loop_meta.json
+

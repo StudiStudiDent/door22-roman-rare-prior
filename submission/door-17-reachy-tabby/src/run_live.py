@@ -185,11 +185,19 @@ def run_live(reports_dir: Path | None = None,
                       np.zeros((360, 480, 3), dtype=np.uint8))
         labels.append(ep["move"])
 
-    # --- combined: Kachelung 2×3 (6 Panels)
-    combined = tile_panels(panels, cols=PANEL_COLS, rows=PANEL_ROWS, labels=labels)
+    # --- combined: Kachelung 2×3 (6 Panels) — PRO FRAME animiert
+    # (tile_panels liefert Liste pro Frame; vorher: nur panels[-1] je Episode →
+    # 1-Frame-Standbild. G4: "Frames ≥50" via Episode-GIFs; Kombi animiert jetzt
+    # 12 Frames = 6 Panels × 12 Steps.)
+    n_frames = max(len(ep["frames"]) for ep in res["episodes"]) if res["episodes"] else 0
+    comb_frames = []
+    for fi in range(n_frames):
+        cols_ = [ep["frames"][min(fi, len(ep["frames"]) - 1)] if ep["frames"] else panels[pi]
+                 for pi, ep in enumerate(res["episodes"])]
+        comb_frames.append(tile_panels(cols_, cols=PANEL_COLS, rows=PANEL_ROWS, labels=labels))
     all_path = frames_dir.parent / "live_all.gif"
     import imageio.v2 as imageio
-    imageio.mimsave(all_path, [combined], duration=1.0 / fps, loop=0)
+    imageio.mimsave(all_path, comb_frames, duration=1.0 / fps, loop=0)
 
     # --- meta
     meta = {

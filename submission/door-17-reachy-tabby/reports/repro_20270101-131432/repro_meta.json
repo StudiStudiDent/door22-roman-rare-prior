@@ -1,0 +1,28 @@
+{
+  "ts": "20270101-131432",
+  "no_live": false,
+  "steps": {
+    "venv": "requirements.txt (17 Zeilen, pip check exit 0)",
+    "probe": "predict_probe.json",
+    "live": "live_all.gif",
+    "eval": "eval_live.json",
+    "manifest": "manifest.json",
+    "sha256": "sha256.txt (14 files + sha256.txt)"
+  },
+  "artifacts": [
+    "eval.log",
+    "eval_live.json",
+    "live.log",
+    "live_all.gif",
+    "live_frames/episode_0.gif",
+    "live_frames/episode_1.gif",
+    "live_frames/episode_2.gif",
+    "live_frames/episode_3.gif",
+    "live_frames/episode_4.gif",
+    "live_frames/episode_5.gif",
+    "loop_meta.json",
+    "manifest.json",
+    "predict_probe.json",
+    "probe.log"
+  ]
+}
