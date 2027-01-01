@@ -143,7 +143,7 @@ bash scripts/verify.sh
 ### Probe (REST-Round-Trip, T1-Token)
 
 **1.1.2027, `predict_probe.json`:**
-- wall_s: **2.021 s** (n_calls = 7 HTTP-Calls; Bereich je Run 1.531–2.854 s, letzter Lauf T2)
+- wall_s: **2.541 s** (n_calls = 7 HTTP-Calls; Bereich je Run 1.531–2.854 s, letzter Lauf T1 1.1. 22:15)
 - probas_shape: `[3, 5]` (x_test = 3 Zeilen, K = 5 Klassen in Probe)
 - Checks: wall_s_under_10 ✓, shape_matches ✓, classes_int ✓
 

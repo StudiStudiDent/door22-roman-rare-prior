@@ -1,13 +1,13 @@
 # Door 17 — Evidenz
 
-Aus ``reports/*.json``, ``data/manifest.json`` und dem door17-Commit-Log generiert (``scripts/evidence.py``, Stand 2027-01-01T15:58:09Z). Fehlende Reports erscheinen als ``—`` mit Quellen-Vermerk.
+Aus ``reports/*.json``, ``data/manifest.json`` und dem door17-Commit-Log generiert (``scripts/evidence.py``, Stand 2027-01-01T21:15:20Z). Fehlende Reports erscheinen als ``—`` mit Quellen-Vermerk.
 
 | Metrik | Wert | Quelle |
 | --- | --- | --- |
-| Probe wall_s | 2.021 s | reports/predict_probe.json |
+| Probe wall_s | 2.541 s | reports/predict_probe.json |
 | Probe n_calls | 7 | reports/predict_probe.json |
 | Probe probas_shape | [3, 5] | reports/predict_probe.json |
-| Probe ts | 2027-01-01T16:55:38.869174 | reports/predict_probe.json |
+| Probe ts | 2027-01-01T22:15:05.295235 | reports/predict_probe.json |
 | Probe checks | {"wall_s_under_10": true, "shape_matches": true, "classes_int": true} | reports/predict_probe.json |
 | Loop-Demo episode.move_name | Nick | reports/loop_demo.json |
 | Loop-Demo steps | 60 | reports/loop_demo.json |
@@ -40,7 +40,9 @@ Aus ``reports/*.json``, ``data/manifest.json`` und dem door17-Commit-Log generie
 | Manifest seed | 42 | data/manifest.json |
 | Manifest data_hash | afd1d73d2ad55ae7… | data/manifest.json |
 | Manifest class_counts | {"0": 60, "1": 60, "2": 60, "3": 60, "4": 60, "5": 60} | data/manifest.json |
-| Commit | 7e2f3ca — door17: Review-Nachzug (0de65b1) — README-Ergebnisse neu aus Artefakten (1.1.2027, T2-Lauf, Walls als Range), gate_check-Stand/Messwerte, evidence.py regeneriert, .env.example + Determinismus-Hinweis | git log --grep=door17 |
+| Commit | 366d33d — door17: 3. T2-Lauf (Probe 2.021 s, Live wall_total 13.1 s, Eval-Live 9.19 s — Kerne identisch) + README/gate_check-Ranges + test_readme-Ranges mitgezogen | git log --grep=door17 |
+| Commit | 84e56ce — door17: Review-Nachzug (0de65b1) — README-Ergebnisse neu aus Artefakten (1.1.2027, T2-Lauf, Walls als Range), gate_check-Stand/Messwerte, evidence.py regeneriert, .env.example + Determinismus-Hinweis | git log --grep=door17 |
+| Commit | 09aa8ab — door17: Review-Nachzug (0de65b1) — README-Ergebnisse neu aus Artefakten (1.1.2027, T2-Lauf, Walls als Range), gate_check-Stand/Messwerte, evidence.py regeneriert, .env.example + Determinismus-Hinweis | git log --grep=door17 |
 | Commit | 0de65b1 — door17: finales Review (gpt-sol/astra) | git log --grep=door17 |
 | Commit | 8307687 — door17: G1 GRÜN — License-Accept via POST /account/license/ (v3.5), beide Tokens accepted:true; kein Browser nötig | git log --grep=door17 |
 | Commit | e95f812 — door17: G5 GRÜN — Owner-Entscheidung: keine Reserve (3-s-Fenster, keine Änderung) | git log --grep=door17 |
@@ -48,6 +50,4 @@ Aus ``reports/*.json``, ``data/manifest.json`` und dem door17-Commit-Log generie
 | Commit | 5ba9890 — door17: H-Live über Token_2 — identische Zahlen (acc 0.833, conf 0.925, hits 300/360); zweiter Token bestätigt REST-Pfad | git log --grep=door17 |
 | Commit | e84f964 — door17: G4-MP4 (live_all.mp4, 12 Frames) + imageio-ffmpeg-Pin + gate_check erledigt | git log --grep=door17 |
 | Commit | 1a71b7c — door17: G4-MP4 (live_all.mp4, 12 Frames) + imageio-ffmpeg-Pin + gate_check erledigt | git log --grep=door17 |
-| Commit | 6bd6dc3 — door17: Paket N (Repro-End-to-End) — gate_check.md (G1-G7 Status + Beleg + Offene Items), README-Link; Repro dry-run/--no-live verifiziert (130 passed) | git log --grep=door17 |
-| Commit | 7bd3fb7 — door17: Paket-K-Fix — _probe-Test mockt Client (T1-Tageslimit-429 machte Probe-Test flaky/live); FakeApi n_test aus Upload | git log --grep=door17 |
-| Evidenz-Stand | 2027-01-01T15:58:09Z | scripts/evidence.py |
+| Evidenz-Stand | 2027-01-01T21:15:20Z | scripts/evidence.py |
