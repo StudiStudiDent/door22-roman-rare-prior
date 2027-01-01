@@ -81,23 +81,23 @@ def test_readme_rate_limits():
 
 
 def test_readme_live_metrics():
-    """Live-Metriken: eval_live accuracy 0.667, wall_total ~14 s, calls_total 6."""
+    """Live-Metriken: eval_live accuracy 0.833, wall_total ~14 s, calls_total 6."""
     text = (ROOT / "README.md").read_text()
-    assert "Accuracy: **0.667**" in text, "Accuracy != 0.667"
-    assert "wall_total: **14.211 s**" in text, "wall_total != 14.211"
+    assert "Accuracy: **0.833**" in text, "Accuracy != 0.833"
+    assert "wall_total: **14.204 s**" in text, "wall_total != 14.204"
     assert "calls_total: **6**" in text, "calls_total != 6"
 
 
 def test_readme_probe_metrics():
-    """Probe-Metriken: wall_s ~1.5 s, n_calls 7."""
+    """Probe-Metriken: wall_s ~2.7 s, n_calls 7."""
     text = (ROOT / "README.md").read_text()
-    assert "wall_s: **1.531 s**" in text, "wall_s != 1.531"
+    assert "wall_s: **2.698 s**" in text, "wall_s != 2.698"
     assert "n_calls = 7" in text, "n_calls != 7"
 
 
 def test_readme_multi_episode():
-    """Multi-Episode-Run: wall_total ~15.7 s, Kachel-GIF existiert."""
+    """Multi-Episode-Run: wall_total ~13.3 s, Kachel-GIF existiert."""
     text = (ROOT / "README.md").read_text()
-    assert "wall_total: **15.653 s**" in text, "wall_total != 15.653"
+    assert "wall_total: **13.324 s**" in text, "wall_total != 13.324"
     assert "live_all.gif" in text, "live_all.gif nicht erwähnt"
     assert "Kachel 2×3" in text, "Kachel nicht 2×3"
