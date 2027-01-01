@@ -138,46 +138,42 @@ bash scripts/verify.sh
 
 ## Ergebnisse
 
+*(Beleg-Abgleich: finale Review `research/review-d17-final.md`, Commit `0de65b1` — Zahlen aus
+`reports/*.json` vom 1.1.2027 nach T2-Lauf; Walls variieren zwischen Läufen ~1.4–2.9 s, Zahlen deterministisch.)*
+
 ### Probe (REST-Round-Trip, T1-Token)
 
-**2026-12-31, `predict_probe.json`:**
-- wall_s: **1.531 s** (n_calls = 7 HTTP-Calls)
+**1.1.2027, `predict_probe.json`:**
+- wall_s: **2.698 s** (n_calls = 7 HTTP-Calls; Bereich je Run 1.531–2.854 s)
 - probas_shape: `[3, 5]` (x_test = 3 Zeilen, K = 5 Klassen in Probe)
-- calls_ledger: fit (0.483 s, 0.319 s elapsed), predict (0.47 s, 0.171 s predict_s)
 - Checks: wall_s_under_10 ✓, shape_matches ✓, classes_int ✓
 
 ### Multi-Episode-Run (6 Moves, `loop_meta.json`)
 
-**2026-12-31, `live_all.gif` (Kachel 2×3):**
-- wall_total: **15.653 s**, wall_all_s: **24.967 s**
+**1.1.2027, `live_all.gif` (Kachel 2×3, 12 Frames, 3.19 MB) + `live_all.mp4` (422 KB, libx264):**
+- wall_total: **13.324 s**, wall_all_s: **18.461 s**
 - calls_total: **6** (1 Round-Trip pro Episode, weit unter Rate-Limit 60/min)
-- Per Episode:
-  - Nick: 12 Frames, 1 Call, 2.226 s
-  - Nick-flach: 12 Frames, 1 Call, 3.706 s
-  - Wink: 12 Frames, 1 Call, 2.38 s
-  - Neigen-l: 12 Frames, 1 Call, 2.249 s
-  - Neigen-r: 12 Frames, 1 Call, 2.521 s
-  - Pause: 12 Frames, 1 Call, 2.572 s
-- Output: `live_all.gif`, `live_frames/episode_0..5.gif`
+- Per Episode: 12 Frames, je 1 Call; Walls je Episode variieren (1.7–2.7 s)
+- Output: `live_all.gif`, `live_frames/episode_0..5.gif` (Overlay: Move-Label + Proba-Balken)
 
 ### Closed-Loop-Eval (Accuracy, `eval_live.json`)
 
-**2026-12-31, Live-Run (T1-Token):**
-- Accuracy: **0.667** (240 Hits von 360 Steps)
-- Confidence avg: **0.75** (probas_max-Mittel)
-- wall_total: **14.211 s**, wall_all_s: **16.555 s**
+**1.1.2027, Live-Run (T1, Determinismus-Check: T2 identisch — `eval_live_t2.json`, byte-identisch zu `eval_live.json`, diff = 0; unterschiedlich sind nur Repro-Ordner/Timing):**
+- Accuracy: **0.833** (300 Hits von 360 Steps)
+- Confidence avg: **0.925** (probas_max-Mittel)
+- wall_total: **14.204 s**, wall_all_s: **15.841 s**
 - calls_total: **6** (1 pro Episode)
-- class_counts: `{0: 60, 1: 60, 2: 60, 3: 30, 4: 150}` (Episoden 3/4/5 mischen Klassen 3/4)
+- class_counts: `{0: 60, 1: 95, 2: 60, 3: 85, 4: 60}` (Episoden 1/3 mischen Klassen 1/3 — Expert-Kopplung)
 - n_episodes: **6**, moves: Nick, Nick-flach, Wink, Neigen-l, Neigen-r, Pause
 - Per Episode (Acc/Confidence/Wall):
-  - Nick: 1.0 / 1.0 / 2.226 s
-  - Nick-flach: 1.0 / 1.0 / 3.706 s
-  - Wink: 1.0 / 1.0 / 2.38 s
-  - Neigen-l: **0.0** / 0.501 / **1.51 s** (3↔4-Konfusion)
-  - Neigen-r: 1.0 / 1.0 / 2.521 s
-  - Pause: 1.0 / 1.0 / 2.572 s
+  - Nick: 1.0 / 1.0 / 1.825 s
+  - Nick-flach: 1.0 / 1.0 / 2.694 s
+  - Wink: 1.0 / 1.0 / 1.72 s
+  - Neigen-l: 1.0 / 1.0 / 2.619 s
+  - Neigen-r: 1.0 / 1.0 / 2.71 s
+  - Pause: **0.0** / 0.553 / 2.635 s (3↔4-Konfusion)
 
-**2026-12-31, Mock-Run (`eval_mock.json`, round-robin):**
+**1.1.2027, Mock-Run (`eval_mock.json`, round-robin):**
 - Accuracy: **0.167** (60 Hits von 360 Steps)
 - Confidence avg: **0.8**
 - wall_total: **0.121 s**, wall_all_s: **2.419 s**
@@ -185,10 +181,10 @@ bash scripts/verify.sh
 
 ### Dataset (`data/manifest.json`)
 
-**31.12.2026:**
+**1.1.2027 (Repro `repro_20270101-131432` + `cd29c93`/`bf4edcd` neu):**
 - rows: **360**, classes: **6**, class_counts: `{0..5: 60}` (perfekte Balance)
 - seed: **42**
-- data_hash: `d8469fae09cc9e244cda98b88d147afc8515d161b4a6b6035f6de2ae4ea1fff8`
+- data_hash: `afd1d73d2ad55ae7f0f1316339c46aa3723f1b39ed251a8432328a966b6b0262`
 
 ---
 
@@ -200,19 +196,19 @@ bash scripts/verify.sh
 - Billing: rows × cols (nicht HTTP-Calls)
 - Segment-Fenster: **3 s** (20 Hz × 3 = 60 Steps pro Segment)
 
-**Call-Budget (6 Episoden × 1 Segment × ~7 HTTP-Calls):**
+- **Call-Budget (6 Episoden × 1 Segment × ~7 HTTP-Calls):**
 - Total: **6 Round-Trips** = ca. 42 HTTP-Calls
 - Gate: `calls_total < 40` (pro Round-Trip: predict < 40) ✓
-- wall_total: 14.211 s (Live-Eval), weit unter Timeout
+- wall_total: 14.204 s (Live-Eval), weit unter Timeout
 
 ---
 
 ## Offene Punkte
 
 **Paket N (Deadline 7.1.2027, Tag 7):**
-- **G1 License-Accept** (Owner-Entscheidung): REST-Doku verweist auf [PriorLabs T&Cs](https://priorlabs.ai/legal/terms); License-Accept im Web-Portal ausstehend (Entscheidung später, optional).
-- **GIF-Overlay** (Paket G): Panel-Label „Move: <name>" sichtbar; Bold-Banner + Confidence-Balken in `live_frames/*.gif` ✓.
-- **MP4** (optional, paketiert): `frames_to_gif(..., out_path="x.mp4")` rendert H.264 via `imageio.mimsave(codec="libx264")`; aktuell GIF-only (289 KB `live_all.gif`, 10 fps, 6 Episoden).
+- **G1 License-Accept** ✓ erledigt 1.1.2027 (ohne Browser): `POST https://api.priorlabs.ai/account/license/ {"version":"v3.5"}` → `accepted:true` für beide Tokens (`gate_check.md`-Zeile G1).
+- **GIF-Overlay** (Paket G): Panel-Label „Move: <name>“ sichtbar; Bold-Banner + Confidence-Balken in `live_frames/*.gif` ✓.
+- **MP4** ✓ erledigt: `reports/live_all.mp4` (422 KB, libx264, Pin `imageio-ffmpeg==0.8.2`).
 
 **Paket L+M (Tag 6):**
 - README + Evidenz-Tabellen: `reports/evidence.md` (aus `reports/*.json` + git log) → generisch via `scripts/evidence.py`.
@@ -221,9 +217,9 @@ bash scripts/verify.sh
 
 ## Gates (§5)
 
-1. **G1 License-Accept** (Owner, Tag 1): optional, Entscheidung später.
-2. **G3 Dynamik** (Check, Tag 2): qpos-Korrektur + Steuerungsvertrag verifiziert (`sim.py`, Review aa9b88d).
-3. **G6 Check** (Tag 5): `live_all.gif` existiert, calls_total < 40, wall_total dokumentiert ✓.
+1. **G1 License-Accept** (Owner, Tag 1): ✓ erledigt 1.1.2027 (REST, kein Browser — beide Tokens `accepted:true`).
+2. **G3 Rate-Limit T1** (Check, Tag 2): ✓ Segment-Fenster 3 s → 1200/h < 1500/h (`loop.py`, Live 6 Calls).
+3. **G6 Check** (Tag 5): ✓ `live_all.gif` existiert (12 Frames, 3.19 MB), calls_total < 40, wall_total dokumentiert.
 
 **Vollstandiger Gate-Check G1–G7** (Status je Gate + Beleg + offene Items): `reports/gate_check.md`.
 

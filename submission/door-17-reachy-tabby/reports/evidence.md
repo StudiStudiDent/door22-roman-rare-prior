@@ -1,20 +1,22 @@
 # Door 17 — Evidenz
 
-Aus ``reports/*.json``, ``data/manifest.json`` und dem door17-Commit-Log generiert (``scripts/evidence.py``, Stand 2027-01-01T12:16:04Z). Fehlende Reports erscheinen als ``—`` mit Quellen-Vermerk.
+Aus ``reports/*.json``, ``data/manifest.json`` und dem door17-Commit-Log generiert (``scripts/evidence.py``, Stand 2027-01-01T14:43:26Z — Zahlen aus den Artefakten nach T2-Lauf; deterministische Kerne: acc/conf/hits/calls/manifest; Walls variieren je Run, Range s. README).
+
+Hinweis: ``eval_live.json`` (T2-Lauf, ``3329006``) und ``eval_live_t2.json`` (``5ba9890``) sind **byte-identisch** (diff = 0): derselbe Determinismus-Check mit Token T2 — gleiche Zahlen wie T1, unterschiedlicher Repro-Ordner/Timing.
 
 | Metrik | Wert | Quelle |
 | --- | --- | --- |
-| Probe wall_s | 2.822 s | reports/predict_probe.json |
+| Probe wall_s | 2.698 s | reports/predict_probe.json |
 | Probe n_calls | 7 | reports/predict_probe.json |
 | Probe probas_shape | [3, 5] | reports/predict_probe.json |
-| Probe ts | 2027-01-01T13:07:25.642395 | reports/predict_probe.json |
+| Probe ts | 2027-01-01T13:25:11.905312 | reports/predict_probe.json |
 | Probe checks | {"wall_s_under_10": true, "shape_matches": true, "classes_int": true} | reports/predict_probe.json |
 | Loop-Demo episode.move_name | Nick | reports/loop_demo.json |
 | Loop-Demo steps | 60 | reports/loop_demo.json |
 | Loop-Demo wall_s | 1.544 s | reports/loop_demo.json |
 | Loop-Demo probas_max (max) | 1.000 | reports/loop_demo.json |
-| Multi-Run wall_total | 15.505 s | reports/loop_meta.json |
-| Multi-Run wall_all_s | 20.612 s | reports/loop_meta.json |
+| Multi-Run wall_total | 13.324 s | reports/loop_meta.json |
+| Multi-Run wall_all_s | 18.461 s | reports/loop_meta.json |
 | Multi-Run calls_total | 6 | reports/loop_meta.json |
 | Multi-Run episodes | 6 | reports/loop_meta.json |
 | Multi-Run combined_gif | live_all.gif | reports/loop_meta.json |
@@ -26,8 +28,8 @@ Aus ``reports/*.json``, ``data/manifest.json`` und dem door17-Commit-Log generie
 | Eval-Live hits_total | 300 | reports/eval_live.json |
 | Eval-Live steps_total | 360 | reports/eval_live.json |
 | Eval-Live confidence_avg | 0.925 | reports/eval_live.json |
-| Eval-Live wall_total | 14.520 s | reports/eval_live.json |
-| Eval-Live wall_all_s | 16.394 s | reports/eval_live.json |
+| Eval-Live wall_total | 14.204 s | reports/eval_live.json |
+| Eval-Live wall_all_s | 15.841 s | reports/eval_live.json |
 | Eval-Live calls_total | 6 | reports/eval_live.json |
 | Eval-Live n_episodes | 6 | reports/eval_live.json |
 | Eval-Live class_counts | {"0": 60, "1": 95, "2": 60, "3": 85, "4": 60} | reports/eval_live.json |
@@ -40,14 +42,14 @@ Aus ``reports/*.json``, ``data/manifest.json`` und dem door17-Commit-Log generie
 | Manifest seed | 42 | data/manifest.json |
 | Manifest data_hash | afd1d73d2ad55ae7… | data/manifest.json |
 | Manifest class_counts | {"0": 60, "1": 60, "2": 60, "3": 60, "4": 60, "5": 60} | data/manifest.json |
-| Commit | 0dfb924 — door17: Paket N (Repro-End-to-End) — gate_check.md (G1-G7 Status + Beleg + Offene Items), README-Link; Repro dry-run/--no-live verifiziert (130 passed) | git log --grep=door17 |
+| Commit | 0de65b1 — door17: finales Review (gpt-sol/astra) | git log --grep=door17 |
+| Commit | 8307687 — door17: G1 GRÜN — License-Accept via POST /account/license/ (v3.5), beide Tokens accepted:true; kein Browser nötig | git log --grep=door17 |
+| Commit | e95f812 — door17: G5 GRÜN — Owner-Entscheidung: keine Reserve (3-s-Fenster, keine Änderung) | git log --grep=door17 |
+| Commit | 3329006 — door17: T2-Live-Belege (GIFs neu, loop_meta, eval_live.json = T2-Lauf) | git log --grep=door17 |
+| Commit | 5ba9890 — door17: H-Live über Token_2 — identische Zahlen (acc 0.833, conf 0.925, hits 300/360); zweiter Token bestätigt REST-Pfad | git log --grep=door17 |
+| Commit | e84f964 — door17: G4-MP4 (live_all.mp4, 12 Frames) + imageio-ffmpeg-Pin + gate_check erledigt | git log --grep=door17 |
+| Commit | 1a71b7c — door17: G4-MP4 (live_all.mp4, 12 Frames) + imageio-ffmpeg-Pin + gate_check erledigt | git log --grep=door17 |
+| Commit | 6bd6dc3 — door17: Paket N (Repro-End-to-End) — gate_check.md (G1-G7 Status + Beleg + Offene Items), README-Link; Repro dry-run/--no-live verifiziert (130 passed) | git log --grep=door17 |
 | Commit | 7bd3fb7 — door17: Paket-K-Fix — _probe-Test mockt Client (T1-Tageslimit-429 machte Probe-Test flaky/live); FakeApi n_test aus Upload | git log --grep=door17 |
 | Commit | 152f135 — door17: live_all.gif neu (Neigen-l/r sichtbar) + loop_meta | git log --grep=door17 |
-| Commit | bf4edcd — door17: expert.parquet neu gebaut (data_hash-Change, Moves unterscheidbar) | git log --grep=door17 |
-| Commit | cd29c93 — door17: Neigen-l/r/Pause-Identitaet behoben (pose_to_head_joints x/y-Kopplung + make_episode head_yaw) — Moves jetzt visuell unterscheidbar | git log --grep=door17 |
-| Commit | c6136ee — door17: Paket L (README) + M (Evidenz) | git log --grep=door17 |
-| Commit | 5366570 — door17: Paket K (Verifikation + Repro) | git log --grep=door17 |
-| Commit | f818ac1 — door17: Paket H (Closed-Loop-Eval) | git log --grep=door17 |
-| Commit | ba94821 — door17: Paket E (REST-Probe) + F (Loop-Runner) | git log --grep=door17 |
-| Commit | 95478c0 — door17: Paket C (Expert-Policy) + D (Dataset+Manifest) | git log --grep=door17 |
-| Evidenz-Stand | 2027-01-01T12:16:04Z | scripts/evidence.py |
+| Evidenz-Stand | 2027-01-01T14:43:26Z | scripts/evidence.py |
