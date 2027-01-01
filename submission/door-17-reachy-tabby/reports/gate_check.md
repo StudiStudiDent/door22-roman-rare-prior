@@ -1,6 +1,6 @@
 # Door 17 — Gate-Check (Plan §5, G1–G7)
 
-Stand: **2027-01-01** (finales Review `0de65b1`; HEAD `8307687` + Review). Zahlen: Repro `repro_20270101-131432` + T2-Lauf (Determinismus identisch zu T1). Walls variieren zwischen Läufen (Range s. Spalten) — deterministisch: acc/conf/hits/calls/manifest.
+Stand: **2027-01-01** (finales Review `0de65b1`; HEAD `09aa8ab`; + 3. T2-Lauf 16:55). Zahlen: Repro `repro_20270101-131432` + T2-Läufe (Determinismus identisch zu T1, jetzt 3×). Walls variieren zwischen Läufen (Range s. Spalten) — deterministisch: acc/conf/hits/calls/manifest.
 Tests: **130 passed, 2 skipped** (`pytest tests/ -q`, `scripts/verify.sh` → OK).
 
 | Gate | Schwelle (Plan §5) | Status | Beleg |
@@ -22,9 +22,9 @@ Tests: **130 passed, 2 skipped** (`pytest tests/ -q`, `scripts/verify.sh` → OK
 
 ## Messwerte (1.1.2027, nach T1-Reset — Repro-End-to-End `repro_20270101-131432`)
 
-- Probe: wall_s **2.698 s** (Range je Run 1.531–2.854 s), shape **[3, 5]**, calls **7**, checks all `true`.
-- Live-Run: wall_total **13.324 s** (Range je Run 13.886–15.653 s), calls_total **6**, episodes **6**.
-- Eval-Live: accuracy **0.833**, confidence_avg **0.925**, wall_total **14.204 s**, calls_total **6** (T1 == T2, Determinismus-Check).
+- Probe: wall_s **2.021 s** (Range je Run 1.531–2.854 s), shape **[3, 5]**, calls **7**, checks all `true` (letzter Lauf T2).
+- Live-Run: wall_total **13.1 s** (Range je Run 13.100–15.653 s), calls_total **6**, episodes **6**.
+- Eval-Live: accuracy **0.833**, confidence_avg **0.925**, wall_total **9.19 s** (Range je Run 9.19–14.52 s), calls_total **6** (T1 == T2, Determinismus-Check; jetzt 3× T2).
 - Eval-Mock: accuracy **0.167** (round-robin-Referenz), calls_total **6**.
 - Manifest: rows **360**, classes **6**, seed **42**, data_hash `afd1d73d2ad55ae7f0f1316339c46aa3723f1b39ed251a8432328a966b6b0262`.
 - SimEnv: init **0.291 s**, render (360,480,3) uint8.

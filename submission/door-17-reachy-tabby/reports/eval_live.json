@@ -70,7 +70,7 @@
       "hits": 60,
       "accuracy": 1.0,
       "confidence_avg": 1.0,
-      "wall_s": 1.825,
+      "wall_s": 1.69,
       "predict_calls": 1
     },
     {
@@ -143,7 +143,7 @@
       "hits": 60,
       "accuracy": 1.0,
       "confidence_avg": 1.0,
-      "wall_s": 2.694,
+      "wall_s": 1.453,
       "predict_calls": 1
     },
     {
@@ -216,7 +216,7 @@
       "hits": 60,
       "accuracy": 1.0,
       "confidence_avg": 1.0,
-      "wall_s": 1.72,
+      "wall_s": 1.452,
       "predict_calls": 1
     },
     {
@@ -289,7 +289,7 @@
       "hits": 60,
       "accuracy": 1.0,
       "confidence_avg": 1.0,
-      "wall_s": 2.619,
+      "wall_s": 1.525,
       "predict_calls": 1
     },
     {
@@ -362,7 +362,7 @@
       "hits": 60,
       "accuracy": 1.0,
       "confidence_avg": 1.0,
-      "wall_s": 2.71,
+      "wall_s": 1.495,
       "predict_calls": 1
     },
     {
@@ -435,7 +435,7 @@
       "hits": 0,
       "accuracy": 0.0,
       "confidence_avg": 0.553,
-      "wall_s": 2.635,
+      "wall_s": 1.575,
       "predict_calls": 1
     }
   ],
@@ -443,7 +443,7 @@
   "hits_total": 300,
   "steps_total": 360,
   "confidence_avg": 0.925,
-  "wall_total": 14.204,
+  "wall_total": 9.19,
   "calls_total": 6,
   "class_counts": {
     "0": 60,
@@ -453,5 +453,5 @@
     "4": 60
   },
   "n_episodes": 6,
-  "wall_all_s": 15.841
+  "wall_all_s": 10.817
 }

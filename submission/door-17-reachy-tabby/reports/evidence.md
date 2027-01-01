@@ -1,22 +1,20 @@
 # Door 17 — Evidenz
 
-Aus ``reports/*.json``, ``data/manifest.json`` und dem door17-Commit-Log generiert (``scripts/evidence.py``, Stand 2027-01-01T14:43:26Z — Zahlen aus den Artefakten nach T2-Lauf; deterministische Kerne: acc/conf/hits/calls/manifest; Walls variieren je Run, Range s. README).
-
-Hinweis: ``eval_live.json`` (T2-Lauf, ``3329006``) und ``eval_live_t2.json`` (``5ba9890``) sind **byte-identisch** (diff = 0): derselbe Determinismus-Check mit Token T2 — gleiche Zahlen wie T1, unterschiedlicher Repro-Ordner/Timing.
+Aus ``reports/*.json``, ``data/manifest.json`` und dem door17-Commit-Log generiert (``scripts/evidence.py``, Stand 2027-01-01T15:58:09Z). Fehlende Reports erscheinen als ``—`` mit Quellen-Vermerk.
 
 | Metrik | Wert | Quelle |
 | --- | --- | --- |
-| Probe wall_s | 2.698 s | reports/predict_probe.json |
+| Probe wall_s | 2.021 s | reports/predict_probe.json |
 | Probe n_calls | 7 | reports/predict_probe.json |
 | Probe probas_shape | [3, 5] | reports/predict_probe.json |
-| Probe ts | 2027-01-01T13:25:11.905312 | reports/predict_probe.json |
+| Probe ts | 2027-01-01T16:55:38.869174 | reports/predict_probe.json |
 | Probe checks | {"wall_s_under_10": true, "shape_matches": true, "classes_int": true} | reports/predict_probe.json |
 | Loop-Demo episode.move_name | Nick | reports/loop_demo.json |
 | Loop-Demo steps | 60 | reports/loop_demo.json |
 | Loop-Demo wall_s | 1.544 s | reports/loop_demo.json |
 | Loop-Demo probas_max (max) | 1.000 | reports/loop_demo.json |
-| Multi-Run wall_total | 13.324 s | reports/loop_meta.json |
-| Multi-Run wall_all_s | 18.461 s | reports/loop_meta.json |
+| Multi-Run wall_total | 13.100 s | reports/loop_meta.json |
+| Multi-Run wall_all_s | 18.068 s | reports/loop_meta.json |
 | Multi-Run calls_total | 6 | reports/loop_meta.json |
 | Multi-Run episodes | 6 | reports/loop_meta.json |
 | Multi-Run combined_gif | live_all.gif | reports/loop_meta.json |
@@ -28,8 +26,8 @@ Hinweis: ``eval_live.json`` (T2-Lauf, ``3329006``) und ``eval_live_t2.json`` (``
 | Eval-Live hits_total | 300 | reports/eval_live.json |
 | Eval-Live steps_total | 360 | reports/eval_live.json |
 | Eval-Live confidence_avg | 0.925 | reports/eval_live.json |
-| Eval-Live wall_total | 14.204 s | reports/eval_live.json |
-| Eval-Live wall_all_s | 15.841 s | reports/eval_live.json |
+| Eval-Live wall_total | 9.190 s | reports/eval_live.json |
+| Eval-Live wall_all_s | 10.817 s | reports/eval_live.json |
 | Eval-Live calls_total | 6 | reports/eval_live.json |
 | Eval-Live n_episodes | 6 | reports/eval_live.json |
 | Eval-Live class_counts | {"0": 60, "1": 95, "2": 60, "3": 85, "4": 60} | reports/eval_live.json |
@@ -42,6 +40,7 @@ Hinweis: ``eval_live.json`` (T2-Lauf, ``3329006``) und ``eval_live_t2.json`` (``
 | Manifest seed | 42 | data/manifest.json |
 | Manifest data_hash | afd1d73d2ad55ae7… | data/manifest.json |
 | Manifest class_counts | {"0": 60, "1": 60, "2": 60, "3": 60, "4": 60, "5": 60} | data/manifest.json |
+| Commit | 7e2f3ca — door17: Review-Nachzug (0de65b1) — README-Ergebnisse neu aus Artefakten (1.1.2027, T2-Lauf, Walls als Range), gate_check-Stand/Messwerte, evidence.py regeneriert, .env.example + Determinismus-Hinweis | git log --grep=door17 |
 | Commit | 0de65b1 — door17: finales Review (gpt-sol/astra) | git log --grep=door17 |
 | Commit | 8307687 — door17: G1 GRÜN — License-Accept via POST /account/license/ (v3.5), beide Tokens accepted:true; kein Browser nötig | git log --grep=door17 |
 | Commit | e95f812 — door17: G5 GRÜN — Owner-Entscheidung: keine Reserve (3-s-Fenster, keine Änderung) | git log --grep=door17 |
@@ -51,5 +50,4 @@ Hinweis: ``eval_live.json`` (T2-Lauf, ``3329006``) und ``eval_live_t2.json`` (``
 | Commit | 1a71b7c — door17: G4-MP4 (live_all.mp4, 12 Frames) + imageio-ffmpeg-Pin + gate_check erledigt | git log --grep=door17 |
 | Commit | 6bd6dc3 — door17: Paket N (Repro-End-to-End) — gate_check.md (G1-G7 Status + Beleg + Offene Items), README-Link; Repro dry-run/--no-live verifiziert (130 passed) | git log --grep=door17 |
 | Commit | 7bd3fb7 — door17: Paket-K-Fix — _probe-Test mockt Client (T1-Tageslimit-429 machte Probe-Test flaky/live); FakeApi n_test aus Upload | git log --grep=door17 |
-| Commit | 152f135 — door17: live_all.gif neu (Neigen-l/r sichtbar) + loop_meta | git log --grep=door17 |
-| Evidenz-Stand | 2027-01-01T14:43:26Z | scripts/evidence.py |
+| Evidenz-Stand | 2027-01-01T15:58:09Z | scripts/evidence.py |

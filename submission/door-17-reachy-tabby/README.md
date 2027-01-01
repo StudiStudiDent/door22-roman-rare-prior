@@ -138,20 +138,19 @@ bash scripts/verify.sh
 
 ## Ergebnisse
 
-*(Beleg-Abgleich: finale Review `research/review-d17-final.md`, Commit `0de65b1` — Zahlen aus
-`reports/*.json` vom 1.1.2027 nach T2-Lauf; Walls variieren zwischen Läufen ~1.4–2.9 s, Zahlen deterministisch.)*
+*(Beleg-Abgleich: finales Review `research/review-d17-final.md` (`0de65b1`) — Zahlen aus `reports/*.json` vom 1.1.2027, 3. T2-Lauf; Walls variieren zwischen Läufen (Range s. Blöcken), Zahlen deterministisch.)*
 
 ### Probe (REST-Round-Trip, T1-Token)
 
 **1.1.2027, `predict_probe.json`:**
-- wall_s: **2.698 s** (n_calls = 7 HTTP-Calls; Bereich je Run 1.531–2.854 s)
+- wall_s: **2.021 s** (n_calls = 7 HTTP-Calls; Bereich je Run 1.531–2.854 s, letzter Lauf T2)
 - probas_shape: `[3, 5]` (x_test = 3 Zeilen, K = 5 Klassen in Probe)
 - Checks: wall_s_under_10 ✓, shape_matches ✓, classes_int ✓
 
 ### Multi-Episode-Run (6 Moves, `loop_meta.json`)
 
 **1.1.2027, `live_all.gif` (Kachel 2×3, 12 Frames, 3.19 MB) + `live_all.mp4` (422 KB, libx264):**
-- wall_total: **13.324 s**, wall_all_s: **18.461 s**
+- wall_total: **13.1 s**, wall_all_s: **18.068 s**
 - calls_total: **6** (1 Round-Trip pro Episode, weit unter Rate-Limit 60/min)
 - Per Episode: 12 Frames, je 1 Call; Walls je Episode variieren (1.7–2.7 s)
 - Output: `live_all.gif`, `live_frames/episode_0..5.gif` (Overlay: Move-Label + Proba-Balken)
@@ -161,7 +160,7 @@ bash scripts/verify.sh
 **1.1.2027, Live-Run (T1, Determinismus-Check: T2 identisch — `eval_live_t2.json`, byte-identisch zu `eval_live.json`, diff = 0; unterschiedlich sind nur Repro-Ordner/Timing):**
 - Accuracy: **0.833** (300 Hits von 360 Steps)
 - Confidence avg: **0.925** (probas_max-Mittel)
-- wall_total: **14.204 s**, wall_all_s: **15.841 s**
+- wall_total: **9.19 s**, wall_all_s: **10.817 s**
 - calls_total: **6** (1 pro Episode)
 - class_counts: `{0: 60, 1: 95, 2: 60, 3: 85, 4: 60}` (Episoden 1/3 mischen Klassen 1/3 — Expert-Kopplung)
 - n_episodes: **6**, moves: Nick, Nick-flach, Wink, Neigen-l, Neigen-r, Pause
@@ -199,7 +198,7 @@ bash scripts/verify.sh
 - **Call-Budget (6 Episoden × 1 Segment × ~7 HTTP-Calls):**
 - Total: **6 Round-Trips** = ca. 42 HTTP-Calls
 - Gate: `calls_total < 40` (pro Round-Trip: predict < 40) ✓
-- wall_total: 14.204 s (Live-Eval), weit unter Timeout
+- wall_total: 9.19 s (Live-Eval, letzter T2-Lauf), weit unter Timeout
 
 ---
 
