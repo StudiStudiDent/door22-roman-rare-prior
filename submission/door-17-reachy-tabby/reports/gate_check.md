@@ -16,7 +16,7 @@ Tests: **130 passed, 2 skipped** (`pytest tests/ -q`, `scripts/verify.sh` → OK
 ## Offene Items
 
 1. **G1** — Owner: License-Accept auf ux.priorlabs.ai (optional; nur wenn REST-Limit/Tageslimit beim Judge durchrutscht). T1-Tageslimit 5 M tokens: Reset 1.1. 00:00 UTC ✓; Tagesverbrauch live: Probe 1× + Eval 1× + Smoke — weit unter Limit.
-2. **G4** — MP4-Asset optional (`live_all.mp4` via imageio-ffmpeg; GIF reicht als Judge-Asset).
+| **G4** — MP4-Asset optional (`live_all.mp4` via imageio-ffmpeg; GIF reicht als Judge-Asset). → **erledigt** (`reports/live_all.mp4`, 12 Frames, 422 KB, libx264, Pin `imageio-ffmpeg==0.8.2`).
 3. **G5** — Budget-Reserve-Entscheidung (Owner): Segment-Fenster 3 s hält 1200/h < 1500/h; keine Änderung nötig.
 4. **G7-Feinschliff** — ✓ erledigt 1.1.2027: `scripts/repro.py` ohne Flags komplett durchgezogen → `reports/repro_20270101-131432/` (probe wall_s 2.641 s checks all true, live wall_total 13.886 s calls 6, eval acc **0.833** conf **0.925** calls 6, sha256.txt 14 Zeilen). Rest: einmal gegen frischen Clone mit frischem Token (Judge-Pfad).
 

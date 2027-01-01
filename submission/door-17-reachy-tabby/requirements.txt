@@ -14,4 +14,5 @@ numpy==2.6.0
 ImageIO==2.39.0
 pillow==13.0.0
 matplotlib==3.11.2
+imageio-ffmpeg==0.8.2
 pytest==9.2.0
