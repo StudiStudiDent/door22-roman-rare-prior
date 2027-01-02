@@ -22,7 +22,7 @@ Tests: **130 passed, 2 skipped** (`pytest tests/ -q`, `scripts/verify.sh` → OK
 
 ## Messwerte (1.1.2027, nach T1-Reset — Repro-End-to-End `repro_20270101-131432`)
 
-- Probe: wall_s **2.541 s** (Range je Run 1.531–2.854 s), shape **[3, 5]**, calls **7**, checks all `true` (T1, 1.1. 22:15; Tageslimit-Check ok).
+- Probe: wall_s **2.164 s** (Range je Run 1.531–2.854 s), shape **[3, 5]**, calls **7**, checks all `true` (T1, 2.1. 10:29; Tageslimit-Check ok, kein 429).
 - Live-Run: wall_total **13.1 s** (Range je Run 13.100–15.653 s), calls_total **6**, episodes **6**.
 - Eval-Live: accuracy **0.833**, confidence_avg **0.925**, wall_total **9.19 s** (Range je Run 9.19–14.52 s), calls_total **6** (T1 == T2, Determinismus-Check; jetzt 3× T2).
 - Eval-Mock: accuracy **0.167** (round-robin-Referenz), calls_total **6**.

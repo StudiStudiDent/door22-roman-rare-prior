@@ -91,7 +91,7 @@ def test_readme_live_metrics():
 def test_readme_probe_metrics():
     """Probe-Metriken: wall_s in README-Range (letzter Lauf 2.541 s, T1), n_calls 7."""
     text = (ROOT / "README.md").read_text()
-    assert "wall_s: **2.541 s**" in text, "wall_s != 2.541"
+    assert "wall_s: **2.164 s**" in text, "wall_s != 2.164"
     assert "n_calls = 7" in text, "n_calls != 7"
 
 
