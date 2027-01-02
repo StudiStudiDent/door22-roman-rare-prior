@@ -1,5 +1,5 @@
 {
-  "wall_s": 2.541,
+  "wall_s": 2.164,
   "classes": [
     0,
     1,
@@ -15,7 +15,7 @@
   "calls_ledger": [
     {
       "call": "prepare_train_set_upload",
-      "latency_s": 0.2,
+      "latency_s": 0.212,
       "status": 200,
       "bytes": {
         "x_train": 31015,
@@ -24,56 +24,56 @@
     },
     {
       "call": "upload_x_train",
-      "latency_s": 0.214,
+      "latency_s": 0.17,
       "status": 200,
       "bytes": 31015
     },
     {
       "call": "upload_y_train",
-      "latency_s": 0.09,
+      "latency_s": 0.079,
       "status": 200,
       "bytes": 1162
     },
     {
       "call": "fit",
-      "latency_s": 1.01,
+      "latency_s": 0.975,
       "status": 200,
       "polls": "get_fit_status",
       "result_status": "completed",
       "fit_timings": {
-        "elapsed_s": 0.768,
-        "queue_wait_s": 0.618,
-        "train_set_transform_s": 0.15,
+        "elapsed_s": 0.701,
+        "queue_wait_s": 0.518,
+        "train_set_transform_s": 0.183,
         "fit_s": 0.0
       }
     },
     {
       "call": "prepare_test_set_upload",
-      "latency_s": 0.133,
+      "latency_s": 0.105,
       "status": 200,
       "bytes": 5990
     },
     {
       "call": "upload_x_test",
-      "latency_s": 0.087,
+      "latency_s": 0.08,
       "status": 200,
       "bytes": 5990
     },
     {
       "call": "predict",
-      "latency_s": 0.806,
+      "latency_s": 0.544,
       "status": 200,
       "polls": "get_predict_result",
       "result_status": null,
       "predict_timings": {
-        "test_set_transform_queue_wait_s": 0.283,
-        "test_set_transform_s": 0.109,
+        "test_set_transform_queue_wait_s": 0.089,
+        "test_set_transform_s": 0.077,
         "predict_queue_wait_s": 0.0,
-        "predict_s": 0.207
+        "predict_s": 0.223
       }
     }
   ],
-  "ts": "2027-01-01T22:15:05.295235",
+  "ts": "2027-01-02T10:29:09.040440",
   "rows": {
     "x_train": 300,
     "y_train": 300,
