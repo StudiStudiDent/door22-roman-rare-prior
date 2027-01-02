@@ -151,7 +151,7 @@ def _make_mock_client() -> TabPfnV4Client:
 
 def _make_live_client() -> TabPfnV4Client:
     """Live-Client (T1-Token aus .env oder ENV)."""
-    return TabPfnV4Client()
+    return TabPfnV4Client(fallback_token=True)
 
 
 def run_eval(episodes: list[dict], mock: bool = False,

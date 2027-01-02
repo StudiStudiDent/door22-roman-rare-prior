@@ -53,28 +53,52 @@ class RestError(RuntimeError):
     """Raised when the API answers non-2xx or a status poll fails."""
 
 
-def load_token(env_path: Path | None = None) -> str:
+def load_token(env_path: Path | None = None, key: str = "TABPFN_TOKEN") -> str:
     """Resolve the bearer token from env or the ``.env`` fallback.
 
     Explicit ``env_path`` wins outright; the default candidates are tried
-    when it is ``None``. Quotes around the value are stripped.
+    when it is ``None``. Quotes around the value are stripped. ``key``
+    selects the env/.env variable (``TABPFN_TOKEN`` oder ``TABPFN_TOKEN_2``).
     """
     import os
 
     if env_path is not None:
         paths = (env_path,)
     else:
-        tok = os.environ.get("TABPFN_TOKEN")
+        tok = os.environ.get(key)
         if tok:
             return tok.strip()
         paths = ENV_CANDIDATES
     for path in paths:
         if path and path.exists():
             for line in path.read_text().splitlines():
-                key, _, value = line.partition("=")
-                if key.strip() == "TABPFN_TOKEN":
+                k, _, value = line.partition("=")
+                if k.strip() == key:
                     return value.strip().strip("\"'")
-    raise RestError("TABPFN_TOKEN not found (env or .env)")
+    raise RestError(f"{key} not found (env or .env)")
+
+
+def load_token_fallback() -> str:
+    """``TABPFN_TOKEN``, sonst ``TABPFN_TOKEN_2`` (env, dann ``.env``).
+
+    Review-P2: T2-Fallback als Code-Pfad statt nur dokumentiertem
+    Env-Override. Reihenfolge: erst Env-Vars, dann ``.env``-Kandidaten.
+    """
+    import os
+
+    for key in ("TABPFN_TOKEN", "TABPFN_TOKEN_2"):
+        tok = os.environ.get(key)
+        if tok:
+            return tok.strip()
+    for path in ENV_CANDIDATES:
+        if path.exists():
+            lines = path.read_text().splitlines()
+            for key in ("TABPFN_TOKEN", "TABPFN_TOKEN_2"):
+                for line in lines:
+                    k, _, value = line.partition("=")
+                    if k.strip() == key:
+                        return value.strip().strip("\"'")
+    raise RestError("TABPFN_TOKEN / TABPFN_TOKEN_2 not found (env or .env)")
 
 
 def parquet_bytes(df) -> bytes:
@@ -134,19 +158,26 @@ def _wait_for_result(client, result, route, id_field, timeout_s=None, poll_inter
 
 
 class TabPfnV4Client:
-    """Sync TabPFN v4 client: upload -> fit -> predict -> probabilities."""
+    """Sync TabPFN v4 client: upload -> fit -> predict -> probabilities.
+
+    ``fallback_token=True`` löst bei nicht vorhandenen ``TABPFN_TOKEN``
+    automatisch auf ``TABPFN_TOKEN_2`` aus (env, dann ``.env``) — der
+    T2-Fallback-Pfad für den Judge-Tag (Review-P2).
+    """
 
     def __init__(self, client: httpx2.Client | None = None, token: str | None = None,
                  base_url: str = BASE_URL, model_path: str = "v4_default",
-                 poll_timeout_s: float = 1800.0, poll_interval_s: float | None = None):
+                 poll_timeout_s: float = 1800.0, poll_interval_s: float | None = None,
+                 fallback_token: bool = False):
         self.client = client or httpx2.Client(
             base_url=base_url,
-            headers={"Authorization": f"Bearer {token or load_token()}"},
+            headers={"Authorization": f"Bearer {token or (load_token_fallback() if fallback_token else load_token())}"},
             timeout=DEFAULT_TIMEOUT,
         )
         self.model_path = model_path
         self.poll_timeout_s = poll_timeout_s
         self.poll_interval_s = poll_interval_s
+        self.fallback_token = fallback_token
 
     # -- helpers -----------------------------------------------------------
 

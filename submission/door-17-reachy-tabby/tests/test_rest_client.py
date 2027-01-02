@@ -22,6 +22,7 @@ from src.tabpfn4_rest import (
     TabPfnV4Client,
     data_hash,
     load_token,
+    load_token_fallback,
     parquet_bytes,
 )
 
@@ -183,6 +184,41 @@ def test_load_token_missing(monkeypatch, tmp_path):
     monkeypatch.delenv("TABPFN_TOKEN", raising=False)
     with pytest.raises(RestError, match="not found"):
         load_token(env_path=tmp_path / "absent.env")
+
+
+def test_load_token_fallback_t2_env(monkeypatch):
+    """T2-Fallback: ohne T1-Env-Var gewinnt TABPFN_TOKEN_2 aus dem Env."""
+    monkeypatch.delenv("TABPFN_TOKEN", raising=False)
+    monkeypatch.setenv("TABPFN_TOKEN_2", "t2-from-env")
+    assert load_token_fallback() == "t2-from-env"
+
+
+def test_load_token_fallback_t2_dotenv(monkeypatch, tmp_path):
+    """T2-Fallback: T1 in .env vorhanden -> T1 gewinnt (T1 > T2-Reihenfolge)."""
+    monkeypatch.delenv("TABPFN_TOKEN", raising=False)
+    monkeypatch.delenv("TABPFN_TOKEN_2", raising=False)
+    monkeypatch.setattr("src.tabpfn4_rest.ENV_CANDIDATES", (tmp_path / ".env",))
+    p = tmp_path / ".env"
+    p.write_text("TABPFN_TOKEN=t1-value" + chr(10) + "TABPFN_TOKEN_2=t2-value" + chr(10))
+    assert load_token_fallback() == "t1-value"
+
+
+def test_load_token_fallback_t2_only(monkeypatch, tmp_path):
+    """Nur T2 in .env vorhanden -> T2 gewinnt (kein T1 da)."""
+    monkeypatch.delenv("TABPFN_TOKEN", raising=False)
+    monkeypatch.delenv("TABPFN_TOKEN_2", raising=False)
+    monkeypatch.setattr("src.tabpfn4_rest.ENV_CANDIDATES", (tmp_path / ".env",))
+    p = tmp_path / ".env"
+    p.write_text("TABPFN_TOKEN_2=t2-only" + chr(10))
+    assert load_token_fallback() == "t2-only"
+
+
+def test_client_fallback_token_header(monkeypatch):
+    """TabPfnV4Client(fallback_token=True) setzt den T2-Token als Bearer."""
+    monkeypatch.delenv("TABPFN_TOKEN", raising=False)
+    monkeypatch.setenv("TABPFN_TOKEN_2", "t2-header")
+    client = TabPfnV4Client(fallback_token=True, base_url="http://mock.local")
+    assert client.client.headers["Authorization"] == "Bearer t2-header"
 
 
 # --------------------------------------------------------------------------

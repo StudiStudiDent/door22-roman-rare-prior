@@ -47,7 +47,7 @@ def run_predict(x_train: pd.DataFrame, y_train: pd.Series, x_test: pd.DataFrame,
     if task is None:
         task = "classification"
     if client is None:
-        client = TabPfnV4Client()
+        client = TabPfnV4Client(fallback_token=True)
     out = client.predict(x_train, y_train, x_test, task=task)
     return {
         "probabilities": out["probabilities"],
@@ -66,7 +66,7 @@ def _probe(data_path: Path, reports_dir: Path,
     """``--probe``: expert.parquet → REST-Predict → reports/predict_probe.json.
 
     ``client``: optional injizierter Client (Tests: MockTransport; Default:
-    ``TabPfnV4Client()`` — Token via ``load_token``).
+    ``TabPfnV4Client()`` — Token via ``load_token`` (T1, sonst T2-Fallback).
     """
     df = pd.read_parquet(data_path)
     cols = [f"f{i}" for i in range(10)]
@@ -75,7 +75,7 @@ def _probe(data_path: Path, reports_dir: Path,
     x_test = df.iloc[-3:][cols].reset_index(drop=True)
 
     if client is None:
-        client = TabPfnV4Client()
+        client = TabPfnV4Client(fallback_token=True)
     t0 = pd.Timestamp.now()
     out = client.predict(x_train, y_train, x_test, task="classification")
     ts = t0.isoformat()

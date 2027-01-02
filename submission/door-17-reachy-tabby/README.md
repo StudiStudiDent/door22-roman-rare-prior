@@ -17,7 +17,7 @@ src/
   eval.py           # Closed-Loop-Eval: Mock/Live → eval_live.json
   run_live.py       # Multi-Episode-Run: 6 Episoden → Kachel-GIF
   render.py         # Frames → GIF/MP4 + Overlay (Banner, Confidence-Balken)
-tests/              # pytest (130 Tests, Offline; Live-Tests via DOOR17_LIVE=1)
+tests/              # pytest (134 Tests, Offline; Live-Tests via DOOR17_LIVE=1)
 data/               # expert.parquet (360 Zeilen) + manifest.json
 reports/            # JSON-Reports + GIF-Evidenz (live_all.gif, live_frames/)
 scripts/            # repro.py, verify.sh, evidence.py (Repro-End-to-End, Paket N)
@@ -44,7 +44,7 @@ Abhängigkeiten: `torch` (MPS ok), `mujoco` ≥3.3.0, `reachy-mini` 1.16.0 (MJCF
 .venv/bin/python -m pytest tests/ -q
 ```
 
-Erwartet: **130 passed, 2 skipped** (Live-Tests: `tests/test_run_live.py`-Gated-Tests via `DOOR17_LIVE=1`).
+Erwartet: **134 passed, 2 skipped** (Live-Tests: `tests/test_run_live.py`-Gated-Tests via `DOOR17_LIVE=1`).
 
 ### 3. `predict.py --probe` (REST-Probe, T1-Token)
 
@@ -102,7 +102,7 @@ git clone <repo> && cd submission/door-17-reachy-tabby
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
-# 1) Tests (Offline; 130 passed, 2 skipped)
+# 1) Tests (Offline; 134 passed, 2 skipped)
 .venv/bin/python -m pytest tests/ -q
 
 # 2) Probe (REST-Round-Trip, T1-Token via .env)
@@ -142,14 +142,14 @@ bash scripts/verify.sh
 
 ### Probe (REST-Round-Trip, T1-Token)
 
-**1.1.2027, `predict_probe.json`:**
-- wall_s: **2.164 s** (n_calls = 7 HTTP-Calls; Bereich je Run 1.531–2.854 s, letzter Lauf T1 2.1. 10:29)
+**2.1.2027, `predict_probe.json`:**
+- wall_s: **2.164 s** (n_calls = 7 HTTP-Calls; Bereich je Run 1.531–3.069 s, letzter Lauf T1 2.1. 10:53)
 - probas_shape: `[3, 5]` (x_test = 3 Zeilen, K = 5 Klassen in Probe)
 - Checks: wall_s_under_10 ✓, shape_matches ✓, classes_int ✓
 
 ### Multi-Episode-Run (6 Moves, `loop_meta.json`)
 
-**1.1.2027, `live_all.gif` (Kachel 2×3, 12 Frames, 3.19 MB) + `live_all.mp4` (422 KB, libx264):**
+**2.1.2027, `live_all.gif` (Kachel 2×3, 12 Frames, 3.19 MB) + `live_all.mp4` (422 KB, libx264):**
 - wall_total: **13.1 s**, wall_all_s: **18.068 s**
 - calls_total: **6** (1 Round-Trip pro Episode, weit unter Rate-Limit 60/min)
 - Per Episode: 12 Frames, je 1 Call; Walls je Episode variieren (1.7–2.7 s)
@@ -189,7 +189,7 @@ bash scripts/verify.sh
 
 ## Rate-Limits
 
-**PriorLabs TabPFN v4 REST (T1):**
+**PriorLabs TabPFN v4 REST (T1, Fallback T2 via `load_token_fallback()`):**
 - Predict: **60/min, 1500/h**
 - Fit: **60/min, 1000/h**
 - Billing: rows × cols (nicht HTTP-Calls)

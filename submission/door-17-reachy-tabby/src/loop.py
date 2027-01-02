@@ -68,7 +68,7 @@ class ControlLoop:
                  x_train: pd.DataFrame | None = None,
                  y_train: pd.Series | None = None,
                  seed: int = 42) -> None:
-        self.client = client or TabPfnV4Client()
+        self.client = client or TabPfnV4Client(fallback_token=True)
         self.seed = seed
         self._x_train = x_train
         self._y_train = y_train
