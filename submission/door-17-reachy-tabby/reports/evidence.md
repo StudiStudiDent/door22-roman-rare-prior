@@ -1,6 +1,6 @@
 # Door 17 — Evidenz
 
-Aus ``reports/*.json``, ``data/manifest.json`` und dem door17-Commit-Log generiert (``scripts/evidence.py``, Stand 2027-01-02T09:53:39Z). Fehlende Reports erscheinen als ``—`` mit Quellen-Vermerk.
+Aus ``reports/*.json``, ``data/manifest.json`` und dem door17-Commit-Log generiert (``scripts/evidence.py``, Stand 2027-01-02T09:56:32Z). Fehlende Reports erscheinen als ``—`` mit Quellen-Vermerk.
 
 | Metrik | Wert | Quelle |
 | --- | --- | --- |
@@ -40,6 +40,7 @@ Aus ``reports/*.json``, ``data/manifest.json`` und dem door17-Commit-Log generie
 | Manifest seed | 42 | data/manifest.json |
 | Manifest data_hash | afd1d73d2ad55ae7… | data/manifest.json |
 | Manifest class_counts | {"0": 60, "1": 60, "2": 60, "3": 60, "4": 60, "5": 60} | data/manifest.json |
+| Commit | 73c3cc0 — door17: T2-Fallback als Code-Pfad (load_token_fallback, fallback_token=True) + 4 Tests (Review-P2, Outside-Review) | git log --grep=door17 |
 | Commit | 75ef2d2 — door17: Outside-Review-Nachzug — Probe-Range + gate_check auf frischen Stand (2.1. 10:29, T1 ok) | git log --grep=door17 |
 | Commit | 572c6d6 — door17: Outside-Voice-Review (Astra/GPT-Sol) - judge_ready true | git log --grep=door17 |
 | Commit | fd96a88 — door17: T1-Tageslimit-Check direkt — Probe T1 ok (wall_s 2.541 s, 7 Calls), kein Switch nötig; gate_check/evidence/test_readme nachgezogen | git log --grep=door17 |
@@ -49,5 +50,4 @@ Aus ``reports/*.json``, ``data/manifest.json`` und dem door17-Commit-Log generie
 | Commit | 0de65b1 — door17: finales Review (gpt-sol/astra) | git log --grep=door17 |
 | Commit | 8307687 — door17: G1 GRÜN — License-Accept via POST /account/license/ (v3.5), beide Tokens accepted:true; kein Browser nötig | git log --grep=door17 |
 | Commit | e95f812 — door17: G5 GRÜN — Owner-Entscheidung: keine Reserve (3-s-Fenster, keine Änderung) | git log --grep=door17 |
-| Commit | 3329006 — door17: T2-Live-Belege (GIFs neu, loop_meta, eval_live.json = T2-Lauf) | git log --grep=door17 |
-| Evidenz-Stand | 2027-01-02T09:53:39Z | scripts/evidence.py |
+| Evidenz-Stand | 2027-01-02T09:56:32Z | scripts/evidence.py |
